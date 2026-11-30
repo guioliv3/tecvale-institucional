@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "studio": "pnpm --dir studio dev",
-    "studio:deploy": "pnpm --dir studio deploy",
+    "studio:deploy": "pnpm --dir studio run deploy",
     "worker:dev": "pnpm build && wrangler dev",
     "worker:deploy": "pnpm build && wrangler deploy",
     "format": "oxfmt"
