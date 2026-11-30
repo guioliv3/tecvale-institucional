@@ -100,10 +100,15 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
           className="flex touch-pan-y snap-x snap-mandatory cursor-grab select-none gap-6 overflow-x-auto pb-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wine active:cursor-grabbing md:gap-8 [&::-webkit-scrollbar]:hidden"
           style={{ scrollbarWidth: 'none' }}
         >
-          {visibleProjects.map((project) => (
+          {visibleProjects.map((project) => {
+            const photo = project.showcaseImage ?? project.heroMobile ?? project.heroDesktop ?? project.cover
+            let coverPosition = ''
+            if (photo === project.cover && project.slug === 'ares-aquarius') coverPosition = 'object-[31%_top]'
+            if (photo === project.cover && project.slug === 'neori-residence') coverPosition = 'object-top'
+            return (
             <article key={project.slug} className="w-[86vw] max-w-[560px] shrink-0 snap-start md:w-[min(42vw,500px)]">
               <ImageHoverLink to={projectHref(project)} label="Ver mais">
-                <Photo photo={project.cover} sizes="(min-width: 768px) 500px, 86vw" tag={false} className="h-[320px] md:h-[380px] lg:h-[450px]" imageClassName={project.slug === 'ares-aquarius' ? 'object-[31%_center]' : ''} />
+                <Photo photo={photo} sizes="(min-width: 768px) 500px, 86vw" tag={false} className="h-[360px] md:h-[430px] lg:h-[520px]" imageClassName={coverPosition} />
               </ImageHoverLink>
               <div className="pt-6 md:pt-7">
                 <Eyebrow className="line-clamp-1 min-h-[1.5em] text-muted">{project.name}</Eyebrow>
@@ -137,7 +142,8 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
                 </div>
               </div>
             </article>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

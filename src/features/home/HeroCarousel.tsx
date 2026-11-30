@@ -47,7 +47,7 @@ export function HeroCarousel({
   const slideOrder = slides.map(({ slug }) => slug).join('|')
   const current = slides[activeIndex]
   const imageSlides = compact
-    ? cover ? [{ slug: 'catalogo', name: title ?? 'Empreendimentos', cover }] : slides.slice(0, 1)
+    ? cover ? [{ slug: 'catalogo', name: title ?? 'Empreendimentos', cover, heroDesktop: undefined, heroMobile: undefined }] : slides.slice(0, 1)
     : slides
 
   useEffect(() => {
@@ -81,7 +81,10 @@ export function HeroCarousel({
             aria-hidden={i !== activeIndex}
             className={`absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none ${i === activeIndex ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
           >
-            {(!loading || compact) && <img src={sanityImageUrl(s.cover.src, 1600)} srcSet={sanityImageSrcSet(s.cover.src)} sizes="100vw" alt={s.cover.alt} className="h-full w-full object-cover brightness-[.72]" loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" />}
+            {(!loading || compact) && <picture className="absolute inset-0 block h-full w-full">
+              {s.heroMobile && <source media="(max-width: 767px)" srcSet={sanityImageSrcSet(s.heroMobile.src) ?? s.heroMobile.src} sizes="100vw" />}
+              <img src={sanityImageUrl((s.heroDesktop ?? s.cover).src, 1600)} srcSet={sanityImageSrcSet((s.heroDesktop ?? s.cover).src)} sizes="100vw" alt={(s.heroDesktop ?? s.cover).alt} className="h-full w-full object-cover brightness-[.72]" loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" />
+            </picture>}
           </div>
         ))}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent" />

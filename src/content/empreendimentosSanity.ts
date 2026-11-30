@@ -24,7 +24,10 @@ const summaryFields = `
   parking,
   areaLabel,
   deliveryDate,
-  "cover": {"src": cover.asset->url, "alt": cover.alt}
+  "cover": {"src": cover.asset->url, "alt": cover.alt},
+  "showcaseImage": {"src": showcaseImage.asset->url, "alt": showcaseImage.alt},
+  "heroDesktop": {"src": heroDesktop.asset->url, "alt": heroDesktop.alt},
+  "heroMobile": {"src": heroMobile.asset->url, "alt": heroMobile.alt}
 `
 
 const detailFields = `${summaryFields},
@@ -69,6 +72,9 @@ type SanityProject = {
   areaLabel?: string
   deliveryDate?: string
   cover?: SanityPhoto
+  showcaseImage?: SanityPhoto
+  heroDesktop?: SanityPhoto
+  heroMobile?: SanityPhoto
   gallery?: SanityPhoto[]
   featuresGallery?: SanityPhoto[]
   plans?: { name: string; area: string; bedrooms: number; suites: number; image?: SanityPhoto; details?: string[] }[]
@@ -126,6 +132,9 @@ function mapProject(project: SanityProject): Empreendimento | undefined {
     deliveryDate: project.deliveryDate,
     progress,
     cover,
+    showcaseImage: photoFromSanity(project.showcaseImage, project.name),
+    heroDesktop: photoFromSanity(project.heroDesktop, project.name),
+    heroMobile: photoFromSanity(project.heroMobile, project.name),
     gallery: (project.gallery ?? []).flatMap((image) => {
       const photo = photoFromSanity(image)
       return photo ? [photo] : []

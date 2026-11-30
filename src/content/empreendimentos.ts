@@ -44,6 +44,9 @@ export type Empreendimento = {
   deliveryDate?: string
   progress?: ProjectProgress
   cover: Photo
+  showcaseImage?: Photo
+  heroDesktop?: Photo
+  heroMobile?: Photo
   gallery: Photo[]
   featuresGallery?: Photo[]
   featuresImage?: Photo
