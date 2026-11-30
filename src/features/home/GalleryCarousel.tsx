@@ -17,6 +17,7 @@ const items = [
 export function GalleryCarousel() {
   const scroller = useRef<HTMLDivElement>(null)
   const drag = useRef<{ pointerId: number; x: number; scrollLeft: number } | null>(null)
+  const hovered = useRef(false)
   const [thumb, setThumb] = useState({ width: 50, left: 0 })
 
   useEffect(() => {
@@ -30,7 +31,21 @@ export function GalleryCarousel() {
     update()
     el.addEventListener('scroll', update, { passive: true })
     window.addEventListener('resize', update)
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+    let previousTime = 0
+    const advance = (time: number) => {
+      if (previousTime && !hovered.current && !drag.current && document.activeElement !== el && !reducedMotion.matches) {
+        const loopWidth = (el.children[items.length] as HTMLElement).offsetLeft - (el.children[0] as HTMLElement).offsetLeft
+        el.scrollLeft += Math.min(time - previousTime, 50) * 0.035
+        if (el.scrollLeft >= loopWidth) el.scrollLeft -= loopWidth
+      }
+      previousTime = time
+      frame = requestAnimationFrame(advance)
+    }
+    frame = requestAnimationFrame(advance)
     return () => {
+      cancelAnimationFrame(frame)
       el.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
     }
@@ -66,12 +81,15 @@ export function GalleryCarousel() {
         onPointerMove={dragCarousel}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
-        className="frame-x flex touch-pan-y snap-x snap-mandatory cursor-grab select-none items-start gap-4 overflow-x-auto pb-2 [scrollbar-width:none] active:cursor-grabbing md:gap-8 [&::-webkit-scrollbar]:hidden"
+        onMouseEnter={() => { hovered.current = true }}
+        onMouseLeave={() => { hovered.current = false }}
+        className="frame-x flex touch-pan-y cursor-grab select-none items-start gap-4 overflow-x-auto pb-2 [scrollbar-width:none] active:cursor-grabbing md:gap-8 [&::-webkit-scrollbar]:hidden"
       >
-        {items.map((it) => (
+        {[...items, ...items].map((it, index) => (
           <figure
-            key={it.file}
-            className={`relative w-[62vw] shrink-0 snap-start overflow-hidden bg-surface md:w-[calc((100vw-4rem-8rem)/5)] ${it.groupStart ? 'ml-5 md:ml-10' : ''} ${it.offset}`}
+            key={`${it.file}-${index}`}
+            aria-hidden={index >= items.length}
+            className={`relative w-[62vw] shrink-0 overflow-hidden bg-surface md:w-[calc((100vw-4rem-8rem)/5)] ${it.groupStart ? 'ml-5 md:ml-10' : ''} ${it.offset}`}
             style={{ aspectRatio: it.ratio }}
           >
             <img src={img(it.file)} alt={it.alt} draggable={false} loading="lazy" className="h-full w-full object-cover" />
