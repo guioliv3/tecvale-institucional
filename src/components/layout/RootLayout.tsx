@@ -59,6 +59,7 @@ export function RootLayout() {
     window.scrollTo(0, 0);
   }, [pathname]);
   useEffect(() => {
+    if (pathname.startsWith("/empreendimentos/") && projectsLoading) return;
     const project = pathname.startsWith("/empreendimentos/")
       ? projects.find((item) => item.slug === pathname.split("/").filter(Boolean).at(-1))
       : undefined;
@@ -93,42 +94,41 @@ export function RootLayout() {
       .querySelector('meta[name="twitter:image:alt"]')
       ?.setAttribute("content", socialImageAlt);
 
-    const canonicalUrl = new URL(`${english ? "/en" : ""}${pathname}`, siteUrl).href;
+    const knownPage = Boolean(project || pageMetadata[pathname]);
+    const canonicalUrl = new URL(pathname, siteUrl).href;
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", canonicalUrl);
     document.querySelector('meta[property="og:url"]')?.setAttribute("content", canonicalUrl);
+    document.querySelector('meta[name="robots"]')?.setAttribute("content", knownPage && !english ? "index, follow" : "noindex, follow");
     document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((link) => link.remove());
-    for (const [language, prefix] of [["pt-BR", ""], ["en", "/en"]]) {
-      const alternate = document.createElement("link");
-      alternate.rel = "alternate";
-      alternate.hreflang = language;
-      alternate.href = new URL(`${prefix}${pathname}`, siteUrl).href;
-      document.head.append(alternate);
-    }
 
     const schemaId = "page-structured-data";
     const schemaScript = document.querySelector<HTMLScriptElement>(`#${schemaId}`) ?? document.createElement("script");
-    if (pathname === "/sobre") {
+    if (knownPage && !english) {
+      const organizationId = `${siteUrl}/#organization`;
+      const pageName = project?.name ?? ({
+        "/": "Início",
+        "/empreendimentos": "Empreendimentos",
+        "/sobre": "Sobre a Tecvale",
+        "/contato": "Contato",
+        "/politica-de-privacidade": "Política de privacidade",
+      }[pathname] ?? metadata.title);
+      const breadcrumbs = [{ "@type": "ListItem", position: 1, name: "Início", item: `${siteUrl}/` }];
+      if (project) breadcrumbs.push({ "@type": "ListItem", position: 2, name: "Empreendimentos", item: `${siteUrl}/empreendimentos` });
+      if (pathname !== "/") breadcrumbs.push({ "@type": "ListItem", position: breadcrumbs.length + 1, name: pageName, item: canonicalUrl });
+      const graph: object[] = [
+        { "@type": "Organization", "@id": organizationId, name: "Tecvale Construtora e Incorporadora", url: siteUrl, logo: `${siteUrl}/images/logo-tecvale-preto.svg` },
+        { "@type": "WebSite", "@id": `${siteUrl}/#website`, name: "Tecvale", url: siteUrl, inLanguage: "pt-BR", publisher: { "@id": organizationId } },
+        { "@type": pathname === "/sobre" ? "AboutPage" : pathname === "/contato" ? "ContactPage" : "WebPage", "@id": `${canonicalUrl}#webpage`, url: canonicalUrl, name: pageName, description: metadata.description, inLanguage: "pt-BR", isPartOf: { "@id": `${siteUrl}/#website` }, about: { "@id": organizationId } },
+      ];
+      if (breadcrumbs.length > 1) graph.push({ "@type": "BreadcrumbList", "@id": `${canonicalUrl}#breadcrumb`, itemListElement: breadcrumbs });
       schemaScript.id = schemaId;
       schemaScript.type = "application/ld+json";
-      schemaScript.textContent = JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "AboutPage",
-        name: metadata.title,
-        description: metadata.description,
-        url: canonicalUrl,
-        inLanguage: english ? "en" : "pt-BR",
-        mainEntity: {
-          "@type": "Organization",
-          name: "Tecvale Construtora e Incorporadora",
-          url: siteUrl,
-          logo: `${siteUrl}/images/logo-tecvale-preto.svg`,
-        },
-      });
+      schemaScript.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
       document.head.append(schemaScript);
     } else {
       schemaScript.remove();
     }
-  }, [pathname, projects, english]);
+  }, [pathname, projects, projectsLoading, english]);
   return (
     <>
       <a

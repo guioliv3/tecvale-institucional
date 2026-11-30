@@ -1,3 +1,5 @@
+import { resolveSeo, seoResponse, sitemapResponse } from './seo'
+
 type WorkerEnvironment = {
   ASSETS: { fetch: (request: Request) => Promise<Response> }
   IMOBILEAD_WEBHOOK_URL?: string
@@ -140,6 +142,11 @@ export default {
       return json({ error: 'Rota de API não encontrada.' }, 404)
     }
 
-    return env.ASSETS.fetch(request)
+    if (request.method !== 'GET' && request.method !== 'HEAD') return env.ASSETS.fetch(request)
+    if (pathname === '/sitemap.xml') return sitemapResponse()
+    if (pathname.startsWith('/images/') || pathname.startsWith('/assets/') || pathname === '/robots.txt') return env.ASSETS.fetch(request)
+    const asset = await env.ASSETS.fetch(new Request(new URL('/', request.url)))
+    const resolved = await resolveSeo(pathname)
+    return seoResponse(await asset.text(), resolved, asset)
   },
 }

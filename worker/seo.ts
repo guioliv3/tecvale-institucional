@@ -1,0 +1,115 @@
+const siteUrl = 'https://tecvaleconstrutora.com.br'
+const fallbackImage = `${siteUrl}/images/transition-region.webp`
+
+type Page = { title: string; description: string; name: string; image?: string; imageAlt?: string }
+type Project = { slug: string; name: string; summary: string; cover?: string; alt?: string }
+
+const pages: Record<string, Page> = {
+  '/': { title: 'Tecvale Construtora e Incorporadora | Vale do Paraíba', description: 'Conheça os empreendimentos da Tecvale em Jacareí e São José dos Campos e fale com nossa equipe.', name: 'Início' },
+  '/empreendimentos': { title: 'Empreendimentos | Tecvale Construtora', description: 'Explore os empreendimentos da Tecvale em obras e entregues, com localização, tipologia, área e etapa.', name: 'Empreendimentos' },
+  '/sobre': { title: 'Sobre a Tecvale | Construtora e Incorporadora', description: 'Conheça a história da Tecvale, seus valores e compromissos com qualidade nos empreendimentos em Jacareí e São José dos Campos.', name: 'Sobre a Tecvale' },
+  '/contato': { title: 'Contato | Tecvale', description: 'Fale com a Tecvale por telefone, e-mail, WhatsApp ou formulário e encontre o escritório em São José dos Campos.', name: 'Contato' },
+  '/politica-de-privacidade': { title: 'Política de privacidade | Tecvale', description: 'Saiba como a Tecvale trata os dados pessoais usados no site, no formulário de contato e nos serviços externos incorporados.', name: 'Política de privacidade' },
+}
+
+// Metadados de reserva para os projetos publicados no Sanity e os entregues no código.
+const projects: Project[] = [
+  { slug: 'ares-aquarius', name: 'Ares Aquarius', summary: '60 apartamentos em torre única, com 1 suíte, 2 vagas e plantas de 102,14 m² e 105,82 m².', cover: 'https://cdn.sanity.io/images/nwyyn8h9/production/dcf9ef61a6627f781a24cd7ef046a913ccedd928-3600x4500.jpg', alt: 'Perspectiva da fachada do Ares Aquarius ao entardecer' },
+  { slug: 'noah', name: 'Noah Residence', summary: 'Apartamentos de 2 dormitórios, 1 suíte com sacada, varanda gourmet e plantas a partir de 76,24 m², na Vila Adyanna.', cover: 'https://cdn.sanity.io/images/nwyyn8h9/production/e5988e7279f96fb33b87c76c5cd5e0e3072b0d49-4000x3000.jpg', alt: 'Fotomontagem da torre Noah Residence na Vila Adyanna.' },
+  { slug: 'neori-residence', name: 'Neori Jardim Aquarius', summary: 'Apartamentos de 3 dormitórios e 86,6 m², com suíte com sacada, varanda gourmet, 2 vagas e hobby box; há coberturas duplex.', cover: 'https://cdn.sanity.io/images/nwyyn8h9/production/48ab5adedf903cb03b7a62489add822dc14fae34-3083x4000.jpg', alt: 'Perspectiva da fachada do Neori Jardim Aquarius.' },
+  { slug: 'believe-residence', name: 'Believe Residence', summary: 'Apartamentos de 2 dormitórios, 1 suíte e varanda gourmet; plantas de 64,60 m² e 66,75 m².', cover: '/images/believe-residence.jpg', alt: 'Fachada do Believe Residence, imagem do site oficial da Tecvale' },
+  { slug: 'green-life-villa-branca', name: 'Green Life Villa Branca', summary: '72 apartamentos de 2 dormitórios, 1 suíte e varanda gourmet, com 65 m².', cover: '/images/green-life-interior-option.jpg', alt: 'Living decorado do Green Life Villa Branca, imagem do site oficial da Tecvale' },
+  { slug: 'antonio-de-vimioso', name: 'Residencial Antonio de Vimioso', summary: 'Empreendimento com varanda gourmet, torre única, dois elevadores e lazer.', cover: '/images/antonio-de-vimioso.jpg', alt: 'Fachada do Residencial Antonio de Vimioso, imagem do site oficial da Tecvale' },
+  { slug: 'maison-soraya', name: 'Maison Soraya', summary: '28 apartamentos de 2 dormitórios, 1 suíte, entre 61,81 m² e 64,26 m².', cover: '/images/maison-soraya.jpg', alt: 'Fachada do Maison Soraya, imagem do site oficial da Tecvale' },
+  { slug: 'residencial-johanna', name: 'Residencial Johanna', summary: 'Apartamentos de 66 m² com suíte, sacada e elevador, no Jardim Califórnia.', cover: '/images/residencial-johanna.jpg', alt: 'Fachada do Residencial Johanna, imagem do site oficial da Tecvale' },
+  { slug: 'condominio-mirante-do-vale', name: 'Condomínio Mirante do Vale', summary: 'Residência no Condomínio Mirante do Vale, em Jacareí. Terreno de 1.000 m² e área construída de 500 m². Entregue em agosto de 2012.', cover: '/images/condominio-mirante-do-vale.png', alt: 'Residência no Condomínio Mirante do Vale, imagem do site oficial da Tecvale' },
+  { slug: 'mirante-do-vale', name: 'Mirante do Vale', summary: 'Residência no Condomínio Mirante do Vale, em Jacareí. Terreno de 1.000 m² e área construída de 620 m². Entregue em julho de 2009.', cover: '/images/mirante-do-vale.png', alt: 'Residência no Condomínio Mirante do Vale, imagem do site oficial da Tecvale' },
+]
+
+const escapeHtml = (value: string) => value.replace(/[&"<>]/g, (character) => ({ '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' })[character]!)
+const absolute = (path: string) => new URL(path, siteUrl).href
+
+async function sanityProjects(): Promise<Project[] | null> {
+  const query = '*[_type == "empreendimento" && defined(slug.current)]{"slug":slug.current,name,summary,"cover":cover.asset->url,"alt":cover.alt}'
+  const url = `https://nwyyn8h9.apicdn.sanity.io/v2025-02-19/data/query/production?query=${encodeURIComponent(query)}`
+  try {
+    const response = await fetch(url, { cf: { cacheTtl: 300, cacheEverything: true } } as RequestInit)
+    if (!response.ok) return null
+    const data = await response.json() as { result?: Project[] }
+    return Array.isArray(data.result) ? data.result.filter((item) => item.slug && item.name && item.summary) : null
+  } catch {
+    return null
+  }
+}
+
+function structuredData(path: string, page: Page, project?: Project) {
+  const url = absolute(path)
+  const organization = { '@type': 'Organization', '@id': `${siteUrl}/#organization`, name: 'Tecvale Construtora e Incorporadora', url: siteUrl, logo: absolute('/images/logo-tecvale-preto.svg') }
+  const currentPage = { '@type': path === '/sobre' ? 'AboutPage' : path === '/contato' ? 'ContactPage' : 'WebPage', '@id': `${url}#webpage`, url, name: page.name, description: page.description, inLanguage: 'pt-BR', isPartOf: { '@id': `${siteUrl}/#website` }, about: { '@id': organization['@id'] } }
+  const graph: object[] = [organization, { '@type': 'WebSite', '@id': `${siteUrl}/#website`, name: 'Tecvale', url: siteUrl, inLanguage: 'pt-BR', publisher: { '@id': organization['@id'] } }, currentPage]
+  if (path !== '/') {
+    const items = [{ '@type': 'ListItem', position: 1, name: 'Início', item: `${siteUrl}/` }]
+    if (project) items.push({ '@type': 'ListItem', position: 2, name: 'Empreendimentos', item: absolute('/empreendimentos') })
+    items.push({ '@type': 'ListItem', position: items.length + 1, name: page.name, item: url })
+    graph.push({ '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: items })
+  }
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
+}
+
+export async function resolveSeo(pathname: string) {
+  const english = pathname === '/en' || pathname.startsWith('/en/')
+  const path = (english ? pathname.slice(3) : pathname).replace(/\/$/, '') || '/'
+  if (pages[path]) return { path, page: pages[path], english }
+  const match = /^\/empreendimentos\/([a-z0-9-]+)$/.exec(path)
+  if (!match) return { path, english }
+  const published = await sanityProjects()
+  const project = published?.find((item) => item.slug === match[1]) ?? projects.find((item) => item.slug === match[1])
+  if (!project) return { path, english }
+  return { path, english, project, page: { title: `${project.name} | Tecvale`, description: project.summary, name: project.name, image: project.cover, imageAlt: project.alt } }
+}
+
+export function seoResponse(html: string, resolved: Awaited<ReturnType<typeof resolveSeo>>, asset: Response) {
+  const { path, page, english, project } = resolved
+  const found = Boolean(page)
+  const metadata = page ?? { title: 'Página não encontrada | Tecvale', description: 'A página solicitada não foi encontrada.', name: 'Página não encontrada' }
+  const url = absolute(path)
+  const image = absolute(metadata.image ?? fallbackImage)
+  const imageAlt = metadata.imageAlt ?? 'Perspectiva do Ares Aquarius e da região ao entardecer'
+  const tags = [
+    `<title>${escapeHtml(metadata.title)}</title>`,
+    `<meta name="description" content="${escapeHtml(metadata.description)}" />`,
+    `<meta name="robots" content="${found && !english ? 'index, follow' : 'noindex, follow'}" />`,
+    '<meta property="og:type" content="website" />',
+    '<meta property="og:locale" content="pt_BR" />',
+    '<meta property="og:site_name" content="Tecvale" />',
+    `<meta property="og:title" content="${escapeHtml(metadata.title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(metadata.description)}" />`,
+    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:image" content="${escapeHtml(image)}" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(imageAlt)}" />`,
+    '<meta name="twitter:card" content="summary_large_image" />',
+    `<meta name="twitter:title" content="${escapeHtml(metadata.title)}" />`,
+    `<meta name="twitter:description" content="${escapeHtml(metadata.description)}" />`,
+    `<meta name="twitter:image" content="${escapeHtml(image)}" />`,
+    `<link rel="canonical" href="${url}" />`,
+    ...found && !english ? [`<script type="application/ld+json" id="page-structured-data">${structuredData(path, metadata, project)}</script>`] : [],
+  ].join('\n    ')
+  const cleaned = html
+    .replace(/<title>[\s\S]*?<\/title>/i, '')
+    .replace(/<meta\b[\s\S]*?\/>/gi, (tag) => /\b(?:name|property)="(?:description|robots|og:[^"]+|twitter:[^"]+)"/.test(tag) ? '' : tag)
+    .replace(/<link\b[^>]*rel="canonical"[^>]*\/>/gi, '')
+    .replace(/<html\s+lang="[^"]*"/i, '<html lang="pt-BR"')
+    .replace('</head>', `    ${tags}\n  </head>`)
+  const headers = new Headers(asset.headers)
+  headers.set('Content-Type', 'text/html; charset=UTF-8')
+  headers.set('Cache-Control', 'public, max-age=0, s-maxage=300')
+  return new Response(cleaned, { status: found ? 200 : 404, headers })
+}
+
+export async function sitemapResponse() {
+  const published = await sanityProjects()
+  const slugs = new Set([...projects.filter((item) => !['ares-aquarius', 'noah', 'neori-residence'].includes(item.slug)).map((item) => item.slug), ...(published ?? projects.slice(0, 3)).map((item) => item.slug)])
+  const urls = [...Object.keys(pages), ...[...slugs].map((slug) => `/empreendimentos/${slug}`)]
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((path) => `  <url><loc>${escapeHtml(absolute(path))}</loc></url>`).join('\n')}\n</urlset>\n`
+  return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=UTF-8', 'Cache-Control': 'public, max-age=0, s-maxage=300' } })
+}
