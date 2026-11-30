@@ -34,6 +34,7 @@ export default defineConfig(({ mode }) => {
     strictPort: true,
     proxy: {
       '/api/translate': 'http://127.0.0.1:8787',
+      '/api/contact': 'http://127.0.0.1:8787',
     },
   },
   preview: {

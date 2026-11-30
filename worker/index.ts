@@ -2,6 +2,7 @@ import { getMockInstagramFeed } from './providers/mockInstagramFeed'
 
 type WorkerEnvironment = {
   ASSETS: { fetch: (request: Request) => Promise<Response> }
+  IMOBILEAD_WEBHOOK_URL?: string
   INSTAGRAM_FEED_MODE?: 'mock' | 'meta'
   AI: { run: (model: string, input: { messages: { role: string; content: string }[]; temperature: number; max_completion_tokens: number; chat_template_kwargs: { enable_thinking: boolean } }) => Promise<{ response?: string; choices?: { message?: { content?: string } }[] }> }
 }
@@ -45,11 +46,69 @@ async function translate(source: string, request: Request, env: WorkerEnvironmen
   return result
 }
 
+async function submitContact(request: Request, env: WorkerEnvironment) {
+  if (request.method !== 'POST') return json({ error: 'Método não permitido.' }, 405, { Allow: 'POST' })
+  const origin = request.headers.get('Origin')
+  const currentUrl = new URL(request.url)
+  let localPreview = false
+  if (origin && ['localhost', '127.0.0.1'].includes(currentUrl.hostname)) {
+    try {
+      const source = new URL(origin)
+      localPreview = source.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(source.hostname)
+    } catch {
+      localPreview = false
+    }
+  }
+  if (origin && origin !== currentUrl.origin && !localPreview) return json({ error: 'Origem não permitida.' }, 403)
+  if (!request.headers.get('Content-Type')?.startsWith('application/json')) return json({ error: 'Formato inválido.' }, 415)
+  const rawBody = await request.text()
+  if (rawBody.length > 10_000) return json({ error: 'Formulário muito grande.' }, 413)
+  const body = await Promise.resolve().then(() => JSON.parse(rawBody)).catch(() => null) as Record<string, unknown> | null
+  const strings = ['nome', 'telefone', 'email', 'mensagem', 'assunto', 'preferencias']
+  if (!body || strings.some((key) => typeof body[key] !== 'string' || (body[key] as string).length > 2000)
+    || !['geral', 'empreendimentos', 'clientes'].includes(String(body.assuntoId))
+    || (body.empreendimento !== null && (typeof body.empreendimento !== 'string' || body.empreendimento.length > 200))
+    || typeof body.nome !== 'string' || body.nome.trim().length < 5
+    || typeof body.telefone !== 'string' || !/^[1-9]{2}9?\d{8}$/.test(body.telefone.replace(/\D/g, ''))
+    || typeof body.email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email.trim())
+    || typeof body.mensagem !== 'string' || body.mensagem.trim().length < 10
+    || typeof body.preferencias !== 'string' || body.preferencias.length > 80) {
+    return json({ error: 'Dados do formulário inválidos.' }, 400)
+  }
+  if (!env.IMOBILEAD_WEBHOOK_URL) return json({ error: 'O recebimento do formulário ainda não foi configurado.' }, 503)
+  let webhookUrl: URL
+  try {
+    webhookUrl = new URL(env.IMOBILEAD_WEBHOOK_URL)
+    if (webhookUrl.protocol !== 'https:') throw new Error('HTTPS required')
+  } catch {
+    return json({ error: 'Configuração do formulário inválida.' }, 503)
+  }
+  try {
+    const response = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        nome: body.nome,
+        email: body.email,
+        telefone: (body.telefone as string).replace(/\D/g, ''),
+        produto: body.empreendimento || body.assunto,
+        observacao: `Assunto: ${body.assunto}\nPreferência de retorno: ${body.preferencias}\n\n${body.mensagem}`,
+      }),
+    })
+    if (!response.ok) throw new Error(`Webhook returned ${response.status}`)
+    return json({ ok: true }, 200)
+  } catch (error) {
+    console.error('Contact webhook failed', error)
+    return json({ error: 'Não foi possível enviar sua mensagem. Tente novamente.' }, 502)
+  }
+}
+
 export default {
   async fetch(request: Request, env: WorkerEnvironment): Promise<Response> {
     const { pathname } = new URL(request.url)
 
     if (pathname.startsWith('/api/')) {
+      if (pathname === '/api/contact') return submitContact(request, env)
       if (pathname === '/api/translate') {
         if (request.method !== 'POST') return json({ error: 'Método não permitido.' }, 405, { Allow: 'POST' })
         const origin = request.headers.get('Origin')

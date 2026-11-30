@@ -1,6 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react'
 import type { Empreendimento } from '@/content/empreendimentos'
-import { office } from '@/content/site'
 import { useEmpreendimentos } from '@/features/empreendimentos/useEmpreendimentos'
 import { maskPhone, validate, type ContactErrors, type ContactValues } from './validate'
 
@@ -25,7 +24,9 @@ export function ContactForm({ projeto, quick = false }: { projeto?: Empreendimen
   const [intent, setIntent] = useState<ContactIntent>(projeto ? 'empreendimentos' : 'geral')
   const [preferences, setPreferences] = useState<ContactPreference[]>([])
   const [projectSlug, setProjectSlug] = useState(projeto?.slug ?? '')
-  const [contactUrl, setContactUrl] = useState('')
+  const [submitted, setSubmitted] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
   const formRef = useRef<HTMLFormElement>(null)
   const doneRef = useRef<HTMLDivElement>(null)
   const selectedIntent = intents.find((option) => option.id === intent)!
@@ -36,7 +37,7 @@ export function ContactForm({ projeto, quick = false }: { projeto?: Empreendimen
     if (errors[key]) setErrors((current) => ({ ...current, [key]: undefined }))
   }
 
-  const onSubmit = (event: FormEvent) => {
+  const onSubmit = async (event: FormEvent) => {
     event.preventDefault()
     const nextErrors = validate(values)
     setErrors(nextErrors)
@@ -45,51 +46,40 @@ export function ContactForm({ projeto, quick = false }: { projeto?: Empreendimen
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
       return
     }
-
-    const message = [
-      `Assunto: ${selectedIntent.subject}`,
-      selectedProject && `Empreendimento: ${selectedProject.name}`,
-      `Preferência de retorno: ${preferences.length ? preferences.map((preference) => preference === 'email' ? 'E-mail' : 'Celular').join(' e ') : 'Sem preferência'}`,
-      `Nome: ${values.nome}`,
-      `Telefone: ${values.telefone}`,
-      `E-mail: ${values.email}`,
-      '',
-      values.mensagem,
-    ].filter((line): line is string => Boolean(line)).join('\n')
-    const isSalesContact = intent === 'empreendimentos'
-    const url = isSalesContact
-      ? `${office.whatsappHref}?text=${encodeURIComponent(message)}`
-      : `mailto:${office.email}?subject=${encodeURIComponent(selectedIntent.subject)}&body=${encodeURIComponent(message)}`
-    setContactUrl(url)
-    window.open(url, '_blank', 'noopener,noreferrer')
-    window.setTimeout(() => doneRef.current?.focus(), 0)
+    setIsSubmitting(true)
+    setSubmitError('')
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          ...values,
+          assuntoId: intent,
+          assunto: selectedIntent.subject,
+          empreendimento: selectedProject?.name ?? null,
+          preferencias: preferences.map((preference) => preference === 'email' ? 'E-mail' : 'Celular').join(', ') || 'Sem preferência',
+        }),
+      })
+      if (!response.ok) {
+        const result = await response.json().catch(() => null) as { error?: string } | null
+        throw new Error(result?.error || 'Não foi possível enviar sua mensagem. Tente novamente.')
+      }
+      setSubmitted(true)
+      window.setTimeout(() => doneRef.current?.focus(), 0)
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Não foi possível enviar sua mensagem. Tente novamente.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
-  if (contactUrl) {
-    const channel = intent === 'empreendimentos' ? 'WhatsApp' : 'e-mail'
+  if (submitted) {
     return (
       <div ref={doneRef} tabIndex={-1} role="status" className={`border-t ${quick ? 'border-white/50 text-white' : 'border-wine'} pt-6 outline-none`}>
-        <h2 className="text-3xl">Sua mensagem está pronta.</h2>
+        <h2 className="text-3xl">Mensagem enviada.</h2>
         <p className={`mt-3 max-w-xl leading-relaxed ${quick ? 'text-white/80' : 'text-muted'}`}>
-          Revise os dados e envie a mensagem pelo {channel}. Nada é transmitido ou armazenado por este site.
+          Recebemos seus dados e a equipe da Tecvale entrará em contato.
         </p>
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <a
-            href={contactUrl}
-            target="_blank"
-            rel="noreferrer"
-            className={`inline-flex min-h-12 cursor-pointer items-center px-5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${quick ? 'bg-white text-wine hover:bg-white/90 focus-visible:outline-white' : 'bg-wine text-white hover:bg-wine-dark focus-visible:outline-wine'}`}
-          >
-            {channel === 'WhatsApp' ? 'Abrir conversa no WhatsApp' : 'Abrir e-mail'}
-          </a>
-          <button
-            type="button"
-            onClick={() => setContactUrl('')}
-            className={`inline-flex min-h-11 cursor-pointer items-center border-b px-1 text-sm transition-colors ${quick ? 'border-white/60 text-white hover:border-white' : 'border-ink hover:border-wine hover:text-wine'}`}
-          >
-            Voltar e editar
-          </button>
-        </div>
       </div>
     )
   }
@@ -210,11 +200,12 @@ export function ContactForm({ projeto, quick = false }: { projeto?: Empreendimen
       </fieldset>}
 
       <div className={quick ? 'flex flex-wrap items-center justify-end gap-x-4 gap-y-2' : ''}>
-        <button type="submit" className={`inline-flex cursor-pointer items-center gap-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 ${quick ? 'min-h-11 px-2 text-white hover:text-white/75 focus-visible:outline-white' : 'min-h-12 bg-wine px-5 text-white hover:bg-wine-dark focus-visible:outline-wine'}`}>
-          {quick ? 'Enviar' : intent === 'empreendimentos' ? 'Continuar pelo WhatsApp' : 'Continuar por e-mail'}
+        <button type="submit" disabled={isSubmitting} className={`inline-flex cursor-pointer items-center gap-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-wait disabled:opacity-60 ${quick ? 'min-h-11 px-2 text-white hover:text-white/75 focus-visible:outline-white' : 'min-h-12 bg-wine px-5 text-white hover:bg-wine-dark focus-visible:outline-wine'}`}>
+          {isSubmitting ? 'Enviando…' : 'Enviar mensagem'}
           {quick && <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-4"><path d="M3 10h13M10 4l6 6-6 6" /></svg>}
         </button>
-        <p className={`${quick ? 'w-full text-right text-white/75' : 'mt-3 text-muted'} text-xs`}>Você poderá revisar a mensagem antes de enviá-la.</p>
+        <p className={`${quick ? 'w-full text-right text-white/75' : 'mt-3 text-muted'} text-xs`}>Seus dados serão enviados à equipe Tecvale para atendimento.</p>
+        {submitError && <p role="alert" className={`w-full text-sm ${quick ? 'text-white' : 'text-wine'}`}>{submitError}</p>}
       </div>
     </form>
   )

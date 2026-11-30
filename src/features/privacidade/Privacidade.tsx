@@ -39,13 +39,13 @@ export function Privacidade() {
           <section id="dados-coletados" aria-labelledby="dados-coletados-title" className="scroll-mt-28 border-t border-ink/15 mt-12 py-12 md:mt-16 md:py-16">
             <h2 id="dados-coletados-title" className="text-2xl md:text-4xl">1. Dados coletados</h2>
             <p className={bodyClass}>
-              Ao interagir com nosso site, especialmente ao preencher o formulário de pré-cadastro, coletamos os seguintes dados pessoais: nome completo, e-mail, telefone ou WhatsApp e tipo de interesse (investimento ou moradia).
+              Ao preencher o formulário de contato, coletamos nome completo, e-mail, telefone, mensagem, assunto, empreendimento de interesse e preferência de retorno, quando informada.
             </p>
           </section>
 
           <section id="finalidade" aria-labelledby="finalidade-title" className="scroll-mt-28 border-t border-ink/15 py-12 md:py-16">
             <h2 id="finalidade-title" className="text-2xl md:text-4xl">2. Finalidade do tratamento</h2>
-            <p className={bodyClass}>Os dados coletados são utilizados exclusivamente para:</p>
+            <p className={bodyClass}>Os dados informados no formulário são encaminhados à equipe Tecvale e utilizados para:</p>
             <ul className="mt-5 max-w-3xl list-disc space-y-3 pl-5 text-base leading-relaxed text-muted">
               <li>Contato comercial direto relacionado ao empreendimento ARES Aquarius.</li>
               <li>Envio de informações detalhadas, propostas e condições comerciais.</li>
@@ -57,7 +57,7 @@ export function Privacidade() {
           <section id="base-legal" aria-labelledby="base-legal-title" className="scroll-mt-28 border-t border-ink/15 py-12 md:py-16">
             <h2 id="base-legal-title" className="text-2xl md:text-4xl">3. Base legal</h2>
             <p className={bodyClass}>
-              O tratamento dos dados pessoais é realizado com base no consentimento do titular (art. 7º, inciso I, da LGPD), fornecido de forma livre, informada e inequívoca no momento do envio do formulário, bem como na execução de procedimentos preliminares relacionados a contrato do qual o titular seja parte (art. 7º, inciso V, da LGPD).
+              O tratamento é realizado para atender à solicitação do titular e executar procedimentos preliminares relacionados a contrato, conforme o art. 7º, inciso V, da LGPD. Outras finalidades dependem da base legal aplicável.
             </p>
           </section>
 
@@ -66,7 +66,7 @@ export function Privacidade() {
             <p className={bodyClass}>A Tecvale não comercializa nem aluga dados pessoais. O compartilhamento ocorre exclusivamente com:</p>
             <ul className="mt-5 max-w-3xl list-disc space-y-3 pl-5 text-base leading-relaxed text-muted">
               <li><span className="text-ink">Imobiliária parceira:</span> MORÁBILI GESTÃO &amp; SOLUÇÕES LTDA., CNPJ 14.511.903/0001-41, CRECI 32934-J, estritamente para viabilizar o atendimento comercial e a apresentação do empreendimento.</li>
-              <li><span className="text-ink">Provedores de infraestrutura tecnológica:</span> hospedagem do site e sistemas de CRM, que também devem cumprir as diretrizes da LGPD.</li>
+              <li><span className="text-ink">Provedores de infraestrutura tecnológica:</span> hospedagem do site e plataforma de atendimento/CRM que recebe as mensagens do formulário.</li>
             </ul>
           </section>
 

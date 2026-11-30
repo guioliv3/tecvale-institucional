@@ -1,5 +1,19 @@
 # Feed do Instagram no Cloudflare Worker
 
+## Formulários de contato
+
+O site envia os formulários da Home e da página de Contato para `POST /api/contact`. O Worker valida os campos e encaminha um JSON ao webhook configurado como segredo `IMOBILEAD_WEBHOOK_URL`.
+
+O segredo já está cadastrado no Cloudflare. Para um novo ambiente, cadastre a URL sem adicioná-la ao código ou a `wrangler.jsonc`:
+
+```sh
+pnpm exec wrangler secret put IMOBILEAD_WEBHOOK_URL
+```
+
+Cole a URL do webhook quando o Wrangler solicitar o valor. O segredo fica no ambiente de produção do Worker. Depois, publique com `pnpm worker:deploy`.
+
+O Worker envia ao Imobilead os campos `nome`, `telefone`, `email`, `produto` e `observacao`. O produto recebe o empreendimento selecionado ou o assunto do contato; a observação reúne assunto, preferência de retorno e mensagem.
+
 ## Fluxo atual de demonstração
 
 ```text

@@ -131,11 +131,11 @@ export function Contato() {
                   },
                   {
                     question: 'Já sou cliente. Como entro em contato?',
-                    answer: 'Selecione “Relacionamento com clientes” e descreva o que precisa. Ao continuar, o site prepara uma mensagem de e-mail para você revisar e enviar.',
+                    answer: 'Selecione “Relacionamento com clientes” e descreva o que precisa. A equipe Tecvale receberá sua mensagem pelo formulário.',
                   },
                   {
                     question: 'A mensagem é enviada diretamente pelo site?',
-                    answer: 'Não. O formulário abre uma mensagem preenchida no e-mail ou no WhatsApp, conforme o assunto selecionado. Você pode revisar e enviar pelo aplicativo.',
+                    answer: 'Sim. Ao enviar, seus dados são encaminhados com segurança à equipe Tecvale para atendimento.',
                   },
                   {
                     question: 'Onde fica o escritório da Tecvale?',
