@@ -11,7 +11,6 @@
   },
   "ai": { "binding": "AI" },
   "vars": {
-    "INSTAGRAM_FEED_MODE": "mock",
     "VITE_SANITY_PROJECT_ID": "nwyyn8h9",
     "VITE_SANITY_DATASET": "production"
   }

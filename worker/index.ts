@@ -1,9 +1,6 @@
-import { getMockInstagramFeed } from './providers/mockInstagramFeed'
-
 type WorkerEnvironment = {
   ASSETS: { fetch: (request: Request) => Promise<Response> }
   IMOBILEAD_WEBHOOK_URL?: string
-  INSTAGRAM_FEED_MODE?: 'mock' | 'meta'
   AI: { run: (model: string, input: { messages: { role: string; content: string }[]; temperature: number; max_completion_tokens: number; chat_template_kwargs: { enable_thinking: boolean } }) => Promise<{ response?: string; choices?: { message?: { content?: string } }[] }> }
 }
 
@@ -140,22 +137,7 @@ export default {
           return json({ error: 'Não foi possível traduzir o conteúdo.' }, 502)
         }
       }
-      if (pathname !== '/api/instagram/posts') {
-        return json({ error: 'Rota de API não encontrada.' }, 404)
-      }
-
-      if (request.method !== 'GET') {
-        return json({ error: 'Método não permitido.' }, 405, { Allow: 'GET' })
-      }
-
-      if (env.INSTAGRAM_FEED_MODE !== 'mock') {
-        return json(
-          { error: 'A conexão oficial com o Instagram ainda não foi configurada.' },
-          501,
-        )
-      }
-
-      return json(getMockInstagramFeed())
+      return json({ error: 'Rota de API não encontrada.' }, 404)
     }
 
     return env.ASSETS.fetch(request)

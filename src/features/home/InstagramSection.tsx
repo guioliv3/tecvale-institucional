@@ -1,99 +1,99 @@
 import { useEffect, useState } from 'react'
 import { Eyebrow } from '@/components/ui/Eyebrow'
-import { mockInstagramFeedPosts, type InstagramFeedPost } from '@/content/instagramFeed'
 
 const instagramUrl = 'https://www.instagram.com/tecvaleconstrutora/'
+const feedUrl = 'https://feeds.behold.so/3va4dzQidHdIK5KDevfg'
 
-type FeedResponse = {
-  mode: 'mock' | 'meta'
-  posts: InstagramFeedPost[]
+type BeholdPost = {
+  id: string
+  permalink: string
+  caption?: string
+  prunedCaption?: string
+  altText?: string
+  mediaUrl?: string
+  thumbnailUrl?: string
+  sizes?: { medium?: { mediaUrl?: string } }
 }
 
-function PostActions() {
-  return (
-    <div className="flex items-center justify-between text-ink" aria-hidden="true">
-      <div className="flex items-center gap-3">
-        <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.5">
-          <path d="M20.8 8.7c0 4.1-8.8 10-8.8 10s-8.8-5.9-8.8-10a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z" />
-        </svg>
-        <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.5">
-          <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z" />
-        </svg>
-        <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.5">
-          <path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13" />
-        </svg>
-      </div>
-      <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-4-6 4V4.8Z" />
-      </svg>
-    </div>
-  )
-}
+function InstagramPostCard({ post, profilePictureUrl, onProfilePictureError }: {
+  post: BeholdPost
+  profilePictureUrl: string | null
+  onProfilePictureError: () => void
+}) {
+  const imageUrl = post.sizes?.medium?.mediaUrl || post.thumbnailUrl || post.mediaUrl
+  const caption = post.caption || post.prunedCaption || 'Publicação da Tecvale'
+  const previewCaption = caption.replace(/\s+/g, ' ').trim()
 
-function InstagramPostCard({ post }: { post: InstagramFeedPost }) {
   return (
     <article className="min-w-0 border-b border-ink/15 pb-5">
-      <div className="flex items-center justify-between gap-3 py-3">
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="grid size-9 shrink-0 place-items-center border border-wine text-sm font-medium text-wine">
-            T
-          </span>
-          <div className="min-w-0">
-            <p className="truncate text-xs font-semibold">tecvaleconstrutora</p>
-            <p className="truncate text-[11px] text-muted">{post.project}</p>
-          </div>
+      {profilePictureUrl && (
+        <div className="flex items-center gap-3 py-3">
+          <img
+            src={profilePictureUrl}
+            alt=""
+            loading="lazy"
+            onError={onProfilePictureError}
+            className="size-9 shrink-0 rounded-full object-cover"
+          />
+          <p className="truncate text-xs font-semibold">tecvaleconstrutora</p>
         </div>
-        <span className="shrink-0 text-[9px] uppercase tracking-[0.12em] text-wine">
-          Mockup
-        </span>
-      </div>
+      )}
 
-      <img
-        src={post.imageUrl}
-        alt={post.imageAlt}
-        loading="lazy"
-        className="aspect-square w-full object-cover"
-      />
+      <a href={post.permalink} target="_blank" rel="noopener noreferrer" aria-label={'Ver publicação da Tecvale no Instagram: ' + caption.slice(0, 80)}>
+        <img
+          src={imageUrl}
+          alt={post.altText || caption.slice(0, 120)}
+          loading="lazy"
+          className="h-auto w-full"
+        />
+      </a>
 
-      <div className="pt-3">
-        <PostActions />
-        <p className="mt-3 text-xs leading-5 text-ink">
-          <span className="font-semibold">{post.project}</span> {post.caption}
-        </p>
-        <p className="mt-2 text-[10px] uppercase tracking-[0.12em] text-muted">
-          Publicação ilustrativa
-        </p>
-      </div>
+      <p className="mt-3 line-clamp-5 h-[6.25rem] text-xs leading-5 text-ink">{previewCaption}</p>
+      <a
+        href={post.permalink}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-3 inline-flex text-xs text-wine hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wine"
+      >
+        Ver publicação no Instagram ↗
+      </a>
     </article>
   )
 }
 
 export function InstagramSection() {
-  const [posts, setPosts] = useState(mockInstagramFeedPosts)
-  const [isMock, setIsMock] = useState(true)
+  const [posts, setPosts] = useState<BeholdPost[]>([])
+  const [profilePictureUrl, setProfilePictureUrl] = useState<string | null>(null)
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     const controller = new AbortController()
 
-    fetch('/api/instagram/posts', {
-      headers: { Accept: 'application/json' },
-      signal: controller.signal,
-    })
-      .then(async (response) => {
-        if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
-          throw new Error('Feed indisponível')
-        }
-
-        return (await response.json()) as FeedResponse
+    fetch(feedUrl, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error('Feed indisponível')
+        return response.json() as Promise<{ posts?: BeholdPost[]; profilePictureUrl?: string }>
       })
       .then((feed) => {
-        if (feed.posts?.length) {
-          setPosts(feed.posts.slice(0, 4))
-          setIsMock(feed.mode !== 'meta')
-        }
+        if (!Array.isArray(feed.posts)) throw new Error('Feed inválido')
+        setProfilePictureUrl(
+          typeof feed.profilePictureUrl === 'string' && feed.profilePictureUrl.startsWith('https://')
+            ? feed.profilePictureUrl
+            : null,
+        )
+        setPosts(feed.posts.filter((post) =>
+          post != null
+          && typeof post.id === 'string'
+          && typeof post.permalink === 'string'
+          && post.permalink.startsWith('https://www.instagram.com/')
+          && typeof (post.sizes?.medium?.mediaUrl || post.thumbnailUrl || post.mediaUrl) === 'string',
+        ).slice(0, 4))
       })
       .catch(() => {
-        // No preview local, mantém os mockups até a rota do Worker estar disponível.
+        if (!controller.signal.aborted) setPosts([])
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false)
       })
 
     return () => controller.abort()
@@ -105,14 +105,12 @@ export function InstagramSection() {
         <div className="grid items-end gap-8 border-t border-ink/15 pt-8 md:grid-cols-12 md:gap-12 md:pt-10">
           <div className="md:col-span-8">
             <Eyebrow>Instagram · @tecvaleconstrutora</Eyebrow>
-            <h2 className="mt-4 max-w-3xl text-3xl md:text-5xl">
-              Acompanhe de perto o que estamos construindo.
-            </h2>
+            <h2 className="mt-4 max-w-3xl text-3xl md:text-5xl">Acompanhe de perto o que estamos construindo.</h2>
           </div>
           <a
             href={instagramUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="inline-flex w-fit items-center gap-3 text-sm text-wine transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wine md:col-span-4 md:justify-self-end"
           >
             Ver perfil no Instagram
@@ -120,16 +118,22 @@ export function InstagramSection() {
           </a>
         </div>
 
-        {isMock && (
-          <div className="mt-8 flex flex-col gap-2 border-y border-ink/15 py-4 text-xs leading-5 text-muted sm:flex-row sm:items-center sm:justify-between">
-            <p>Mockups para apresentação: imagens e legendas são ilustrativas.</p>
-            <p className="text-wine">Feed real após autorização da conta</p>
+        {posts.length > 0 ? (
+          <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4 lg:gap-x-7">
+            {posts.map((post) => (
+              <InstagramPostCard
+                key={post.id}
+                post={post}
+                profilePictureUrl={profilePictureUrl}
+                onProfilePictureError={() => setProfilePictureUrl(null)}
+              />
+            ))}
           </div>
+        ) : (
+          <p className="mt-8 text-sm text-muted" role="status">
+            {loading ? 'Carregando publicações…' : 'As publicações estão indisponíveis no momento. Acesse o perfil no Instagram.'}
+          </p>
         )}
-
-        <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4 lg:gap-x-7">
-          {posts.map((post) => <InstagramPostCard key={post.id} post={post} />)}
-        </div>
       </div>
     </section>
   )
