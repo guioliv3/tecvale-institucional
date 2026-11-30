@@ -81,10 +81,9 @@ function ImageLightbox({ photos, initialIndex, label, onClose }: {
   )
 }
 
-export function ProjectImageGallery({ photos, variant, illustrative = false }: {
+export function ProjectImageGallery({ photos, variant }: {
   photos: ProjectPhoto[]
   variant: 'architectural' | 'features'
-  illustrative?: boolean
 }) {
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
@@ -101,7 +100,7 @@ export function ProjectImageGallery({ photos, variant, illustrative = false }: {
         <div className="grid grid-cols-2 gap-2 md:h-[22rem] md:grid-cols-3 md:grid-rows-2 xl:h-[26rem]">
           <div className={`relative min-w-0 ${previews.length ? 'col-span-2' : 'col-span-2 md:col-span-3'} aspect-[16/10] md:row-span-2 md:aspect-auto`}>
             <button type="button" onClick={() => setLightboxIndex(selected)} aria-label={`Ampliar foto ${selected + 1} de ${photos.length}`} className="group block h-full w-full cursor-zoom-in overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine">
-              <Photo photo={photos[selected]} sizes="(min-width: 768px) 65vw, 100vw" tag={illustrative} className="h-full w-full transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none" />
+              <Photo photo={photos[selected]} sizes="(min-width: 768px) 65vw, 100vw" tag={false} className="h-full w-full transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none" />
             </button>
             {photos.length > 1 && <>
               <GalleryArrow previous onClick={() => move(-1)} />
@@ -110,7 +109,7 @@ export function ProjectImageGallery({ photos, variant, illustrative = false }: {
           </div>
           {previews.map((index) => (
             <button key={index} type="button" onClick={() => setSelectedIndex(index)} aria-label={`Mostrar foto ${index + 1} no quadro grande`} className={`block min-w-0 overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine ${previews.length === 1 ? 'col-span-2 md:col-span-1 md:row-span-2' : 'aspect-[4/3] md:aspect-auto'}`}>
-              <Photo photo={photos[index]} sizes="(min-width: 768px) 33vw, 50vw" tag={illustrative} className="h-full w-full transition-opacity hover:opacity-80" />
+              <Photo photo={photos[index]} sizes="(min-width: 768px) 33vw, 50vw" tag={false} className="h-full w-full transition-opacity hover:opacity-80" />
             </button>
           ))}
         </div>
@@ -118,7 +117,7 @@ export function ProjectImageGallery({ photos, variant, illustrative = false }: {
         <>
           <div className="relative">
             <button type="button" onClick={() => setLightboxIndex(selected)} aria-label={`Ampliar foto ${selected + 1} de ${photos.length}`} className="group block w-full cursor-zoom-in overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine">
-              <Photo photo={photos[selected]} sizes="(min-width: 768px) 50vw, 100vw" tag={illustrative} className="aspect-[4/3] w-full transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none" />
+              <Photo photo={photos[selected]} sizes="(min-width: 768px) 50vw, 100vw" tag={false} className="aspect-[4/3] w-full transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none" />
             </button>
             {photos.length > 1 && <>
               <GalleryArrow previous onClick={() => move(-1)} />

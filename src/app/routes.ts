@@ -1,25 +1,18 @@
 import { createBrowserRouter } from 'react-router'
 import { RootLayout } from '@/components/layout/RootLayout'
-import { HomePage } from '@/pages/HomePage'
-import { CatalogoPage } from '@/pages/CatalogoPage'
-import { EmpreendimentoPage } from '@/pages/EmpreendimentoPage'
-import { SobrePage } from '@/pages/SobrePage'
-import { ContatoPage } from '@/pages/ContatoPage'
-import { PrivacidadePage } from '@/pages/PrivacidadePage'
-import { NotFoundPage } from '@/pages/NotFoundPage'
 
 export const router = createBrowserRouter([
   {
     path: '/',
     Component: RootLayout,
     children: [
-      { index: true, Component: HomePage },
-      { path: 'empreendimentos', Component: CatalogoPage },
-      { path: 'empreendimentos/:slug', Component: EmpreendimentoPage },
-      { path: 'sobre', Component: SobrePage },
-      { path: 'contato', Component: ContatoPage },
-      { path: 'politica-de-privacidade', Component: PrivacidadePage },
-      { path: '*', Component: NotFoundPage },
+      { index: true, lazy: () => import('@/pages/HomePage').then(({ HomePage }) => ({ Component: HomePage })) },
+      { path: 'empreendimentos', lazy: () => import('@/pages/CatalogoPage').then(({ CatalogoPage }) => ({ Component: CatalogoPage })) },
+      { path: 'empreendimentos/:slug', lazy: () => import('@/pages/EmpreendimentoPage').then(({ EmpreendimentoPage }) => ({ Component: EmpreendimentoPage })) },
+      { path: 'sobre', lazy: () => import('@/pages/SobrePage').then(({ SobrePage }) => ({ Component: SobrePage })) },
+      { path: 'contato', lazy: () => import('@/pages/ContatoPage').then(({ ContatoPage }) => ({ Component: ContatoPage })) },
+      { path: 'politica-de-privacidade', lazy: () => import('@/pages/PrivacidadePage').then(({ PrivacidadePage }) => ({ Component: PrivacidadePage })) },
+      { path: '*', lazy: () => import('@/pages/NotFoundPage').then(({ NotFoundPage }) => ({ Component: NotFoundPage })) },
     ],
   },
 ], { basename: window.location.pathname === '/en' || window.location.pathname.startsWith('/en/') ? '/en' : '/' })

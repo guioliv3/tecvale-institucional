@@ -49,8 +49,6 @@ export type Empreendimento = {
   heroMobile?: Photo
   gallery: Photo[]
   featuresGallery?: Photo[]
-  featuresImage?: Photo
-  illustrativeMedia?: boolean
   plans: Plan[]
   features: { title: string; text: string }[]
   specs: { label: string; value: string }[]

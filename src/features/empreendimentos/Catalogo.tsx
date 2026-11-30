@@ -70,7 +70,7 @@ export function Catalogo() {
       <HeroCarousel
         compact
         title="Empreendimentos"
-        cover={{ src: img('concreto.jpg'), alt: 'Detalhe de arquitetura em concreto (imagem ilustrativa).' }}
+        cover={{ src: img('transition-region.webp'), alt: 'Perspectiva do Ares Aquarius e da região ao entardecer.' }}
         description="Conheça os lançamentos, projetos em obras e empreendimentos entregues pela Tecvale. Compare localização, tipologia, área e etapa."
       />
 

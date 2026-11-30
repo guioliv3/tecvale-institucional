@@ -2,11 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { nav } from '@/content/site'
 
-export function Brand({ className = '' }: { className?: string }) {
-  // Marca tipográfica provisória até o logotipo oficial.
-  return <span className={`font-serif text-2xl font-normal tracking-[0.28em] ${className}`}>TECVALE</span>
-}
-
 export function Header() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()

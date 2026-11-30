@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 
 const instagramUrl = 'https://www.instagram.com/tecvaleconstrutora/'
@@ -62,14 +62,17 @@ function InstagramPostCard({ post, profilePictureUrl, onProfilePictureError }: {
 }
 
 export function InstagramSection() {
+  const sectionRef = useRef<HTMLElement>(null)
   const [posts, setPosts] = useState<BeholdPost[]>([])
   const [profilePictureUrl, setProfilePictureUrl] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     const controller = new AbortController()
+    const section = sectionRef.current
+    if (!section) return
 
-    fetch(feedUrl, { signal: controller.signal })
+    const loadFeed = () => fetch(feedUrl, { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error('Feed indisponível')
         return response.json() as Promise<{ posts?: BeholdPost[]; profilePictureUrl?: string }>
@@ -96,11 +99,26 @@ export function InstagramSection() {
         if (!controller.signal.aborted) setLoading(false)
       })
 
-    return () => controller.abort()
+    if (!('IntersectionObserver' in window)) {
+      void loadFeed()
+      return () => controller.abort()
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      void loadFeed()
+    }, { rootMargin: '600px 0px' })
+    observer.observe(section)
+
+    return () => {
+      observer.disconnect()
+      controller.abort()
+    }
   }, [])
 
   return (
-    <section className="py-20 md:py-28">
+    <section ref={sectionRef} className="py-20 md:py-28">
       <div className="frame-x mx-auto max-w-[1600px]">
         <div className="grid items-end gap-8 border-t border-ink/15 pt-8 md:grid-cols-12 md:gap-12 md:pt-10">
           <div className="md:col-span-8">

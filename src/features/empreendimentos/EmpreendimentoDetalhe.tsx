@@ -6,7 +6,6 @@ import { PageSectionNav, type PageSection } from '@/components/ui/PageSectionNav
 import { Photo, sanityImageUrl } from '@/components/ui/Photo'
 import { ProjectCard } from './ProjectCard'
 import { ProjectImageGallery } from './ProjectImageGallery'
-import { PlanDiagram } from './PlanDiagram'
 
 function getRelatedProjects(project: Empreendimento, portfolioEmpreendimentos: Empreendimento[]) {
   return portfolioEmpreendimentos
@@ -77,7 +76,7 @@ function PlanZoomViewer({ plan }: { plan: Plan }) {
   )
 }
 
-function PlansSection({ plans, illustrative }: { plans: Plan[]; illustrative?: boolean }) {
+function PlansSection({ plans }: { plans: Plan[] }) {
   const [selectedName, setSelectedName] = useState(plans[0]?.name)
   const selectedPlan = plans.find((plan) => plan.name === selectedName) ?? plans[0]
 
@@ -106,11 +105,7 @@ function PlansSection({ plans, illustrative }: { plans: Plan[]; illustrative?: b
 
       <div className="project-detail-plan-layout mt-8 grid gap-8">
         <div id="planta-selecionada" className="project-detail-plan-visual flex items-center justify-center bg-surface p-6 md:p-8">
-          {selectedPlan.image ? (
-            <PlanZoomViewer key={selectedPlan.name} plan={selectedPlan} />
-          ) : (
-            <PlanDiagram />
-          )}
+          <PlanZoomViewer key={selectedPlan.name} plan={selectedPlan} />
         </div>
         <div>
           <h3 className="font-serif text-2xl leading-snug">{selectedPlan.name}</h3>
@@ -128,9 +123,6 @@ function PlansSection({ plans, illustrative }: { plans: Plan[]; illustrative?: b
               <dd className="text-right text-sm">{selectedPlan.suites}</dd>
             </div>
           </dl>
-          {!selectedPlan.image && (
-            <p className="mt-4 text-xs leading-relaxed text-muted">Esquema provisório. A planta oficial será exibida quando estiver disponível.</p>
-          )}
           {selectedPlan.details && selectedPlan.details.length > 0 && (
             <ul className="mt-4 divide-y divide-ink/10 border-t border-ink/15 text-sm leading-relaxed text-muted">
               {selectedPlan.details.map((detail) => <li key={detail} className="py-1.5">{detail}</li>)}
@@ -138,7 +130,6 @@ function PlansSection({ plans, illustrative }: { plans: Plan[]; illustrative?: b
           )}
         </div>
       </div>
-      {illustrative && <p className="mt-5 text-xs leading-relaxed text-muted">Plantas ilustrativas.</p>}
     </section>
   )
 }
@@ -153,7 +144,8 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`
     : undefined)
   const relatedProjects = getRelatedProjects(p, portfolio)
-  const featurePhotos = p.featuresGallery?.length ? p.featuresGallery : p.featuresImage ? [p.featuresImage] : []
+  const featurePhotos = p.featuresGallery ?? []
+  const plansWithImages = p.plans.filter((plan) => plan.image)
   const unitCount = p.specs.find((spec) => spec.label.toLowerCase() === 'unidades')?.value
   const quickFacts = [
     ...(p.bedrooms ? [{ label: 'Tipologia', value: p.bedrooms }] : []),
@@ -165,7 +157,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
     { id: 'apresentacao', label: 'Apresentação' },
     ...(p.gallery.length > 0 ? [{ id: 'galeria', label: 'Galeria' }] : []),
     ...(p.features.length > 0 || featurePhotos.length > 0 ? [{ id: 'diferenciais', label: 'Diferenciais e lazer' }] : []),
-    ...(p.plans.length > 0 ? [{ id: 'plantas', label: 'Plantas e tipologias' }] : []),
+    ...(plansWithImages.length > 0 ? [{ id: 'plantas', label: 'Plantas e tipologias' }] : []),
     { id: 'localizacao', label: 'Localização' },
     { id: 'etapa', label: 'Etapa e ficha técnica' },
     { id: 'contato-comercial', label: 'Contato comercial' },
@@ -238,8 +230,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
             {p.gallery.length > 0 && (
               <section id="galeria" aria-labelledby="galeria-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
                 <h2 id="galeria-title" className="text-3xl md:text-5xl">Galeria arquitetônica.</h2>
-                <div className="mt-8"><ProjectImageGallery key={p.slug} photos={p.gallery} variant="architectural" illustrative={p.illustrativeMedia} /></div>
-                {p.illustrativeMedia && <p className="mt-4 text-xs leading-relaxed text-muted">Mockups ilustrativos para validação visual; não representam imagens ou especificações oficiais do empreendimento.</p>}
+                <div className="mt-8"><ProjectImageGallery key={p.slug} photos={p.gallery} variant="architectural" /></div>
               </section>
             )}
 
@@ -247,8 +238,8 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
               <section id="diferenciais" aria-labelledby="diferenciais-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
                 <h2 id="diferenciais-title" className="max-w-3xl text-3xl md:text-5xl">Diferenciais e áreas de lazer.</h2>
                 <div className={`mt-8 grid gap-3 md:gap-5 ${featurePhotos.length && p.features.length ? 'md:grid-cols-2' : ''}`}>
-                  {featurePhotos.length > 0 && <ProjectImageGallery key={p.slug} photos={featurePhotos} variant="features" illustrative={p.illustrativeMedia} />}
-                  {p.features.length > 0 ? (
+                  {featurePhotos.length > 0 && <ProjectImageGallery key={p.slug} photos={featurePhotos} variant="features" />}
+                  {p.features.length > 0 && (
                     <ul className="grid gap-x-8 sm:grid-cols-2">
                       {p.features.map((feature) => (
                         <li key={feature.title} className="border-t border-ink/15 py-5 md:py-6">
@@ -257,19 +248,12 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
                         </li>
                       ))}
                     </ul>
-                  ) : p.illustrativeMedia ? (
-                    <div className="flex flex-col justify-center bg-surface px-6 py-8 md:px-8">
-                      <p className="text-[10px] uppercase tracking-[0.16em] text-wine">Prévia ilustrativa</p>
-                      <p className="mt-3 max-w-lg font-serif text-2xl leading-snug">Uma referência visual para imaginar os espaços do empreendimento.</p>
-                      <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted">Os diferenciais e itens de lazer serão apresentados após a validação das informações oficiais.</p>
-                    </div>
-                  ) : null}
+                  )}
                 </div>
-                {featurePhotos.length > 0 && p.illustrativeMedia && <p className="mt-4 text-xs leading-relaxed text-muted">Imagens ilustrativas dos ambientes. Consulte a equipe comercial para confirmar as especificações do empreendimento.</p>}
               </section>
             )}
 
-            {p.plans.length > 0 && <PlansSection key={p.slug} plans={p.plans} illustrative={p.illustrativeMedia} />}
+            {plansWithImages.length > 0 && <PlansSection key={p.slug} plans={plansWithImages} />}
 
             <section id="localizacao" aria-labelledby="localizacao-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
               <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12">

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { img } from '@/content/empreendimentos'
+import { imageSrcSet } from '@/components/ui/Photo'
 
 // `ratio` e `offset` criam o desalinhamento vertical do carrossel.
 const items = [
@@ -34,8 +35,9 @@ export function GalleryCarousel() {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let frame = 0
     let previousTime = 0
+    let visible = false
     const advance = (time: number) => {
-      if (previousTime && !hovered.current && !drag.current && document.activeElement !== el && !reducedMotion.matches) {
+      if (previousTime && !hovered.current && !drag.current && document.activeElement !== el) {
         const loopWidth = (el.children[items.length] as HTMLElement).offsetLeft - (el.children[0] as HTMLElement).offsetLeft
         el.scrollLeft += Math.min(time - previousTime, 50) * 0.035
         if (el.scrollLeft >= loopWidth) el.scrollLeft -= loopWidth
@@ -43,9 +45,36 @@ export function GalleryCarousel() {
       previousTime = time
       frame = requestAnimationFrame(advance)
     }
-    frame = requestAnimationFrame(advance)
-    return () => {
+    const stop = () => {
       cancelAnimationFrame(frame)
+      frame = 0
+      previousTime = 0
+    }
+    const updateAnimation = () => {
+      if (!visible || document.hidden || reducedMotion.matches) {
+        stop()
+      } else if (!frame) {
+        frame = requestAnimationFrame(advance)
+      }
+    }
+    const observer = 'IntersectionObserver' in window
+      ? new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting
+          updateAnimation()
+        }, { rootMargin: '200px' })
+      : null
+    if (observer) observer.observe(el)
+    else {
+      visible = true
+      updateAnimation()
+    }
+    document.addEventListener('visibilitychange', updateAnimation)
+    reducedMotion.addEventListener('change', updateAnimation)
+    return () => {
+      stop()
+      observer?.disconnect()
+      document.removeEventListener('visibilitychange', updateAnimation)
+      reducedMotion.removeEventListener('change', updateAnimation)
       el.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
     }
@@ -92,7 +121,7 @@ export function GalleryCarousel() {
             className={`relative w-[62vw] shrink-0 overflow-hidden bg-surface md:w-[calc((100vw-4rem-8rem)/5)] ${it.groupStart ? 'ml-5 md:ml-10' : ''} ${it.offset}`}
             style={{ aspectRatio: it.ratio }}
           >
-            <img src={img(it.file)} alt={it.alt} draggable={false} loading="lazy" className="h-full w-full object-cover" />
+            <img src={img(it.file)} srcSet={imageSrcSet(img(it.file))} sizes="(min-width: 768px) 20vw, 62vw" alt={it.alt} draggable={false} loading="lazy" className="h-full w-full object-cover" />
             <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent px-3 pb-3 pt-10 text-white md:px-4 md:pb-4">
               <span className="block text-xs leading-tight md:text-sm">{it.project}</span>
             </figcaption>

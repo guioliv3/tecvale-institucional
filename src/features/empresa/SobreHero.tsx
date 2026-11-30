@@ -1,5 +1,6 @@
 import { img } from "@/content/empreendimentos";
 import { TextLink } from "@/components/ui/TextLink";
+import { imageSrcSet } from "@/components/ui/Photo";
 
 export function SobreHero() {
   return (
@@ -7,6 +8,8 @@ export function SobreHero() {
       <div className="on-dark relative h-[calc(100svh-5rem-1rem)] min-h-[560px] overflow-hidden bg-ink text-white md:h-[calc(100svh-5rem-2rem)]">
         <img
           src={img("region-2.webp")}
+          srcSet={imageSrcSet(img("region-2.webp"))}
+          sizes="100vw"
           alt="Vista aérea da região do Ares Aquarius, em São José dos Campos"
           className="absolute inset-0 h-full w-full object-cover brightness-[.72]"
           fetchPriority="high"

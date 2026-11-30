@@ -3,6 +3,7 @@ import { useParams } from 'react-router'
 import { portfolioEmpreendimentos, type Empreendimento } from '@/content/empreendimentos'
 import { fetchEmpreendimentoDetalhe, hasSanityPortfolio } from '@/content/empreendimentosSanity'
 import { EmpreendimentoDetalhe } from '@/features/empreendimentos/EmpreendimentoDetalhe'
+import { ProjectDetailLoading } from '@/features/empreendimentos/ProjectDetailLoading'
 import { ProjectNotFound } from '@/features/empreendimentos/ProjectNotFound'
 import { useEmpreendimentos } from '@/features/empreendimentos/useEmpreendimentos'
 
@@ -25,7 +26,7 @@ export function EmpreendimentoPage() {
 
   const projeto = !hasSanityPortfolio && !detail ? portfolio.find((item) => item.slug === slug) : detail?.slug === slug ? detail?.project : undefined
   if (projeto) return <EmpreendimentoDetalhe projeto={projeto} portfolio={portfolio} />
-  if (loading || (slug && detail?.slug !== slug)) return <p className="frame-x py-20 text-sm text-muted" role="status">Carregando empreendimento…</p>
+  if (loading || (slug && detail?.slug !== slug)) return <ProjectDetailLoading />
   if (detail?.error) return <p className="frame-x py-20 text-sm text-muted" role="alert">Não foi possível carregar este empreendimento. Tente atualizar a página.</p>
   return <ProjectNotFound />
 }

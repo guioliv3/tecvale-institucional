@@ -1,11 +1,12 @@
 import { useEffect } from "react";
-import { Outlet, useLocation } from "react-router";
+import { Outlet, useLocation, useNavigation } from "react-router";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { FloatingWhatsApp } from "./FloatingWhatsApp";
 import { useEmpreendimentos } from "@/features/empreendimentos/useEmpreendimentos";
 import { office } from "@/content/site";
 import { translatePage } from "@/features/i18n/translatePage";
+import { ProjectDetailLoading } from "@/features/empreendimentos/ProjectDetailLoading";
 
 const siteUrl = "https://tecvaleconstrutora.com.br";
 
@@ -39,6 +40,9 @@ const pageMetadata: Record<string, { title: string; description: string }> = {
 
 export function RootLayout() {
   const { pathname } = useLocation();
+  const navigation = useNavigation();
+  const loadingProjectRoute = navigation.state === "loading"
+    && /\/empreendimentos\/[^/]+\/?$/.test(navigation.location?.pathname ?? "");
   const english = window.location.pathname === "/en" || window.location.pathname.startsWith("/en/");
   const { projects, loading: projectsLoading } = useEmpreendimentos(english || pathname.startsWith("/empreendimentos/"));
   useEffect(() => {
@@ -77,9 +81,9 @@ export function RootLayout() {
     document
       .querySelector('meta[name="twitter:description"]')
       ?.setAttribute("content", metadata.description);
-    const socialImageUrl = new URL(project?.cover.src ?? "/images/concreto.jpg", siteUrl).href;
+    const socialImageUrl = new URL(project?.cover.src ?? "/images/transition-region.webp", siteUrl).href;
     const socialImageAlt =
-      project?.cover.alt ?? "Imagem ilustrativa de empreendimento residencial da Tecvale";
+      project?.cover.alt ?? "Perspectiva do Ares Aquarius e da região ao entardecer";
     document.querySelector('meta[property="og:image"]')?.setAttribute("content", socialImageUrl);
     document
       .querySelector('meta[property="og:image:alt"]')
@@ -135,7 +139,7 @@ export function RootLayout() {
       </a>
       <Header />
       <main id="conteudo">
-        <Outlet />
+        {loadingProjectRoute ? <ProjectDetailLoading /> : <Outlet />}
       </main>
       <Footer />
       <FloatingWhatsApp />

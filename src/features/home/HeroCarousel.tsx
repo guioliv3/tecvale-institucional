@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { projectHref, type Photo } from '@/content/empreendimentos'
-import { ProvisionalTag } from '@/components/ui/ProvisionalTag'
-import { sanityImageSrcSet, sanityImageUrl } from '@/components/ui/Photo'
+import { imageSrcSet, sanityImageUrl } from '@/components/ui/Photo'
 import { TextLink } from '@/components/ui/TextLink'
 import { useEmpreendimentos } from '@/features/empreendimentos/useEmpreendimentos'
 import { orderHomeProjects } from './homeProjects'
@@ -82,13 +81,12 @@ export function HeroCarousel({
             className={`absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none ${i === activeIndex ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
           >
             {(!loading || compact) && <picture className="absolute inset-0 block h-full w-full">
-              {s.heroMobile && <source media="(max-width: 767px)" srcSet={sanityImageSrcSet(s.heroMobile.src) ?? s.heroMobile.src} sizes="100vw" />}
-              <img src={sanityImageUrl((s.heroDesktop ?? s.cover).src, 1600)} srcSet={sanityImageSrcSet((s.heroDesktop ?? s.cover).src)} sizes="100vw" alt={(s.heroDesktop ?? s.cover).alt} className="h-full w-full object-cover brightness-[.72]" loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" />
+              {s.heroMobile && <source media="(max-width: 767px)" srcSet={imageSrcSet(s.heroMobile.src) ?? s.heroMobile.src} sizes="100vw" />}
+              <img src={sanityImageUrl((s.heroDesktop ?? s.cover).src, 1600)} srcSet={imageSrcSet((s.heroDesktop ?? s.cover).src)} sizes="100vw" alt={(s.heroDesktop ?? s.cover).alt} className="h-full w-full object-cover brightness-[.72]" loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" />
             </picture>}
           </div>
         ))}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent" />
-        {compact && <ProvisionalTag className="absolute left-4 top-4 md:left-6 md:top-6" />}
 
         <div className={`absolute inset-x-0 bottom-0 flex flex-col md:flex-row md:items-end md:justify-between ${compact ? 'gap-3 p-5 md:gap-5 md:p-8' : 'gap-3 p-4 md:gap-6 md:p-10'}`}>
           {/* Controles: acima do texto no celular, à direita no desktop */}
