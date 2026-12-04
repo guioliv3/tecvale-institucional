@@ -16,7 +16,7 @@ export function FeaturedProject() {
         <h2 className="text-4xl md:text-7xl">{featured.name}</h2>
         <p className="max-w-sm text-muted">{featured.summary}</p>
       </div>
-      <picture className="mt-10 block aspect-[4/5] overflow-hidden bg-surface md:aspect-[21/9]">
+      <picture className={`mt-10 block overflow-hidden bg-surface md:aspect-[21/9] ${featured.heroMobile ? 'aspect-[9/16]' : 'aspect-[4/5]'}`}>
         {featured.heroMobile && <source media="(max-width: 767px)" srcSet={imageSrcSet(featured.heroMobile.src) ?? featured.heroMobile.src} sizes="100vw" />}
         <img src={sanityImageUrl(banner.src, 1200)} srcSet={imageSrcSet(banner.src)} sizes="100vw" alt={banner.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
       </picture>
