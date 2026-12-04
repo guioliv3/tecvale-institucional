@@ -4,7 +4,7 @@ import type { Empreendimento, Plan } from '@/content/empreendimentos'
 import { orderEmpreendimentos } from '@/content/orderEmpreendimentos'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { PageSectionNav, type PageSection } from '@/components/ui/PageSectionNav'
-import { Photo, sanityImageUrl } from '@/components/ui/Photo'
+import { imageSrcSet, sanityImageUrl } from '@/components/ui/Photo'
 import { ProjectCard } from './ProjectCard'
 import { ProjectImageGallery } from './ProjectImageGallery'
 
@@ -131,6 +131,7 @@ function PlansSection({ plans }: { plans: Plan[] }) {
 }
 
 export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empreendimento; portfolio: Empreendimento[] }) {
+  const banner = p.heroDesktop ?? p.cover
   const heroRef = useRef<HTMLDivElement>(null)
   const [menuVisible, setMenuVisible] = useState(false)
   const contactHref = `/contato?empreendimento=${p.slug}`
@@ -177,8 +178,11 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
   return (
     <>
       <div ref={heroRef} className="frame-x">
-        <section aria-labelledby="empreendimento-titulo" className="on-dark relative h-[68svh] min-h-[420px] overflow-hidden bg-ink text-white md:h-[calc(100svh-7rem)]">
-          <Photo photo={p.cover} className="h-full" tag={false} eager />
+        <section aria-labelledby="empreendimento-titulo" className={`on-dark relative overflow-hidden bg-ink text-white md:h-[calc(100svh-7rem)] ${p.heroMobile ? 'aspect-[9/16] md:aspect-auto' : 'h-[68svh] min-h-[420px]'}`}>
+          <picture className="absolute inset-0 block h-full w-full">
+            {p.heroMobile && <source media="(max-width: 767px)" srcSet={imageSrcSet(p.heroMobile.src) ?? p.heroMobile.src} sizes="100vw" />}
+            <img src={sanityImageUrl(banner.src, 1600)} srcSet={imageSrcSet(banner.src)} sizes="100vw" alt={banner.alt} loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
+          </picture>
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-5 md:p-10">
             <h1 id="empreendimento-titulo" className="max-w-5xl text-[clamp(3rem,7.5vw,6rem)] leading-[0.95]">
