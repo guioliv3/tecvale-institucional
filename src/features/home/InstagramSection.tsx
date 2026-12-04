@@ -44,7 +44,7 @@ function InstagramPostCard({ post, profilePictureUrl, onProfilePictureError }: {
           src={imageUrl}
           alt={post.altText || caption.slice(0, 120)}
           loading="lazy"
-          className="h-auto w-full"
+          className="aspect-[3/2] w-full object-cover"
         />
       </a>
 
