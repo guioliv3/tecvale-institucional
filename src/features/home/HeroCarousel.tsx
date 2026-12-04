@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { projectHref, type Photo } from '@/content/empreendimentos'
+import { orderEmpreendimentos } from '@/content/orderEmpreendimentos'
 import { imageSrcSet, sanityImageUrl } from '@/components/ui/Photo'
 import { TextLink } from '@/components/ui/TextLink'
 import { useEmpreendimentos } from '@/features/empreendimentos/useEmpreendimentos'
-import { orderHomeProjects } from './homeProjects'
 
 const INTERVAL = 4000
 
@@ -29,15 +29,8 @@ export function HeroCarousel({
   description?: string
   cover?: Photo
 }) {
-  const { projects, loading, homeHeroProjectSlug } = useEmpreendimentos()
-  const activeProjects = orderHomeProjects(projects.filter((project) => project.status !== 'Entregue'))
-  const featuredProject = homeHeroProjectSlug
-    ? projects.find((project) => project.slug === homeHeroProjectSlug)
-    : undefined
-  const slides = (featuredProject
-    ? [featuredProject, ...activeProjects.filter((project) => project.slug !== featuredProject.slug)]
-    : activeProjects
-  ).slice(0, 3)
+  const { projects, loading } = useEmpreendimentos()
+  const slides = orderEmpreendimentos(projects).slice(0, 3)
   const [active, setActive] = useState(0)
   const [hovering, setHovering] = useState(false)
   const reduced = usePrefersReducedMotion()

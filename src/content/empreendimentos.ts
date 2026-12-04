@@ -26,6 +26,7 @@ export type ProjectProgress = {
 export type Empreendimento = {
   slug: string
   createdAt?: string
+  launchYear?: number
   name: string
   tagline: string
   summary: string

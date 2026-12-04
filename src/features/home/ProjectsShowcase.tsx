@@ -1,11 +1,11 @@
 import { useEffect, useRef, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { projectHref, type Empreendimento } from '@/content/empreendimentos'
+import { orderEmpreendimentos } from '@/content/orderEmpreendimentos'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { ImageHoverLink } from '@/components/ui/ImageHoverLink'
 import { Photo } from '@/components/ui/Photo'
 import { TextLink } from '@/components/ui/TextLink'
 import { useEmpreendimentos } from '@/features/empreendimentos/useEmpreendimentos'
-import { orderHomeProjects } from './homeProjects'
 
 type ProjectsShowcaseProps = {
   /** Lista recebida pela interface; por padrão, mostra seis projetos. */
@@ -14,7 +14,7 @@ type ProjectsShowcaseProps = {
 
 export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
   const { projects: portfolio } = useEmpreendimentos()
-  const visibleProjects = orderHomeProjects(projects ?? portfolio).slice(0, 6)
+  const visibleProjects = orderEmpreendimentos(projects ?? portfolio).slice(0, 6)
   const projectOrder = visibleProjects.map(({ slug }) => slug).join('|')
   const trackRef = useRef<HTMLDivElement>(null)
   const drag = useRef<{ pointerId: number; x: number; scrollLeft: number; moved: boolean } | null>(null)

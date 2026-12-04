@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import type { Empreendimento, Plan } from '@/content/empreendimentos'
+import { orderEmpreendimentos } from '@/content/orderEmpreendimentos'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { PageSectionNav, type PageSection } from '@/components/ui/PageSectionNav'
 import { Photo, sanityImageUrl } from '@/components/ui/Photo'
@@ -8,12 +9,7 @@ import { ProjectCard } from './ProjectCard'
 import { ProjectImageGallery } from './ProjectImageGallery'
 
 function getRelatedProjects(project: Empreendimento, portfolioEmpreendimentos: Empreendimento[]) {
-  return portfolioEmpreendimentos
-    .filter((item) => item.slug !== project.slug)
-    .sort((a, b) =>
-      (b.createdAt ?? '').localeCompare(a.createdAt ?? '')
-      || portfolioEmpreendimentos.indexOf(b) - portfolioEmpreendimentos.indexOf(a),
-    )
+  return orderEmpreendimentos(portfolioEmpreendimentos.filter((item) => item.slug !== project.slug))
     .slice(0, 3)
 }
 

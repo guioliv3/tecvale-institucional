@@ -1,39 +1,9 @@
 import { useState } from 'react'
-import { PageSectionNav } from '@/components/ui/PageSectionNav'
-import { img, type Empreendimento } from '@/content/empreendimentos'
+import { img } from '@/content/empreendimentos'
+import { orderEmpreendimentos } from '@/content/orderEmpreendimentos'
 import { HeroCarousel } from '@/features/home/HeroCarousel'
 import { ProjectCard } from './ProjectCard'
 import { useEmpreendimentos } from './useEmpreendimentos'
-
-const stageDefinitions: {
-  id: string
-  title: string
-  description: string
-  status: Empreendimento['status']
-  grid: string
-}[] = [
-  {
-    id: 'lancamentos',
-    title: 'Lançamentos',
-    description: 'Novos projetos para conhecer antes do início das obras.',
-    status: 'Lançamento',
-    grid: 'xl:grid-cols-2',
-  },
-  {
-    id: 'em-obras',
-    title: 'Em obras',
-    description: 'Projetos em execução, com localização, tipologia e diferenciais para conhecer.',
-    status: 'Em obras',
-    grid: 'xl:grid-cols-2',
-  },
-  {
-    id: 'entregues',
-    title: 'Entregues',
-    description: 'Empreendimentos concluídos pela Tecvale.',
-    status: 'Entregue',
-    grid: 'xl:grid-cols-3',
-  },
-]
 
 const filters = [
   { id: 'status:Lançamento', label: 'Lançamentos', group: 'status', value: 'Lançamento' },
@@ -49,15 +19,10 @@ export function Catalogo() {
   const activeFilters = filters.filter((filter) => selectedFilters.includes(filter.id))
   const selectedStatuses: string[] = activeFilters.filter((filter) => filter.group === 'status').map((filter) => filter.value)
   const selectedCities: string[] = activeFilters.filter((filter) => filter.group === 'city').map((filter) => filter.value)
-  const filteredStages = stageDefinitions
-    .map((stage) => ({
-      ...stage,
-      projects: projects.filter((project) => project.status === stage.status).filter((project) =>
-        (!selectedStatuses.length || selectedStatuses.includes(project.status)) &&
-        (!selectedCities.length || selectedCities.includes(project.city)),
-      ),
-    }))
-    .filter((stage) => stage.projects.length > 0)
+  const filteredProjects = orderEmpreendimentos(projects).filter((project) =>
+    (!selectedStatuses.length || selectedStatuses.includes(project.status)) &&
+    (!selectedCities.length || selectedCities.includes(project.city)),
+  )
 
   const toggleFilter = (id: string) => {
     setSelectedFilters((current) =>
@@ -75,16 +40,6 @@ export function Catalogo() {
       />
 
       <div className="frame-x mx-auto max-w-[1600px] pb-24 pt-14 md:pb-36 md:pt-24">
-        <div className="grid gap-12 md:grid-cols-[180px_minmax(0,1fr)] md:gap-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12">
-          <aside className="min-w-0 md:sticky md:top-32 md:h-fit">
-            <PageSectionNav
-              title="Empreendimentos"
-              sections={filteredStages.map(({ id, title }) => ({ id, label: title }))}
-              visible
-            />
-          </aside>
-
-          <div className="min-w-0">
             <section className="grid gap-8 pb-16 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12 md:pb-24">
               <div>
                 <h2 className="text-4xl leading-tight md:text-6xl">Da obra à entrega.</h2>
@@ -137,36 +92,25 @@ export function Catalogo() {
               </div>
             </section>
 
-            <div className="space-y-24 md:space-y-36">
-              {filteredStages.map((stage) => (
-                <section key={stage.id} id={stage.id} aria-labelledby={`${stage.id}-title`} className="scroll-mt-32">
-                  <div className="mb-8 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end md:mb-10">
-                    <div>
-                      <h2 id={`${stage.id}-title`} className="text-3xl md:text-5xl">{stage.title}</h2>
-                      <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted md:text-base">{stage.description}</p>
-                    </div>
-                    <p className="text-xs text-muted tabular-nums">
-                      {stage.projects.length} {stage.projects.length === 1 ? 'projeto' : 'projetos'}
-                    </p>
-                  </div>
+            <div className="mb-8 flex items-end justify-between gap-4 md:mb-10">
+              <h2 className="text-3xl md:text-5xl">Empreendimentos</h2>
+              <p className="text-xs text-muted tabular-nums">
+                {filteredProjects.length} {filteredProjects.length === 1 ? 'projeto' : 'projetos'}
+              </p>
+            </div>
 
-                  <div className={`grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 md:gap-x-8 md:gap-y-16 ${stage.grid}`}>
-                    {stage.projects.map((project) => (
-                      <ProjectCard key={project.slug} projeto={project} />
-                    ))}
-                  </div>
-                </section>
+            <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 md:gap-x-8 md:gap-y-16 xl:grid-cols-3">
+              {filteredProjects.map((project) => (
+                <ProjectCard key={project.slug} projeto={project} />
               ))}
             </div>
-            {filteredStages.length === 0 && (
+            {filteredProjects.length === 0 && (
               <p className="border-t border-ink/15 py-10 text-sm text-muted" role="status">
                 Nenhum empreendimento encontrado com esses filtros. Ajuste ou limpe sua seleção.
               </p>
             )}
-          </div>
-        </div>
 
-        <p className="mt-16 border-t border-ink/15 pt-5 text-xs text-muted md:ml-[calc(180px+2rem)] lg:ml-[calc(220px+3rem)]">
+        <p className="mt-16 border-t border-ink/15 pt-5 text-xs text-muted">
           Dados e imagens compilados das páginas oficiais da Tecvale.
         </p>
       </div>

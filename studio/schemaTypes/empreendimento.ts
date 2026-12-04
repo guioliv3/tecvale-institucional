@@ -134,6 +134,14 @@ export const empreendimento = defineType({
         projectStatus.some((option) => option.value === value) || 'Escolha Lançamento, Em obras ou Entregue.'),
     }),
     defineField({
+      name: 'launchYear',
+      title: 'Ano de lançamento',
+      description: 'Usado para ordenar os empreendimentos do mais recente ao mais antigo. Deixe vazio quando o ano não estiver confirmado.',
+      type: 'number',
+      group: 'basic',
+      validation: (rule) => rule.integer().min(1900).max(2100),
+    }),
+    defineField({
       name: 'tagline',
       title: 'Chamada da página',
       description: 'Título da seção Apresentação e dos cards da Home. Ideal: até 60 caracteres; acima disso, o Studio avisa sem bloquear.',

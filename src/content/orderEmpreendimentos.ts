@@ -1,4 +1,4 @@
-import type { Empreendimento } from '@/content/empreendimentos'
+import type { Empreendimento } from './empreendimentos'
 
 const statusOrder: Record<Empreendimento['status'], number> = {
   'Lançamento': 0,
@@ -6,12 +6,12 @@ const statusOrder: Record<Empreendimento['status'], number> = {
   'Entregue': 2,
 }
 
-export function orderHomeProjects(projects: Empreendimento[]) {
+export function orderEmpreendimentos(projects: Empreendimento[]) {
   return projects
     .map((project, index) => ({ project, index }))
     .sort((a, b) =>
-      statusOrder[a.project.status] - statusOrder[b.project.status]
-      || (b.project.createdAt ?? '').localeCompare(a.project.createdAt ?? '')
+      (b.project.launchYear ?? 0) - (a.project.launchYear ?? 0)
+      || statusOrder[a.project.status] - statusOrder[b.project.status]
       || a.index - b.index,
     )
     .map(({ project }) => project)

@@ -14,6 +14,7 @@ const summaryFields = `
   name,
   "slug": slug.current,
   "createdAt": _createdAt,
+  launchYear,
   tagline,
   summary,
   neighborhood,
@@ -48,14 +49,12 @@ const detailFields = `${summaryFields},
 
 const summaryQuery = `*[_type == "empreendimento" && defined(slug.current)] | order(_createdAt desc) {${summaryFields}}`
 const detailQuery = `*[_type == "empreendimento" && slug.current == $slug][0] {${detailFields}}`
-const homeHeroProjectQuery = '*[_type == "siteSettings" && _id == "siteSettings"][0]{"projectSlug": homeHeroProject->slug.current}'
-
 type SanityPhoto = { src?: string | null; alt?: string | null } | null
-type HomeHeroSettings = { projectSlug?: string }
 type SanityProject = {
   name?: string
   slug?: string
   createdAt?: string
+  launchYear?: number
   tagline?: string
   summary?: string
   presentation?: string[]
@@ -114,6 +113,7 @@ function mapProject(project: SanityProject): Empreendimento | undefined {
   return {
     slug: project.slug,
     createdAt: project.createdAt,
+    launchYear: project.launchYear,
     name: project.name,
     tagline: project.tagline ?? '',
     summary: project.summary ?? '',
@@ -153,20 +153,6 @@ function mapProject(project: SanityProject): Empreendimento | undefined {
 }
 
 let portfolioRequest: Promise<Empreendimento[]> | undefined
-let homeHeroProjectRequest: Promise<string | undefined> | undefined
-
-export function fetchHomeHeroProjectSlug(): Promise<string | undefined> {
-  if (!client) return Promise.resolve(undefined)
-
-  homeHeroProjectRequest ??= client.fetch<HomeHeroSettings | null>(homeHeroProjectQuery)
-    .then((settings) => settings?.projectSlug)
-    .catch((error: unknown) => {
-      homeHeroProjectRequest = undefined
-      throw error
-    })
-  return homeHeroProjectRequest
-}
-
 export function fetchPortfolioEmpreendimentos(): Promise<Empreendimento[]> {
   if (!client) return Promise.resolve(portfolioEmpreendimentos)
 
