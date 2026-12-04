@@ -30,7 +30,7 @@ export function HeroCarousel({
   cover?: Photo
 }) {
   const { projects, loading } = useEmpreendimentos()
-  const slides = orderEmpreendimentos(projects).slice(0, 3)
+  const slides = orderEmpreendimentos(projects, 'status').slice(0, 3)
   const [active, setActive] = useState(0)
   const [hovering, setHovering] = useState(false)
   const reduced = usePrefersReducedMotion()
