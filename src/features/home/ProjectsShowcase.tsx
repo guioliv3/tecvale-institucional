@@ -25,7 +25,7 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
   }, [projectOrder])
 
   function startDrag(event: ReactPointerEvent<HTMLDivElement>) {
-    if (event.pointerType === 'mouse' && event.button !== 0) return
+    if (event.pointerType !== 'mouse' || event.button !== 0) return
     drag.current = {
       pointerId: event.pointerId,
       x: event.clientX,
@@ -97,7 +97,7 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
           onClickCapture={preventClickAfterDrag}
-          className="flex touch-pan-y snap-x snap-mandatory cursor-grab select-none gap-6 overflow-x-auto pb-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wine active:cursor-grabbing md:gap-8 [&::-webkit-scrollbar]:hidden"
+          className="flex touch-auto snap-x snap-mandatory cursor-grab select-none gap-6 overflow-x-auto pb-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wine active:cursor-grabbing md:gap-8 [&::-webkit-scrollbar]:hidden"
           style={{ scrollbarWidth: 'none' }}
         >
           {visibleProjects.map((project) => {

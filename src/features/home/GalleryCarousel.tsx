@@ -81,7 +81,7 @@ export function GalleryCarousel() {
   }, [])
 
   function startDrag(event: ReactPointerEvent<HTMLDivElement>) {
-    if (event.pointerType === 'mouse' && event.button !== 0) return
+    if (event.pointerType !== 'mouse' || event.button !== 0) return
     drag.current = {
       pointerId: event.pointerId,
       x: event.clientX,
@@ -112,7 +112,7 @@ export function GalleryCarousel() {
         onPointerCancel={endDrag}
         onMouseEnter={() => { hovered.current = true }}
         onMouseLeave={() => { hovered.current = false }}
-        className="frame-x flex touch-pan-y cursor-grab select-none items-start gap-4 overflow-x-auto pb-2 [scrollbar-width:none] active:cursor-grabbing md:gap-8 [&::-webkit-scrollbar]:hidden"
+        className="frame-x flex touch-auto cursor-grab select-none items-start gap-4 overflow-x-auto pb-2 [scrollbar-width:none] active:cursor-grabbing md:gap-8 [&::-webkit-scrollbar]:hidden"
       >
         {[...items, ...items].map((it, index) => (
           <figure
