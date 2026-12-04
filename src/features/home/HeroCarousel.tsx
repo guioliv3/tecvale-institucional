@@ -75,7 +75,7 @@ export function HeroCarousel({
           >
             {(!loading || compact) && <picture className="absolute inset-0 block h-full w-full">
               {s.heroMobile && <source media="(max-width: 767px)" srcSet={imageSrcSet(s.heroMobile.src) ?? s.heroMobile.src} sizes="100vw" />}
-              <img src={sanityImageUrl((s.heroDesktop ?? s.cover).src, 1600)} srcSet={imageSrcSet((s.heroDesktop ?? s.cover).src)} sizes="100vw" alt={(s.heroDesktop ?? s.cover).alt} className={`h-full w-full brightness-[.72] ${s.heroDesktop ? 'object-contain' : 'object-cover'}`} loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" />
+              <img src={sanityImageUrl((s.heroDesktop ?? s.cover).src, 1600)} srcSet={imageSrcSet((s.heroDesktop ?? s.cover).src)} sizes="100vw" alt={(s.heroDesktop ?? s.cover).alt} className="h-full w-full object-cover brightness-[.72]" loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" />
             </picture>}
           </div>
         ))}
