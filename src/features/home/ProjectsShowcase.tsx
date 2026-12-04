@@ -14,7 +14,7 @@ type ProjectsShowcaseProps = {
 
 export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
   const { projects: portfolio } = useEmpreendimentos()
-  const visibleProjects = orderEmpreendimentos(projects ?? portfolio).slice(0, 6)
+  const visibleProjects = orderEmpreendimentos(projects ?? portfolio, 'status').slice(0, 6)
   const projectOrder = visibleProjects.map(({ slug }) => slug).join('|')
   const trackRef = useRef<HTMLDivElement>(null)
   const drag = useRef<{ pointerId: number; x: number; scrollLeft: number; moved: boolean } | null>(null)
