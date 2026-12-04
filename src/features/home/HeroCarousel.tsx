@@ -29,12 +29,16 @@ export function HeroCarousel({
   description?: string
   cover?: Photo
 }) {
-  const { projects, loading } = useEmpreendimentos()
-  const slides = orderEmpreendimentos(projects, 'status').slice(0, 3)
+  const { projects, loading, error } = useEmpreendimentos()
+  const slides = !compact && (loading || error) ? [] : orderEmpreendimentos(projects, 'status').slice(0, 3)
+  const [loadedHero, setLoadedHero] = useState('')
+  const [failedHero, setFailedHero] = useState('')
+  const unavailable = !compact && (error || (slides.length > 0 && failedHero === slides[0].slug))
+  const pending = !compact && !unavailable && (loading || (slides.length > 0 && loadedHero !== slides[0].slug))
   const [active, setActive] = useState(0)
   const [hovering, setHovering] = useState(false)
   const reduced = usePrefersReducedMotion()
-  const autoplay = !compact && !reduced && !hovering && slides.length > 1
+  const autoplay = !compact && !pending && !unavailable && !reduced && !hovering && slides.length > 1
   const activeIndex = slides.length ? active % slides.length : 0
   const slideOrder = slides.map(({ slug }) => slug).join('|')
   const current = slides[activeIndex]
@@ -57,6 +61,7 @@ export function HeroCarousel({
       data-home-hero={!compact ? '' : undefined}
       aria-roledescription={compact ? undefined : 'carrossel'}
       aria-label={compact ? title ?? 'Empreendimentos' : 'Empreendimentos em destaque'}
+      aria-busy={pending}
       className="frame-x bg-page pb-0"
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
@@ -64,26 +69,26 @@ export function HeroCarousel({
       onBlur={() => setHovering(false)}
     >
       <div className={`on-dark relative overflow-hidden bg-ink text-white ${compact ? 'h-[clamp(20rem,calc((100svh-6rem)/2),35rem)]' : 'h-[calc(100svh-5rem-1rem)] min-h-[560px] md:h-[calc(100svh-5rem-2rem)]'}`}>
-        {imageSlides.map((s, i) => (
+        {(!loading || compact) && imageSlides.map((s, i) => (
           <div
             key={s.slug}
             role="group"
             aria-roledescription="slide"
             aria-label={`${i + 1} de ${imageSlides.length}: ${s.name}`}
-            aria-hidden={i !== activeIndex}
-            className={`absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none ${i === activeIndex ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+            aria-hidden={pending || unavailable || i !== activeIndex}
+            className={`absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none ${i === activeIndex && !pending && !unavailable ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
           >
-            {(!loading || compact) && <picture className="absolute inset-0 block h-full w-full">
+            <picture className="absolute inset-0 block h-full w-full">
               {s.heroMobile && <source media="(max-width: 767px)" srcSet={imageSrcSet(s.heroMobile.src) ?? s.heroMobile.src} sizes="100vw" />}
-              <img src={sanityImageUrl((s.heroDesktop ?? s.cover).src, 1600)} srcSet={imageSrcSet((s.heroDesktop ?? s.cover).src)} sizes="100vw" alt={(s.heroDesktop ?? s.cover).alt} className="h-full w-full object-cover brightness-[.72]" loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" />
-            </picture>}
+              <img src={sanityImageUrl((s.heroDesktop ?? s.cover).src, 1600)} srcSet={imageSrcSet((s.heroDesktop ?? s.cover).src)} sizes="100vw" alt={(s.heroDesktop ?? s.cover).alt} className="h-full w-full object-cover brightness-[.72]" loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" onLoad={i === 0 ? () => setLoadedHero(s.slug) : undefined} onError={i === 0 ? () => setFailedHero(s.slug) : undefined} />
+            </picture>
           </div>
         ))}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent" />
 
         <div className={`absolute inset-x-0 bottom-0 flex flex-col md:flex-row md:items-end md:justify-between ${compact ? 'gap-3 p-5 md:gap-5 md:p-8' : 'gap-3 p-4 md:gap-6 md:p-10'}`}>
           {/* Controles: acima do texto no celular, à direita no desktop */}
-          {!compact && <div className="order-first flex items-center gap-4 md:order-last md:flex-col md:items-end md:gap-5">
+          {!compact && !pending && !unavailable && <div className="order-first flex items-center gap-4 md:order-last md:flex-col md:items-end md:gap-5">
             <ul className="flex flex-wrap gap-x-3 gap-y-0 md:flex-col md:items-end md:gap-2">
               {slides.map((s, i) => (
                 <li key={s.slug}>
@@ -101,14 +106,28 @@ export function HeroCarousel({
           </div>}
 
           <div className="max-w-md" aria-live={autoplay ? 'off' : 'polite'}>
-            <h1 className="text-3xl md:text-6xl">{title ?? current?.name ?? 'Empreendimentos Tecvale'}</h1>
-            <p className="mt-2 line-clamp-2 text-xs leading-snug text-white/90 md:mt-3 md:line-clamp-none md:text-base md:leading-relaxed">
-              {description ?? current?.summary ?? 'Conheça os empreendimentos da Tecvale.'}
-            </p>
-            {!compact && current && (
-              <div className="mt-3 md:mt-6">
-                <TextLink to={projectHref(current)} variant="light">Conhecer o projeto</TextLink>
+            {pending ? (
+              <div role="status" aria-label="Carregando empreendimentos">
+                <p className="mb-5 text-xs uppercase tracking-[0.16em] text-white/70">Empreendimentos Tecvale</p>
+                <div aria-hidden="true" className="space-y-4">
+                  <div className="h-10 w-52 bg-white/15 motion-safe:animate-pulse md:h-16 md:w-80" />
+                  <div className="h-3 w-64 max-w-full bg-white/10 motion-safe:animate-pulse" />
+                  <div className="h-3 w-44 bg-white/10 motion-safe:animate-pulse" />
+                </div>
+                <span className="sr-only">Carregando o banner atual...</span>
               </div>
+            ) : (
+              <>
+                <h1 className="text-3xl md:text-6xl">{unavailable ? 'Empreendimentos Tecvale' : title ?? current?.name ?? 'Empreendimentos Tecvale'}</h1>
+                <p className="mt-2 line-clamp-2 text-xs leading-snug text-white/90 md:mt-3 md:line-clamp-none md:text-base md:leading-relaxed">
+                  {unavailable ? 'Não foi possível carregar os empreendimentos. Tente atualizar a página.' : description ?? current?.summary ?? 'Conheça os empreendimentos da Tecvale.'}
+                </p>
+                {!compact && !unavailable && current && (
+                  <div className="mt-3 md:mt-6">
+                    <TextLink to={projectHref(current)} variant="light">Conhecer o projeto</TextLink>
+                  </div>
+                )}
+              </>
             )}
           </div>
         </div>

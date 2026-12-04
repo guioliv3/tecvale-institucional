@@ -5,6 +5,7 @@ import { fetchPortfolioEmpreendimentos, hasSanityPortfolio } from '@/content/emp
 export function useEmpreendimentos(enabled = true) {
   const [projects, setProjects] = useState<Empreendimento[]>(portfolioEmpreendimentos)
   const [loading, setLoading] = useState(enabled && hasSanityPortfolio)
+  const [error, setError] = useState(false)
 
   useEffect(() => {
     if (!enabled) return
@@ -15,6 +16,7 @@ export function useEmpreendimentos(enabled = true) {
       })
       .catch((error: unknown) => {
         console.error('Failed to load Sanity projects.', error)
+        if (active) setError(true)
       })
       .finally(() => {
         if (active) setLoading(false)
@@ -25,5 +27,5 @@ export function useEmpreendimentos(enabled = true) {
     }
   }, [enabled])
 
-  return { projects, loading }
+  return { projects, loading, error }
 }
