@@ -1,9 +1,50 @@
 import { resolveSeo, seoResponse, sitemapResponse } from './seo'
+import { summaryQuery } from '../src/content/portfolioQuery'
+import { orderEmpreendimentos } from '../src/content/orderEmpreendimentos'
+import { sanityImageSrcSet, sanityImageUrl } from '../src/content/sanityImageUrls'
+import type { SanityProject } from '../src/content/empreendimentosSanity'
 
 type WorkerEnvironment = {
   ASSETS: { fetch: (request: Request) => Promise<Response> }
+  VITE_SANITY_PROJECT_ID?: string
+  VITE_SANITY_DATASET?: string
   IMOBILEAD_WEBHOOK_URL?: string
   AI: { run: (model: string, input: { messages: { role: string; content: string }[]; temperature: number; max_completion_tokens: number; chat_template_kwargs: { enable_thinking: boolean } }) => Promise<{ response?: string; choices?: { message?: { content?: string } }[] }> }
+}
+
+async function homePortfolio(env: WorkerEnvironment): Promise<SanityProject[] | undefined> {
+  if (!env.VITE_SANITY_PROJECT_ID || !env.VITE_SANITY_DATASET) return undefined
+  const endpoint = `https://${env.VITE_SANITY_PROJECT_ID}.apicdn.sanity.io/v2025-02-19/data/query/${env.VITE_SANITY_DATASET}?query=${encodeURIComponent(summaryQuery)}`
+  try {
+    const response = await fetch(endpoint, { cf: { cacheTtl: 60, cacheEverything: true } } as RequestInit)
+    if (!response.ok) return undefined
+    const data = await response.json() as { result?: SanityProject[] }
+    return Array.isArray(data.result) ? data.result : undefined
+  } catch (error) {
+    console.error('Failed to load home portfolio.', error)
+    return undefined
+  }
+}
+
+function homeHtml(html: string, records: SanityProject[]) {
+  const attribute = (value: string) => value.replace(/[&"<>]/g, (character) => ({ '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' })[character]!)
+  const valid = records.filter((project) => project.name && project.slug && project.cover?.src && project.neighborhood && project.city && ['Lançamento', 'Em obras', 'Entregue'].includes(project.status ?? ''))
+  const first = orderEmpreendimentos(valid as (SanityProject & { status: 'Lançamento' | 'Em obras' | 'Entregue' })[], 'status')[0]
+  const links = [
+    { src: first?.heroMobile?.src, media: '(max-width: 767px)' },
+    { src: first?.heroDesktop?.src ?? first?.cover?.src, media: first?.heroMobile?.src ? '(min-width: 768px)' : undefined },
+  ].flatMap(({ src, media }) => {
+    if (!src) return []
+    const srcSet = sanityImageSrcSet(src)
+    const attributes = [
+      'rel="preload"', 'as="image"', `href="${attribute(sanityImageUrl(src, 1600))}"`,
+      srcSet ? `imagesrcset="${attribute(srcSet)}"` : '',
+      'imagesizes="100vw"', 'fetchpriority="high"', media ? `media="${media}"` : '',
+    ].filter(Boolean).join(' ')
+    return [`<link ${attributes} />`]
+  })
+  const data = JSON.stringify(records).replace(/</g, '\\u003c')
+  return html.replace('</head>', `${links.join('\n')}\n<script id="initial-portfolio" type="application/json">${data}</script>\n</head>`)
 }
 
 function json(body: unknown, status = 200, headers: Record<string, string> = {}) {
@@ -147,6 +188,8 @@ export default {
     if (pathname.startsWith('/images/') || pathname.startsWith('/assets/') || pathname === '/robots.txt') return env.ASSETS.fetch(request)
     const asset = await env.ASSETS.fetch(new Request(new URL('/', request.url)))
     const resolved = await resolveSeo(pathname)
-    return seoResponse(await asset.text(), resolved, asset)
+    const portfolio = pathname === '/' ? await homePortfolio(env) : undefined
+    const html = await asset.text()
+    return seoResponse(portfolio ? homeHtml(html, portfolio) : html, resolved, asset)
   },
 }

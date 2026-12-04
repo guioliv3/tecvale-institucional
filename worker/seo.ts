@@ -102,7 +102,7 @@ export function seoResponse(html: string, resolved: Awaited<ReturnType<typeof re
     .replace('</head>', `    ${tags}\n  </head>`)
   const headers = new Headers(asset.headers)
   headers.set('Content-Type', 'text/html; charset=UTF-8')
-  headers.set('Cache-Control', 'public, max-age=0, s-maxage=300')
+  headers.set('Cache-Control', `public, max-age=0, s-maxage=${path === '/' && !english ? 60 : 300}`)
   return new Response(cleaned, { status: found ? 200 : 404, headers })
 }
 

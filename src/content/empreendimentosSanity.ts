@@ -1,5 +1,6 @@
 import { createClient } from '@sanity/client'
 import { portfolioEmpreendimentos, type Empreendimento, type Photo, type ProjectMilestone } from './empreendimentos'
+import { summaryFields, summaryQuery } from './portfolioQuery'
 
 const projectId = import.meta.env.VITE_SANITY_PROJECT_ID
 const dataset = import.meta.env.VITE_SANITY_DATASET
@@ -9,27 +10,6 @@ const client = projectId && dataset
   : null
 
 export const hasSanityPortfolio = Boolean(client)
-
-const summaryFields = `
-  name,
-  "slug": slug.current,
-  "createdAt": _createdAt,
-  launchYear,
-  tagline,
-  summary,
-  neighborhood,
-  city,
-  status,
-  bedrooms,
-  area,
-  parking,
-  areaLabel,
-  deliveryDate,
-  "cover": {"src": cover.asset->url, "alt": cover.alt},
-  "showcaseImage": {"src": showcaseImage.asset->url, "alt": showcaseImage.alt},
-  "heroDesktop": {"src": heroDesktop.asset->url, "alt": heroDesktop.alt},
-  "heroMobile": {"src": heroMobile.asset->url, "alt": heroMobile.alt}
-`
 
 const detailFields = `${summaryFields},
   presentation,
@@ -47,10 +27,9 @@ const detailFields = `${summaryFields},
   milestones[]{title, date, status}
 `
 
-const summaryQuery = `*[_type == "empreendimento" && defined(slug.current)] | order(_createdAt desc) {${summaryFields}}`
 const detailQuery = `*[_type == "empreendimento" && slug.current == $slug][0] {${detailFields}}`
 type SanityPhoto = { src?: string | null; alt?: string | null } | null
-type SanityProject = {
+export type SanityProject = {
   name?: string
   slug?: string
   createdAt?: string
@@ -97,7 +76,7 @@ function formatDate(date?: string) {
     : new Intl.DateTimeFormat('pt-BR').format(parsed)
 }
 
-function mapProject(project: SanityProject): Empreendimento | undefined {
+export function mapProject(project: SanityProject): Empreendimento | undefined {
   const cover = photoFromSanity(project.cover, project.name)
   if (!project.name || !project.slug || !cover || !project.neighborhood || !project.city) return undefined
   if (!['Lançamento', 'Em obras', 'Entregue'].includes(project.status ?? '')) return undefined
@@ -153,9 +132,22 @@ function mapProject(project: SanityProject): Empreendimento | undefined {
 }
 
 let portfolioRequest: Promise<Empreendimento[]> | undefined
+export function initialPortfolio(): Empreendimento[] | undefined {
+  const element = document.getElementById('initial-portfolio')
+  if (!element?.textContent) return undefined
+  try {
+    const records = JSON.parse(element.textContent) as SanityProject[]
+    return mergePortfolio(records)
+  } catch {
+    return undefined
+  }
+}
+
 export function fetchPortfolioEmpreendimentos(): Promise<Empreendimento[]> {
   if (!client) return Promise.resolve(portfolioEmpreendimentos)
 
+  const initial = initialPortfolio()
+  if (initial) return Promise.resolve(initial)
   portfolioRequest ??= loadPortfolio().catch((error: unknown) => {
     portfolioRequest = undefined
     throw error
@@ -165,6 +157,10 @@ export function fetchPortfolioEmpreendimentos(): Promise<Empreendimento[]> {
 
 async function loadPortfolio(): Promise<Empreendimento[]> {
   const records = await client!.fetch<SanityProject[]>(summaryQuery)
+  return mergePortfolio(records)
+}
+
+function mergePortfolio(records: SanityProject[]): Empreendimento[] {
   const remoteProjects = records.flatMap((record) => {
     const project = mapProject(record)
     return project ? [project] : []

@@ -1,10 +1,10 @@
 ﻿import { useEffect, useState } from 'react'
 import { portfolioEmpreendimentos, type Empreendimento } from '@/content/empreendimentos'
-import { fetchPortfolioEmpreendimentos, hasSanityPortfolio } from '@/content/empreendimentosSanity'
+import { fetchPortfolioEmpreendimentos, hasSanityPortfolio, initialPortfolio } from '@/content/empreendimentosSanity'
 
 export function useEmpreendimentos(enabled = true) {
-  const [projects, setProjects] = useState<Empreendimento[]>(portfolioEmpreendimentos)
-  const [loading, setLoading] = useState(enabled && hasSanityPortfolio)
+  const [projects, setProjects] = useState<Empreendimento[]>(() => initialPortfolio() ?? portfolioEmpreendimentos)
+  const [loading, setLoading] = useState(enabled && hasSanityPortfolio && !initialPortfolio())
   const [error, setError] = useState(false)
 
   useEffect(() => {

@@ -1,17 +1,9 @@
 import type { Photo as PhotoData } from '@/content/empreendimentos'
 import { localImageVariants } from '@/content/localImageVariants'
+import { sanityImageSrcSet, sanityImageUrl } from '@/content/sanityImageUrls'
 import { ProvisionalTag } from './ProvisionalTag'
 
-const imageWidths = [240, 320, 480, 640, 800, 1200, 1600, 2000]
-
-export function sanityImageUrl(src: string, width: number) {
-  if (!src.startsWith('https://cdn.sanity.io/images/')) return src
-  const url = new URL(src)
-  url.searchParams.set('w', String(width))
-  url.searchParams.set('fit', 'max')
-  url.searchParams.set('auto', 'format')
-  return url.toString()
-}
+export { sanityImageUrl }
 
 export function imageSrcSet(src: string) {
   if (!src.startsWith('https://cdn.sanity.io/images/')) {
@@ -23,7 +15,7 @@ export function imageSrcSet(src: string) {
     if (!image.variants.includes(image.width)) variants.push(`${src} ${image.width}w`)
     return variants.join(', ')
   }
-  return imageWidths.map((width) => `${sanityImageUrl(src, width)} ${width}w`).join(', ')
+  return sanityImageSrcSet(src)
 }
 
 /** Imagem com recorte fixo e etiqueta de provisório. */
