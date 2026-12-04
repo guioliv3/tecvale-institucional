@@ -100,7 +100,7 @@ export function GalleryCarousel() {
   }
 
   return (
-    <section aria-label="Galeria de imagens" className="pb-20 md:pb-32">
+    <section data-reveal aria-label="Galeria de imagens" className="pb-20 md:pb-32">
       <div
         ref={scroller}
         tabIndex={0}

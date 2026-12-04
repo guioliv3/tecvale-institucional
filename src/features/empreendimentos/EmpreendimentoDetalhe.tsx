@@ -79,7 +79,7 @@ function PlansSection({ plans }: { plans: Plan[] }) {
   if (!selectedPlan) return null
 
   return (
-    <section id="plantas" aria-labelledby="plantas-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
+    <section id="plantas" data-reveal aria-labelledby="plantas-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
       <h2 id="plantas-title" className="max-w-3xl text-3xl md:text-5xl">Plantas pensadas para cada rotina.</h2>
       <p className="mt-4 max-w-2xl leading-relaxed text-muted">
         Consulte as tipologias e áreas divulgadas para este empreendimento.
@@ -99,7 +99,7 @@ function PlansSection({ plans }: { plans: Plan[] }) {
         ))}
       </div>
 
-      <div className="project-detail-plan-layout mt-8 grid gap-8">
+      <div key={selectedPlan.name} className="plan-content-enter project-detail-plan-layout mt-8 grid gap-8">
         <div id="planta-selecionada" className="project-detail-plan-visual flex items-center justify-center bg-surface p-6 md:p-8">
           <PlanZoomViewer key={selectedPlan.name} plan={selectedPlan} />
         </div>
@@ -199,7 +199,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
           </div>
 
           <main className="min-w-0">
-            <section id="apresentacao" aria-labelledby="apresentacao-title" className="scroll-mt-28 pb-20 md:pb-28">
+            <section id="apresentacao" data-reveal aria-labelledby="apresentacao-title" className="scroll-mt-28 pb-20 md:pb-28">
               <div className="grid gap-8 sm:grid-cols-2 sm:gap-x-10 md:gap-x-14 xl:gap-x-16">
                 <div>
                   <h2 id="apresentacao-title" className="max-w-2xl text-3xl leading-tight md:text-4xl xl:text-5xl">{p.tagline}</h2>
@@ -228,14 +228,14 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
             </section>
 
             {p.gallery.length > 0 && (
-              <section id="galeria" aria-labelledby="galeria-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
+              <section id="galeria" data-reveal aria-labelledby="galeria-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
                 <h2 id="galeria-title" className="text-3xl md:text-5xl">Galeria arquitetônica.</h2>
                 <div className="mt-8"><ProjectImageGallery key={p.slug} photos={p.gallery} variant="architectural" /></div>
               </section>
             )}
 
             {(p.features.length > 0 || featurePhotos.length > 0) && (
-              <section id="diferenciais" aria-labelledby="diferenciais-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
+              <section id="diferenciais" data-reveal aria-labelledby="diferenciais-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
                 <h2 id="diferenciais-title" className="max-w-3xl text-3xl md:text-5xl">Diferenciais e áreas de lazer.</h2>
                 <div className={`mt-8 grid gap-3 md:gap-5 ${featurePhotos.length && p.features.length ? 'md:grid-cols-2' : ''}`}>
                   {featurePhotos.length > 0 && <ProjectImageGallery key={p.slug} photos={featurePhotos} variant="features" />}
@@ -255,7 +255,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
 
             {plansWithImages.length > 0 && <PlansSection key={p.slug} plans={plansWithImages} />}
 
-            <section id="localizacao" aria-labelledby="localizacao-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
+            <section id="localizacao" data-reveal aria-labelledby="localizacao-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
               <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
                 <div>
                   <h2 id="localizacao-title" className="text-3xl md:text-5xl">{p.neighborhood ? `No ${p.neighborhood}.` : 'Localização do empreendimento.'}</h2>
@@ -288,7 +288,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
               </div>
             </section>
 
-            <section id="etapa" aria-labelledby="etapa-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
+            <section id="etapa" data-reveal aria-labelledby="etapa-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
               <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
                 <div>
                   <p className="text-[10px] uppercase tracking-[0.16em] text-wine">{p.status}</p>
@@ -331,7 +331,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
               </div>
             </section>
 
-            <section id="contato-comercial" aria-labelledby="contato-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
+            <section id="contato-comercial" data-reveal aria-labelledby="contato-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
               <div className="bg-wine px-6 py-12 text-white md:px-10 md:py-16">
                 <h2 id="contato-title" className="max-w-3xl text-3xl md:text-5xl">Quer saber mais sobre o {p.name}?</h2>
                 <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 md:text-base">
@@ -347,7 +347,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
             </section>
 
             {relatedProjects.length > 0 && (
-              <section id="relacionados" aria-labelledby="relacionados-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
+              <section id="relacionados" data-reveal aria-labelledby="relacionados-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                   <div>
                     <p className="text-[10px] uppercase tracking-[0.16em] text-wine">Portfólio Tecvale</p>

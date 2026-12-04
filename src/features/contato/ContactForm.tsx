@@ -75,7 +75,7 @@ export function ContactForm({ projeto, quick = false }: { projeto?: Empreendimen
 
   if (submitted) {
     return (
-      <div ref={doneRef} tabIndex={-1} role="status" className={`border-t ${quick ? 'border-white/50 text-white' : 'border-wine'} pt-6 outline-none`}>
+      <div ref={doneRef} tabIndex={-1} role="status" className={`contact-success-enter border-t ${quick ? 'border-white/50 text-white' : 'border-wine'} pt-6 outline-none`}>
         <h2 className="text-3xl">Mensagem enviada.</h2>
         <p className={`mt-3 max-w-xl leading-relaxed ${quick ? 'text-white/80' : 'text-muted'}`}>
           Recebemos seus dados e a equipe da Tecvale entrará em contato.

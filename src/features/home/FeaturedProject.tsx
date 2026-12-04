@@ -10,7 +10,7 @@ export function FeaturedProject() {
   const banner = featured.heroDesktop ?? featured.cover
 
   return (
-    <section className="frame-x mx-auto max-w-[1600px] py-24 md:py-40">
+    <section data-reveal className="frame-x mx-auto max-w-[1600px] py-24 md:py-40">
       <p className="text-xs font-medium uppercase tracking-[0.2em] text-wine">Empreendimento Destaque</p>
       <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <h2 className="text-4xl md:text-7xl">{featured.name}</h2>

@@ -2,7 +2,7 @@ import { TextLink } from '@/components/ui/TextLink'
 
 export function IntroSection() {
   return (
-    <section className="frame-x mx-auto max-w-[1600px] pt-24 pb-16 md:pt-40 md:pb-24">
+    <section data-reveal className="frame-x mx-auto max-w-[1600px] pt-24 pb-16 md:pt-40 md:pb-24">
       <div className="mx-auto max-w-4xl text-center">
         <h2 className="mt-6 text-3xl leading-snug md:text-5xl md:leading-tight">
           “Tudo posso naquele que me fortalece.”

@@ -66,6 +66,7 @@ export function Sobre() {
           <div className="min-w-0">
             <section
               id="historia"
+              data-reveal
               aria-labelledby="historia-title"
               className="scroll-mt-28 py-20 md:py-32"
             >
@@ -97,7 +98,7 @@ export function Sobre() {
               </div>
             </section>
 
-            <section aria-labelledby="arquitetura-title" className="pb-20 md:pb-32">
+            <section data-reveal aria-labelledby="arquitetura-title" className="pb-20 md:pb-32">
               <div className="mb-8 max-w-xl">
                 <Eyebrow>Espaços que ficam</Eyebrow>
                 <h2 id="arquitetura-title" className="mt-4 text-3xl md:text-5xl">
@@ -144,6 +145,7 @@ export function Sobre() {
 
             <section
               id="essencia"
+              data-reveal
               aria-labelledby="essencia-title"
               className="scroll-mt-28 py-20 md:py-32"
             >
@@ -182,6 +184,7 @@ export function Sobre() {
 
             <section
               id="resultados"
+              data-reveal
               aria-labelledby="resultados-title"
               className="scroll-mt-28 pt-10 md:pt-14"
             >
@@ -220,6 +223,7 @@ export function Sobre() {
 
             <section
               id="qualidade"
+              data-reveal
               aria-labelledby="qualidade-title"
               className="scroll-mt-28 py-20 md:py-32"
             >
@@ -301,6 +305,7 @@ export function Sobre() {
 
             <section
               id="responsabilidade"
+              data-reveal
               aria-labelledby="responsabilidade-title"
               className="scroll-mt-28 py-20 md:py-32"
             >
@@ -353,6 +358,7 @@ export function Sobre() {
 
             <section
               id="avaliacoes"
+              data-reveal
               aria-labelledby="avaliacoes-title"
               className="scroll-mt-28 py-20 md:py-32"
             >

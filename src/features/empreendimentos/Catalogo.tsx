@@ -87,7 +87,7 @@ export function Catalogo() {
           </aside>
 
           <div className="min-w-0">
-            <section className="grid gap-8 pb-16 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12 md:pb-24">
+            <section data-reveal className="grid gap-8 pb-16 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12 md:pb-24">
               <div>
                 <h2 className="text-4xl leading-tight md:text-6xl">Da obra à entrega.</h2>
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg">
@@ -141,7 +141,7 @@ export function Catalogo() {
 
             <div className="space-y-24 md:space-y-36">
               {filteredStages.map((stage) => (
-                <section key={stage.id} id={stage.id} aria-labelledby={`${stage.id}-title`} className="scroll-mt-32">
+                <section key={stage.id} id={stage.id} data-reveal aria-labelledby={`${stage.id}-title`} className="scroll-mt-32">
                   <div className="mb-8 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end md:mb-10">
                     <div>
                       <h2 id={`${stage.id}-title`} className="text-3xl md:text-5xl">{stage.title}</h2>

@@ -44,7 +44,7 @@ export function Contato() {
 
         <div className="min-w-0">
           <div className="grid gap-14 xl:grid-cols-12 xl:gap-12">
-            <section id="mensagem" aria-labelledby="mensagem-title" className="scroll-mt-28 xl:col-span-7">
+            <section id="mensagem" data-reveal aria-labelledby="mensagem-title" className="scroll-mt-28 xl:col-span-7">
               <h2 id="mensagem-title" className="text-2xl md:text-3xl">Envie uma mensagem</h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
                 O assunto escolhido ajuda a encaminhar sua solicitação para a equipe certa.
@@ -54,7 +54,7 @@ export function Contato() {
               </div>
             </section>
 
-            <section id="contato-direto" aria-labelledby="contato-direto-title" className="scroll-mt-28 xl:col-span-4 xl:col-start-9">
+            <section id="contato-direto" data-reveal aria-labelledby="contato-direto-title" className="scroll-mt-28 xl:col-span-4 xl:col-start-9">
               <h2 id="contato-direto-title" className="text-2xl md:text-3xl">Contato direto</h2>
               <dl className="mt-5 divide-y divide-ink/15 border-y border-ink/15">
                 <div className="flex gap-3 py-4">
@@ -82,7 +82,7 @@ export function Contato() {
             </section>
           </div>
 
-          <section id="localizacao" aria-labelledby="localizacao-title" className="scroll-mt-28 mt-20 border-t border-ink/15 pt-8 md:mt-32 md:pt-10">
+          <section id="localizacao" data-reveal aria-labelledby="localizacao-title" className="scroll-mt-28 mt-20 border-t border-ink/15 pt-8 md:mt-32 md:pt-10">
             <div className="grid gap-8 xl:grid-cols-12 xl:gap-12">
               <div className="xl:col-span-4">
                 <div className="flex gap-3">
@@ -111,7 +111,7 @@ export function Contato() {
             </div>
           </section>
 
-          <section id="faq" aria-labelledby="faq-title" className="scroll-mt-28 mt-20 border-t border-ink/15 pt-8 md:mt-32 md:pt-10">
+          <section id="faq" data-reveal aria-labelledby="faq-title" className="scroll-mt-28 mt-20 border-t border-ink/15 pt-8 md:mt-32 md:pt-10">
             <div className="grid gap-8 xl:grid-cols-12 xl:gap-12">
               <div className="xl:col-span-4">
                 <h2 id="faq-title" className="text-3xl md:text-4xl">Dúvidas frequentes</h2>

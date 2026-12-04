@@ -7,6 +7,7 @@ import { useEmpreendimentos } from "@/features/empreendimentos/useEmpreendimento
 import { office } from "@/content/site";
 import { translatePage } from "@/features/i18n/translatePage";
 import { ProjectDetailLoading } from "@/features/empreendimentos/ProjectDetailLoading";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 const siteUrl = "https://tecvaleconstrutora.com.br";
 
@@ -141,6 +142,7 @@ export function RootLayout() {
       <main id="conteudo">
         {loadingProjectRoute ? <ProjectDetailLoading /> : <Outlet />}
       </main>
+      <ScrollReveal />
       <Footer />
       <FloatingWhatsApp />
     </>

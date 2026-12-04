@@ -118,7 +118,7 @@ export function InstagramSection() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="py-20 md:py-28">
+    <section ref={sectionRef} data-reveal className="py-20 md:py-28">
       <div className="frame-x mx-auto max-w-[1600px]">
         <div className="grid items-end gap-8 border-t border-ink/15 pt-8 md:grid-cols-12 md:gap-12 md:pt-10">
           <div className="md:col-span-8">

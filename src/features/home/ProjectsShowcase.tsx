@@ -67,7 +67,7 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
   if (!visibleProjects.length) return null
 
   return (
-    <section role="region" aria-label="Empreendimentos" aria-roledescription="carrossel" className="pb-20 md:pb-32">
+    <section data-reveal role="region" aria-label="Empreendimentos" aria-roledescription="carrossel" className="pb-20 md:pb-32">
       <div className="frame-x grid gap-5 pb-8 md:grid-cols-12 md:items-end md:gap-12 md:pb-10">
         <div className="md:col-span-8">
           <Eyebrow>Portfólio</Eyebrow>

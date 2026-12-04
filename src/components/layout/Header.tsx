@@ -4,12 +4,18 @@ import { nav } from '@/content/site'
 
 export function Header() {
   const [open, setOpen] = useState(false)
+  const [renderMenu, setRenderMenu] = useState(false)
   const { pathname } = useLocation()
   const btn = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     setOpen(false)
   }, [pathname])
+  useEffect(() => {
+    if (open || !renderMenu) return
+    const timer = window.setTimeout(() => setRenderMenu(false), 180)
+    return () => window.clearTimeout(timer)
+  }, [open, renderMenu])
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => {
@@ -35,7 +41,10 @@ export function Header() {
           aria-expanded={open}
           aria-controls="menu-principal"
           aria-label={open ? 'Fechar menu' : 'Abrir menu'}
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => {
+            if (!open) setRenderMenu(true)
+            setOpen((v) => !v)
+          }}
           className="group relative z-50 flex h-11 w-11 cursor-pointer flex-col items-start justify-center gap-2 transition-colors hover:text-wine active:scale-95"
         >
           <span className={`h-px bg-ink transition-[width,transform,background-color] duration-200 ease-out group-hover:bg-wine ${open ? 'w-6 translate-y-[4px] rotate-45' : 'w-7'}`} />
@@ -51,8 +60,8 @@ export function Header() {
         </div>
       </div>
 
-      {open && (
-        <nav id="menu-principal" aria-label="Principal" className="menu-enter fixed inset-x-0 bottom-0 top-20 z-40 overflow-y-auto bg-page pt-4">
+      {renderMenu && (
+        <nav id="menu-principal" aria-label="Principal" aria-hidden={!open} inert={!open} className={`${open ? 'menu-enter' : 'menu-exit'} fixed inset-x-0 bottom-0 top-20 z-40 overflow-y-auto bg-page pt-4`}>
           <ul className="frame-x mx-auto flex max-w-5xl flex-col gap-2 py-8">
             {nav.filter((item) => item.to !== '/contato#faq' && item.to !== '/politica-de-privacidade').map((item) => (
               <li key={item.to}>
