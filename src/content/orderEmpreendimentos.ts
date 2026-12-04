@@ -7,10 +7,12 @@ const statusOrder: Record<Empreendimento['status'], number> = {
 }
 
 export function orderEmpreendimentos(projects: Empreendimento[]) {
+  const year = (project: Empreendimento) => Number(project.deliveryDate?.match(/\b(?:19|20)\d{2}\b/)?.[0] ?? project.launchYear ?? 0)
+
   return projects
     .map((project, index) => ({ project, index }))
     .sort((a, b) =>
-      (b.project.launchYear ?? 0) - (a.project.launchYear ?? 0)
+      year(b.project) - year(a.project)
       || statusOrder[a.project.status] - statusOrder[b.project.status]
       || a.index - b.index,
     )
