@@ -1,3 +1,4 @@
+import { cache } from 'cloudflare:workers'
 import { resolveSeo, seoResponse, sitemapResponse } from './seo'
 import { summaryQuery } from '../src/content/portfolioQuery'
 import { orderEmpreendimentos } from '../src/content/orderEmpreendimentos'
@@ -8,21 +9,54 @@ type WorkerEnvironment = {
   ASSETS: { fetch: (request: Request) => Promise<Response> }
   VITE_SANITY_PROJECT_ID?: string
   VITE_SANITY_DATASET?: string
+  SANITY_WEBHOOK_SECRET?: string
   IMOBILEAD_WEBHOOK_URL?: string
   AI: { run: (model: string, input: { messages: { role: string; content: string }[]; temperature: number; max_completion_tokens: number; chat_template_kwargs: { enable_thinking: boolean } }) => Promise<{ response?: string; choices?: { message?: { content?: string } }[] }> }
 }
 
 async function homePortfolio(env: WorkerEnvironment): Promise<SanityProject[] | undefined> {
   if (!env.VITE_SANITY_PROJECT_ID || !env.VITE_SANITY_DATASET) return undefined
-  const endpoint = `https://${env.VITE_SANITY_PROJECT_ID}.apicdn.sanity.io/v2025-02-19/data/query/${env.VITE_SANITY_DATASET}?query=${encodeURIComponent(summaryQuery)}`
+  const endpoint = `https://${env.VITE_SANITY_PROJECT_ID}.api.sanity.io/v2025-02-19/data/query/${env.VITE_SANITY_DATASET}?query=${encodeURIComponent(summaryQuery)}`
   try {
-    const response = await fetch(endpoint, { cf: { cacheTtl: 60, cacheEverything: true } } as RequestInit)
+    const response = await fetch(endpoint, { cache: 'no-store' })
     if (!response.ok) return undefined
     const data = await response.json() as { result?: SanityProject[] }
     return Array.isArray(data.result) ? data.result : undefined
   } catch (error) {
     console.error('Failed to load home portfolio.', error)
     return undefined
+  }
+}
+
+async function validSanitySignature(request: Request, secret: string) {
+  const match = /^t=(\d+),v1=([A-Za-z0-9_-]+)$/.exec(request.headers.get('sanity-webhook-signature') ?? '')
+  if (!match || Math.abs(Date.now() - Number(match[1])) > 5 * 60_000) return false
+  const body = await request.text()
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify'])
+  const encoded = match[2].replace(/-/g, '+').replace(/_/g, '/')
+  let signature: Uint8Array
+  try {
+    signature = Uint8Array.from(atob(encoded), (character) => character.charCodeAt(0))
+  } catch {
+    return false
+  }
+  return crypto.subtle.verify('HMAC', key, signature, new TextEncoder().encode(`${match[1]}.${body}`))
+}
+
+async function invalidateHome(request: Request, env: WorkerEnvironment) {
+  if (request.method !== 'POST') return json({ error: 'Método não permitido.' }, 405, { Allow: 'POST' })
+  if (!env.SANITY_WEBHOOK_SECRET) return json({ error: 'Webhook não configurado.' }, 503)
+  try {
+    if (!await validSanitySignature(request, env.SANITY_WEBHOOK_SECRET)) return json({ error: 'Assinatura inválida.' }, 401)
+    const result = await cache.purge({ tags: ['home-portfolio'] })
+    if (!result.success) {
+      console.error('Home cache purge failed.', result.errors)
+      return json({ error: 'Falha ao limpar o cache.' }, 503)
+    }
+    return json({ ok: true })
+  } catch (error) {
+    console.error('Sanity webhook failed.', error)
+    return json({ error: 'Falha ao processar o webhook.' }, 503)
   }
 }
 
@@ -148,6 +182,7 @@ export default {
     const { pathname } = new URL(request.url)
 
     if (pathname.startsWith('/api/')) {
+      if (pathname === '/api/sanity-webhook') return invalidateHome(request, env)
       if (pathname === '/api/contact') return submitContact(request, env)
       if (pathname === '/api/translate') {
         if (request.method !== 'POST') return json({ error: 'Método não permitido.' }, 405, { Allow: 'POST' })

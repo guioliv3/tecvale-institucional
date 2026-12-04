@@ -26,3 +26,13 @@ pnpm worker:deploy
 ```
 
 O `wrangler.jsonc` publica o build de `dist`, mantém o fallback de rotas da SPA e encaminha `/api/*` ao Worker.
+
+## Atualização imediata da Home
+
+O Sanity deve enviar um webhook de documentos do tipo `empreendimento` para
+`https://tecvaleconstrutora.com.br/api/sanity-webhook`, nos eventos de criação,
+atualização e exclusão de documentos publicados. Não inclua drafts ou versões.
+Use um segredo aleatório no webhook e cadastre o mesmo valor como segredo
+`SANITY_WEBHOOK_SECRET` no Worker (`pnpm exec wrangler secret put SANITY_WEBHOOK_SECRET`).
+O Worker verifica a assinatura `sanity-webhook-signature` antes de limpar o cache
+da Home. Mesmo se o webhook falhar, o cache expira em 60 segundos.
