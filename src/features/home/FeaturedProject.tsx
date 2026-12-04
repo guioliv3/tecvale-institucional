@@ -1,5 +1,5 @@
 import { projectHref } from '@/content/empreendimentos'
-import { Photo } from '@/components/ui/Photo'
+import { imageSrcSet, sanityImageUrl } from '@/components/ui/Photo'
 import { TextLink } from '@/components/ui/TextLink'
 import { useEmpreendimentos } from '@/features/empreendimentos/useEmpreendimentos'
 
@@ -7,6 +7,7 @@ export function FeaturedProject() {
   const { projects } = useEmpreendimentos()
   const featured = projects.find((project) => project.slug === 'ares-aquarius')
   if (!featured) return null
+  const banner = featured.heroDesktop ?? featured.cover
 
   return (
     <section className="frame-x mx-auto max-w-[1600px] py-24 md:py-40">
@@ -15,7 +16,10 @@ export function FeaturedProject() {
         <h2 className="text-4xl md:text-7xl">{featured.name}</h2>
         <p className="max-w-sm text-muted">{featured.summary}</p>
       </div>
-      <Photo photo={featured.cover} tag={false} className="mt-10 aspect-[4/5] md:aspect-[21/9]" imageClassName="object-[31%_center]" />
+      <picture className="mt-10 block aspect-[4/5] overflow-hidden bg-surface md:aspect-[21/9]">
+        {featured.heroMobile && <source media="(max-width: 767px)" srcSet={imageSrcSet(featured.heroMobile.src) ?? featured.heroMobile.src} sizes="100vw" />}
+        <img src={sanityImageUrl(banner.src, 1200)} srcSet={imageSrcSet(banner.src)} sizes="100vw" alt={banner.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+      </picture>
       <div className="mt-8"><TextLink to={projectHref(featured)}>Conhecer o projeto</TextLink></div>
     </section>
   )
