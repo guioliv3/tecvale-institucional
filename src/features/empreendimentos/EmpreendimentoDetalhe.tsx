@@ -178,7 +178,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
   return (
     <>
       <div ref={heroRef} className="frame-x">
-        <section aria-labelledby="empreendimento-titulo" className={`on-dark relative overflow-hidden bg-ink text-white md:h-[calc(100svh-7rem)] ${p.heroMobile ? 'aspect-[9/16] md:aspect-auto' : 'h-[68svh] min-h-[420px]'}`}>
+        <section aria-labelledby="empreendimento-titulo" className="on-dark relative h-[calc(100svh-5rem-1rem)] min-h-[560px] overflow-hidden bg-ink text-white md:h-[calc(100svh-5rem-2rem)]">
           <picture className="absolute inset-0 block h-full w-full">
             {p.heroMobile && <source media="(max-width: 767px)" srcSet={imageSrcSet(p.heroMobile.src) ?? p.heroMobile.src} sizes="100vw" />}
             <img src={sanityImageUrl(banner.src, 1600)} srcSet={imageSrcSet(banner.src)} sizes="100vw" alt={banner.alt} loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
