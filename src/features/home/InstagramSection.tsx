@@ -48,7 +48,7 @@ function InstagramPostCard({ post, profilePictureUrl, onProfilePictureError }: {
         />
       </a>
 
-      <p className="mt-3 line-clamp-5 h-[6.25rem] text-xs leading-5 text-ink">{previewCaption}</p>
+      <p className="mt-3 line-clamp-5 h-[6.25rem] text-xs leading-relaxed text-muted">{previewCaption}</p>
       <a
         href={post.permalink}
         target="_blank"

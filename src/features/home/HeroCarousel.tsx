@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { projectHref, type Photo } from '@/content/empreendimentos'
 import { orderEmpreendimentos } from '@/content/orderEmpreendimentos'
 import { imageSrcSet, sanityImageUrl } from '@/components/ui/Photo'
-import { TextLink } from '@/components/ui/TextLink'
+import { ImageHoverLink } from '@/components/ui/ImageHoverLink'
 import { useEmpreendimentos } from '@/features/empreendimentos/useEmpreendimentos'
 
 const INTERVAL = 4000
@@ -80,16 +80,30 @@ export function HeroCarousel({
           >
             <picture className="absolute inset-0 block h-full w-full">
               {s.heroMobile && <source media="(max-width: 767px)" srcSet={imageSrcSet(s.heroMobile.src) ?? s.heroMobile.src} sizes="100vw" />}
-              <img src={sanityImageUrl((s.heroDesktop ?? s.cover).src, 1600)} srcSet={imageSrcSet((s.heroDesktop ?? s.cover).src)} sizes="100vw" alt={(s.heroDesktop ?? s.cover).alt} className="h-full w-full object-cover brightness-[.72]" loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" onLoad={i === 0 ? () => setLoadedHero(s.slug) : undefined} onError={i === 0 ? () => setFailedHero(s.slug) : undefined} />
+              <img src={sanityImageUrl((s.heroDesktop ?? s.cover).src, 1600)} srcSet={imageSrcSet((s.heroDesktop ?? s.cover).src)} sizes="100vw" alt={(s.heroDesktop ?? s.cover).alt} className={`h-full w-full object-cover ${compact ? 'brightness-[.72]' : ''}`} loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" onLoad={i === 0 ? () => setLoadedHero(s.slug) : undefined} onError={i === 0 ? () => setFailedHero(s.slug) : undefined} />
             </picture>
           </div>
         ))}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent" />
+        {compact && <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent" />}
 
-        <div className={`absolute inset-x-0 bottom-0 flex flex-col md:flex-row md:items-end md:justify-between ${compact ? 'gap-3 p-5 md:gap-5 md:p-8' : 'gap-3 p-4 md:gap-6 md:p-10'}`}>
+        {!compact && !pending && !unavailable && current && (
+          <div className="absolute inset-0">
+            <ImageHoverLink
+              key={current.slug}
+              to={projectHref(current)}
+              ariaLabel={`Ver mais sobre ${current.name}`}
+              className="h-full w-full focus-visible:-outline-offset-4"
+              showOnTouch
+            >
+              <span className="sr-only">Ver mais sobre {current.name}</span>
+            </ImageHoverLink>
+          </div>
+        )}
+
+        <div className={`pointer-events-none absolute inset-x-0 bottom-0 flex flex-col md:flex-row md:items-end md:justify-between ${compact ? 'gap-3 p-5 md:gap-5 md:p-8' : 'gap-3 p-4 md:gap-6 md:p-10'}`}>
           {/* Controles: acima do texto no celular, à direita no desktop */}
-          {!compact && !pending && !unavailable && <div className="order-first flex items-center gap-4 md:order-last md:flex-col md:items-end md:gap-5">
-            <ul className="flex flex-wrap gap-x-3 gap-y-0 md:flex-col md:items-end md:gap-2">
+          {!compact && !pending && !unavailable && <div className="order-first flex items-center gap-4 md:order-last md:ml-auto md:flex-col md:items-end md:gap-5">
+            <ul className="pointer-events-auto flex flex-wrap gap-x-3 gap-y-0 md:flex-col md:items-end md:gap-2">
               {slides.map((s, i) => (
                 <li key={s.slug}>
                   <button
@@ -105,7 +119,7 @@ export function HeroCarousel({
             </ul>
           </div>}
 
-          <div className="max-w-md" aria-live={autoplay ? 'off' : 'polite'}>
+          {(compact || pending || unavailable) && <div className="max-w-md" aria-live={autoplay ? 'off' : 'polite'}>
             {pending ? (
               <div role="status" aria-label="Carregando empreendimentos">
                 <p className="mb-5 text-xs uppercase tracking-[0.16em] text-white/70">Empreendimentos Tecvale</p>
@@ -122,14 +136,9 @@ export function HeroCarousel({
                 <p className="mt-2 line-clamp-2 text-xs leading-snug text-white/90 md:mt-3 md:line-clamp-none md:text-base md:leading-relaxed">
                   {unavailable ? 'Não foi possível carregar os empreendimentos. Tente atualizar a página.' : description ?? current?.summary ?? 'Conheça os empreendimentos da Tecvale.'}
                 </p>
-                {!compact && !unavailable && current && (
-                  <div className="mt-3 md:mt-6">
-                    <TextLink to={projectHref(current)} variant="light">Conhecer o projeto</TextLink>
-                  </div>
-                )}
               </>
             )}
-          </div>
+          </div>}
         </div>
       </div>
     </section>
