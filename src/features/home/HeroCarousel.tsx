@@ -62,13 +62,13 @@ export function HeroCarousel({
       aria-roledescription={compact ? undefined : 'carrossel'}
       aria-label={compact ? title ?? 'Empreendimentos' : 'Empreendimentos em destaque'}
       aria-busy={pending}
-      className="frame-x bg-page pb-0"
+      className="frame-x mx-auto max-w-[1600px] bg-page pb-0"
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
       onFocus={() => setHovering(true)}
       onBlur={() => setHovering(false)}
     >
-      <div className={`on-dark relative overflow-hidden bg-ink text-white ${compact ? 'h-[clamp(20rem,calc((100svh-6rem)/2),35rem)]' : 'h-[calc(100svh-5rem-1rem)] min-h-[560px] md:h-[calc(100svh-5rem-2rem)]'}`}>
+      <div className={`on-dark relative overflow-hidden bg-ink text-white ${compact ? 'h-[clamp(20rem,calc((100svh-6rem)/2),35rem)]' : 'hero-height'}`}>
         {(!loading || compact) && imageSlides.map((s, i) => (
           <div
             key={s.slug}
@@ -79,7 +79,7 @@ export function HeroCarousel({
             className={`absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none ${i === activeIndex && !pending && !unavailable ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
           >
             <picture className="absolute inset-0 block h-full w-full">
-              {s.heroMobile && <source media="(max-width: 767px)" srcSet={imageSrcSet(s.heroMobile.src) ?? s.heroMobile.src} sizes="100vw" />}
+              {s.heroMobile && <source media="(max-width: 767px) and (orientation: portrait)" srcSet={imageSrcSet(s.heroMobile.src) ?? s.heroMobile.src} sizes="100vw" />}
               <img src={sanityImageUrl((s.heroDesktop ?? s.cover).src, 1600)} srcSet={imageSrcSet((s.heroDesktop ?? s.cover).src)} sizes="100vw" alt={(s.heroDesktop ?? s.cover).alt} className={`h-full w-full object-cover ${compact ? 'brightness-[.72]' : ''}`} loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" onLoad={i === 0 ? () => setLoadedHero(s.slug) : undefined} onError={i === 0 ? () => setFailedHero(s.slug) : undefined} />
             </picture>
           </div>
@@ -93,7 +93,6 @@ export function HeroCarousel({
               to={projectHref(current)}
               ariaLabel={`Ver mais sobre ${current.name}`}
               className="h-full w-full focus-visible:-outline-offset-4"
-              showOnTouch
             >
               <span className="sr-only">Ver mais sobre {current.name}</span>
             </ImageHoverLink>
@@ -110,7 +109,7 @@ export function HeroCarousel({
                     type="button"
                     aria-current={i === activeIndex}
                     onClick={() => setActive(i)}
-                    className={`min-h-9 cursor-pointer border-b py-1 text-[10px] uppercase tracking-[0.12em] transition-opacity md:min-h-11 md:py-2 md:text-sm md:tracking-[0.16em] ${i === activeIndex ? 'border-white opacity-100' : 'border-transparent opacity-30 hover:opacity-70 focus-visible:opacity-100'}`}
+                    className={`min-h-11 cursor-pointer border-b py-1 text-[10px] uppercase tracking-[0.12em] transition-opacity md:min-h-11 md:py-2 md:text-sm md:tracking-[0.16em] ${i === activeIndex ? 'border-white opacity-100' : 'border-transparent opacity-30 hover:opacity-70 focus-visible:opacity-100'}`}
                   >
                     {s.name}
                   </button>

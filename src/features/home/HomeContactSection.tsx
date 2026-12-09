@@ -3,8 +3,8 @@ import { ContactForm } from '@/features/contato/ContactForm'
 
 export function HomeContactSection() {
   return (
-    <section id="contato" data-reveal aria-labelledby="home-contact-title" className="frame-x scroll-mt-20 pb-10 md:pb-14">
-      <div className="mx-auto grid min-h-[min(720px,calc(100svh-7rem))] max-w-[1600px] gap-10 bg-wine p-6 text-white sm:p-8 md:grid-cols-2 md:items-center md:gap-12 md:p-12 lg:p-16">
+    <section id="contato" data-reveal aria-labelledby="home-contact-title" className="frame-x mx-auto max-w-[1600px] scroll-mt-20 pb-10 md:pb-14">
+      <div className="mx-auto grid min-h-[min(720px,calc(100svh-7rem))] max-w-[1600px] gap-10 bg-wine p-6 text-white sm:p-8 lg:grid-cols-2 lg:items-center md:gap-12 md:p-12 lg:p-16">
         <div>
           <h2 id="home-contact-title" className="max-w-lg text-3xl leading-tight md:text-5xl">
             Vamos conversar sobre o seu próximo endereço?

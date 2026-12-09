@@ -26,8 +26,8 @@ export function Privacidade() {
         <p className="mt-4 text-xs text-muted">Última atualização: 7 de outubro de 2026</p>
       </header>
 
-      <div className="grid gap-10 border-t border-ink/15 pt-8 md:grid-cols-[180px_minmax(0,1fr)] md:gap-8 md:pt-10">
-        <div className="min-w-0 md:sticky md:top-32 md:h-fit">
+      <div className="grid gap-10 border-t border-ink/15 pt-8 xl:grid-cols-[180px_minmax(0,1fr)] xl:gap-8 md:pt-10">
+        <div className="min-w-0 xl:sticky xl:top-32 xl:h-fit">
           <PageSectionNav title="Nesta política" sections={sections} visible />
         </div>
 

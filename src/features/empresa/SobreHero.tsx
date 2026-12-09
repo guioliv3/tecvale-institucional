@@ -5,7 +5,7 @@ import { imageSrcSet } from "@/components/ui/Photo";
 export function SobreHero() {
   return (
     <section className="frame-x mx-auto max-w-[1600px] bg-page pb-0">
-      <div className="on-dark relative h-[calc(100svh-5rem-1rem)] min-h-[560px] overflow-hidden bg-ink text-white md:h-[calc(100svh-5rem-2rem)]">
+      <div className="on-dark relative hero-height overflow-hidden bg-ink text-white">
         <img
           src={img("region-2.webp")}
           srcSet={imageSrcSet(img("region-2.webp"))}

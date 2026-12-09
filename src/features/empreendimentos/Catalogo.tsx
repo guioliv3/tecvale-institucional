@@ -77,8 +77,8 @@ export function Catalogo() {
       />
 
       <div className="frame-x mx-auto max-w-[1600px] pb-24 pt-14 md:pb-36 md:pt-24">
-        <div className="grid gap-12 md:grid-cols-[180px_minmax(0,1fr)] md:gap-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12">
-          <aside className="min-w-0 md:sticky md:top-32 md:h-fit">
+        <div className="grid gap-12 xl:grid-cols-[180px_minmax(0,1fr)] xl:gap-8">
+          <aside className="min-w-0 xl:sticky xl:top-32 xl:h-fit">
             <PageSectionNav
               title="Empreendimentos"
               sections={filteredStages.map(({ id, title }) => ({ id, label: title }))}
@@ -87,7 +87,7 @@ export function Catalogo() {
           </aside>
 
           <div className="min-w-0">
-            <section data-reveal className="grid gap-8 pb-16 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12 md:pb-24">
+            <section data-reveal className="grid gap-8 pb-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 md:pb-24">
               <div>
                 <h2 className="text-4xl leading-tight md:text-6xl">Da obra à entrega.</h2>
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg">
@@ -168,7 +168,7 @@ export function Catalogo() {
           </div>
         </div>
 
-        <p className="mt-16 border-t border-ink/15 pt-5 text-xs text-muted md:ml-[calc(180px+2rem)] lg:ml-[calc(220px+3rem)]">
+        <p className="mt-16 border-t border-ink/15 pt-5 text-xs text-muted xl:ml-[calc(180px+2rem)]">
           Dados e imagens compilados das páginas oficiais da Tecvale.
         </p>
       </div>

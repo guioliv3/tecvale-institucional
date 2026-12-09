@@ -37,8 +37,8 @@ export function Contato() {
         </p>
       </header>
 
-      <div className="grid gap-10 border-t border-ink/15 pt-8 md:grid-cols-[150px_minmax(0,1fr)] md:gap-6 md:pt-10 lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-8">
-        <div className="min-w-0 md:sticky md:top-32 md:h-fit">
+      <div className="grid gap-10 border-t border-ink/15 pt-8 md:pt-10 xl:grid-cols-[180px_minmax(0,1fr)] xl:gap-8">
+        <div className="min-w-0 xl:sticky xl:top-32 xl:h-fit">
           <PageSectionNav title="Contato" sections={sections} visible />
         </div>
 

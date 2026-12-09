@@ -58,8 +58,8 @@ export function Sobre() {
         <SobreHero />
       </div>
       <div className="frame-x mx-auto max-w-[1600px] pb-24 pt-10 md:pb-36 md:pt-16">
-        <div className="grid gap-10 md:grid-cols-[150px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-8">
-          <div className="min-w-0 md:sticky md:top-32 md:h-fit">
+        <div className="grid gap-10 xl:grid-cols-[180px_minmax(0,1fr)] xl:gap-8">
+          <div className="min-w-0 xl:sticky xl:top-32 xl:h-fit">
             <PageSectionNav title="A Tecvale" sections={sections} visible={menuVisible} />
           </div>
 

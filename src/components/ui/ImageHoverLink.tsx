@@ -8,14 +8,12 @@ export function ImageHoverLink({
   label = "Ver mais",
   className = "",
   ariaLabel,
-  showOnTouch = false,
 }: {
   to: string;
   children: ReactNode;
   label?: string;
   className?: string;
   ariaLabel?: string;
-  showOnTouch?: boolean;
 }) {
   const cursor = useRef<HTMLSpanElement>(null);
 
@@ -36,7 +34,7 @@ export function ImageHoverLink({
       <span
         ref={cursor}
         aria-hidden="true"
-        className={`pointer-events-none absolute left-1/2 top-1/2 grid h-[76px] w-[76px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-wine text-white opacity-0 transition-opacity duration-150 [@media(hover:hover)]:group-hover/image-hover:opacity-100 group-focus-visible/image-hover:opacity-100 motion-reduce:transition-none ${showOnTouch ? '[@media(hover:none)]:opacity-100' : ''}`}
+        className="pointer-events-none absolute left-1/2 top-1/2 grid h-[76px] w-[76px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-wine text-white opacity-0 transition-opacity duration-150 [@media(hover:none)]:hidden [@media(hover:hover)]:group-hover/image-hover:opacity-100 group-focus-visible/image-hover:opacity-100 motion-reduce:transition-none"
       >
         <span className="flex items-center gap-1 text-[9px] font-medium uppercase tracking-wide">
           {label}

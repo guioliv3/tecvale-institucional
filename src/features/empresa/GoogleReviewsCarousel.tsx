@@ -121,7 +121,7 @@ export function GoogleReviewsCarousel() {
           role="region"
           aria-label="Depoimentos de clientes no Google"
           aria-roledescription="carrossel"
-          className="grid items-stretch gap-3 px-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)_minmax(0,1fr)] md:gap-5"
+          className="grid items-stretch gap-3 px-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)_minmax(0,1fr)] md:gap-5"
           style={{ touchAction: "pan-y" }}
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
@@ -140,7 +140,7 @@ export function GoogleReviewsCarousel() {
                 className={`flex min-h-72 flex-col justify-between p-6 transition-[opacity,transform] duration-500 md:min-h-80 md:p-7 ${
                   isActive
                     ? "trajectory-slide bg-wine text-page"
-                    : "hidden bg-surface/50 text-ink/65 md:flex md:opacity-60"
+                    : "hidden bg-surface/50 text-ink/65 lg:flex lg:opacity-60"
                 }`}
               >
                 <div>

@@ -100,7 +100,7 @@ export function GalleryCarousel() {
   }
 
   return (
-    <section data-reveal aria-label="Galeria de imagens" className="pb-20 md:pb-32">
+    <section data-reveal aria-label="Galeria de imagens" className="mx-auto max-w-[1600px] pb-20 md:pb-32">
       <div
         ref={scroller}
         tabIndex={0}
@@ -118,7 +118,7 @@ export function GalleryCarousel() {
           <figure
             key={`${it.file}-${index}`}
             aria-hidden={index >= items.length}
-            className={`relative w-[62vw] shrink-0 overflow-hidden bg-surface md:w-[calc((100vw-4rem-8rem)/5)] ${it.groupStart ? 'ml-5 md:ml-10' : ''} ${it.offset}`}
+            className={`relative w-[62vw] shrink-0 overflow-hidden bg-surface md:w-[clamp(10rem,calc((100vw-12rem)/5),18rem)] ${it.groupStart ? 'ml-5 md:ml-10' : ''} ${it.offset}`}
             style={{ aspectRatio: it.ratio }}
           >
             <img src={img(it.file)} srcSet={imageSrcSet(img(it.file))} sizes="(min-width: 768px) 20vw, 62vw" alt={it.alt} draggable={false} loading="lazy" className="h-full w-full object-cover" />

@@ -7,7 +7,7 @@ export function PageSectionNav({
   title,
   sections,
   visible,
-  sidebarAt = "md",
+  sidebarAt = "xl",
 }: {
   title: string;
   sections: PageSection[];

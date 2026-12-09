@@ -24,8 +24,8 @@ function ContactIcon({ type }: { type: 'email' | 'phone' | 'whatsapp' }) {
 export function Footer() {
   return (
     <footer className="bg-page text-ink">
-      <div className="frame-x mx-auto flex min-h-[calc(100svh-5rem)] max-w-[1600px] flex-col">
-        <div className="grid flex-1 justify-items-center gap-8 py-8 text-center md:justify-items-start md:text-left md:py-10 xl:grid-cols-12 xl:gap-8">
+      <div className="frame-x mx-auto flex max-w-[1600px] flex-col">
+        <div className="grid flex-1 justify-items-center gap-8 py-8 text-center md:grid-cols-2 md:justify-items-start md:text-left md:py-10 xl:grid-cols-12 xl:gap-8">
           <div className="flex flex-col items-center md:items-start xl:col-span-3">
             <Link to="/" aria-label="Tecvale, página inicial" className="inline-block">
               <img src="/images/logo-tecvale-vermelho.svg" alt="Tecvale" className="w-36 md:w-40" />
@@ -86,7 +86,7 @@ export function Footer() {
           </button>
         </div>
 
-        <div className="grid justify-items-center gap-4 border-t border-ink/15 py-4 text-center text-xs text-muted md:grid-cols-[1fr_auto_1fr] md:items-center md:justify-items-stretch md:text-left">
+        <div className="grid justify-items-center gap-4 border-t border-ink/15 pb-24 pt-4 text-center text-xs text-muted md:grid-cols-[1fr_auto_1fr] md:items-center md:justify-items-stretch md:text-left">
           <div>
             <p>© Tecvale Construtora e Incorporadora.</p>
             <p className="mt-1">São José dos Campos · SP</p>

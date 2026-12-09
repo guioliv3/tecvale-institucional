@@ -161,6 +161,17 @@
   }
 }
 
+@utility hero-height {
+  height: clamp(28rem, calc(100svh - 6rem), 56rem);
+  @media (min-width: 48rem) {
+    height: clamp(28rem, calc(100svh - 7rem), 56rem);
+  }
+  @media (max-height: 32rem) and (orientation: landscape) {
+    height: auto;
+    min-height: 22rem;
+  }
+}
+
 @layer components {
   .project-detail-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
