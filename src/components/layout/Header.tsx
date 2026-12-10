@@ -34,7 +34,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-page">
-      <div className="frame-x mx-auto grid h-20 max-w-[1600px] grid-cols-3 items-center">
+      <div className="frame-x mx-auto grid h-20 max-w-[1600px] grid-cols-[auto_1fr_auto] items-center">
         <button
           ref={btn}
           type="button"
@@ -51,13 +51,13 @@ export function Header() {
           <span className={`h-px bg-ink transition-[width,transform,background-color] duration-200 ease-out group-hover:bg-wine ${open ? 'w-6 -translate-y-[4px] -rotate-45' : 'w-7'}`} />
         </button>
         <Link to="/" aria-label="Tecvale, página inicial" className="justify-self-center">
-          <img src="/images/logo-tecvale-vermelho.svg" alt="Tecvale" className="w-32 md:w-40" />
+          <img src="/images/logo-tecvale-vermelho.svg" alt="Tecvale" className="w-20 sm:w-32 md:w-40" />
         </Link>
-        <div translate="no" aria-label="Idioma" className="flex min-h-11 items-center justify-self-end text-xs uppercase tracking-[0.12em]">
-          <Link to="/contato" className="mr-3 inline-flex min-h-9 items-center border border-ink/20 px-3 text-ink transition-colors hover:border-wine hover:bg-wine hover:text-white">Fale conosco</Link>
-          <a href={`${pathname}${window.location.search}${window.location.hash}`} lang="pt-BR" aria-current={window.location.pathname.startsWith('/en') ? undefined : 'page'} className={window.location.pathname.startsWith('/en') ? 'inline-flex min-h-11 min-w-8 items-center justify-center text-muted hover:text-wine' : 'inline-flex min-h-11 min-w-8 items-center justify-center text-ink'}>PT</a>
-          <span aria-hidden="true" className="mx-2 text-muted">|</span>
-          <a href={`/en${pathname}${window.location.search}${window.location.hash}`} lang="en" aria-current={window.location.pathname.startsWith('/en') ? 'page' : undefined} className={window.location.pathname.startsWith('/en') ? 'inline-flex min-h-11 min-w-8 items-center justify-center text-ink' : 'inline-flex min-h-11 min-w-8 items-center justify-center text-muted hover:text-wine'}>EN</a>
+        <div translate="no" aria-label="Idioma" className="flex min-h-11 items-center justify-self-end text-[10px] uppercase tracking-[0.12em] sm:text-xs">
+          <Link to="/contato" className="mr-3 hidden min-h-9 items-center whitespace-nowrap border border-ink/20 px-3 text-ink transition-colors hover:border-wine hover:bg-wine hover:text-white sm:inline-flex">Fale conosco</Link>
+          <a href={`${pathname}${window.location.search}${window.location.hash}`} lang="pt-BR" aria-current={window.location.pathname.startsWith('/en') ? undefined : 'page'} className={window.location.pathname.startsWith('/en') ? 'inline-flex min-h-11 min-w-6 items-center justify-center text-muted hover:text-wine sm:min-w-8' : 'inline-flex min-h-11 min-w-6 items-center justify-center text-ink sm:min-w-8'}>PT</a>
+          <span aria-hidden="true" className="mx-1 text-muted sm:mx-2">|</span>
+          <a href={`/en${pathname}${window.location.search}${window.location.hash}`} lang="en" aria-current={window.location.pathname.startsWith('/en') ? 'page' : undefined} className={window.location.pathname.startsWith('/en') ? 'inline-flex min-h-11 min-w-6 items-center justify-center text-ink sm:min-w-8' : 'inline-flex min-h-11 min-w-6 items-center justify-center text-muted hover:text-wine sm:min-w-8'}>EN</a>
         </div>
       </div>
 
