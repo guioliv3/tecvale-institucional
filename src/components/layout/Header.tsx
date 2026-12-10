@@ -54,6 +54,7 @@ export function Header() {
           <img src="/images/logo-tecvale-vermelho.svg" alt="Tecvale" className="w-32 md:w-40" />
         </Link>
         <div translate="no" aria-label="Idioma" className="flex min-h-11 items-center justify-self-end text-xs uppercase tracking-[0.12em]">
+          <Link to="/contato" className="mr-3 inline-flex min-h-9 items-center border border-ink/20 px-3 text-ink transition-colors hover:border-wine hover:bg-wine hover:text-white">Fale conosco</Link>
           <a href={`${pathname}${window.location.search}${window.location.hash}`} lang="pt-BR" aria-current={window.location.pathname.startsWith('/en') ? undefined : 'page'} className={window.location.pathname.startsWith('/en') ? 'inline-flex min-h-11 min-w-8 items-center justify-center text-muted hover:text-wine' : 'inline-flex min-h-11 min-w-8 items-center justify-center text-ink'}>PT</a>
           <span aria-hidden="true" className="mx-2 text-muted">|</span>
           <a href={`/en${pathname}${window.location.search}${window.location.hash}`} lang="en" aria-current={window.location.pathname.startsWith('/en') ? 'page' : undefined} className={window.location.pathname.startsWith('/en') ? 'inline-flex min-h-11 min-w-8 items-center justify-center text-ink' : 'inline-flex min-h-11 min-w-8 items-center justify-center text-muted hover:text-wine'}>EN</a>

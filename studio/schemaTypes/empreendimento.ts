@@ -104,7 +104,7 @@ export const empreendimento = defineType({
     { ...ALL_FIELDS_GROUP, hidden: true },
   ],
   fields: [
-    defineField({ name: 'name', title: 'Nome do empreendimento', description: 'Nome exibido no catálogo, no hero e na página individual. Ideal: até 30 caracteres; acima disso, o Studio avisa sem bloquear.', placeholder: 'Ex.: Ares Aquarius', type: 'string', group: 'basic', validation: (rule) => [rule.required(), rule.max(30).warning('Para o hero, prefira um nome com até 30 caracteres.')] }),
+    defineField({ name: 'name', title: 'Nome do empreendimento', description: 'Nome oficial usado para identificar o empreendimento no Sanity, no catálogo, nos cards e nos metadados de publicação. Não é sobreposto ao banner da página individual. Ideal: até 30 caracteres.', placeholder: 'Ex.: Ares Aquarius', type: 'string', group: 'basic', validation: (rule) => [rule.required(), rule.max(30).warning('Para manter a identificação clara, prefira até 30 caracteres.')] }),
     defineField({
       name: 'slug',
       title: 'Link da página',

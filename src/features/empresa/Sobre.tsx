@@ -4,6 +4,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PageSectionNav } from "@/components/ui/PageSectionNav";
 import { TimelineBlock } from "@/components/ui/TimelineBlock";
 import { TextLink } from "@/components/ui/TextLink";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { RollingNumber } from "@/components/ui/RollingNumber";
 import { img } from "@/content/empreendimentos";
 import { TrajectoryTimeline } from "./TrajectoryTimeline";
@@ -94,7 +95,7 @@ export function Sobre() {
                 </div>
               </div>
               <div className="mt-8 md:mt-10">
-                <TextLink to="/contato">Fale com a Tecvale</TextLink>
+                <ButtonLink to="/contato">Fale com a Tecvale</ButtonLink>
               </div>
             </section>
 
@@ -178,7 +179,7 @@ export function Sobre() {
                 ))}
               </div>
               <div className="mt-6">
-                <TextLink to="/contato">Converse com a Tecvale</TextLink>
+                <ButtonLink to="/contato">Converse com a Tecvale</ButtonLink>
               </div>
             </section>
 
@@ -299,7 +300,7 @@ export function Sobre() {
                 ))}
               </div>
               <div className="mt-8">
-                <TextLink to="/contato">Fale com nossa equipe</TextLink>
+                <ButtonLink to="/contato">Fale com nossa equipe</ButtonLink>
               </div>
             </section>
 
@@ -349,7 +350,7 @@ export function Sobre() {
                 </article>
               </div>
               <div className="mt-8">
-                <TextLink to="/contato">Saiba mais com a Tecvale</TextLink>
+                <ButtonLink to="/contato">Saiba mais com a Tecvale</ButtonLink>
               </div>
               <div className="mt-12 md:mt-16">
                 <SocialResponsibilityLogos />

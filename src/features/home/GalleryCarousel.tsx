@@ -5,14 +5,14 @@ import { imageSrcSet } from '@/components/ui/Photo'
 // `ratio` e `offset` criam o desalinhamento vertical do carrossel.
 const items = [
   { file: 'ares-fachada.webp', alt: 'Perspectiva da fachada do Ares Aquarius ao entardecer', project: 'Ares Aquarius', status: 'Lançamento', ratio: '1/1', offset: 'md:mt-10' },
-  { file: 'ares-hall.webp', alt: 'Hall de entrada do Ares Aquarius', project: 'Ares Aquarius', status: 'Lançamento', ratio: '3/4', offset: 'md:mt-0' },
-  { file: 'ares-coworking.webp', alt: 'Espaço de coworking do Ares Aquarius', project: 'Ares Aquarius', status: 'Lançamento', ratio: '4/5', offset: 'md:mt-10' },
-  { file: 'noah-fachada.webp', alt: 'Perspectiva da fachada e entrada do Noah Residence', project: 'Noah Residence', status: 'Em obras', groupStart: true, ratio: '1/1', offset: 'md:mt-4' },
-  { file: 'noah-living.webp', alt: 'Perspectiva da sala de estar do Noah Residence', project: 'Noah Residence', status: 'Em obras', ratio: '3/4', offset: 'md:mt-0' },
-  { file: 'noah-varanda.webp', alt: 'Perspectiva da varanda do apartamento no Noah Residence', project: 'Noah Residence', status: 'Em obras', ratio: '4/5', offset: 'md:mt-12' },
-  { file: 'neori-fachada.webp', alt: 'Perspectiva da fachada do Neori Jardim Aquarius', project: 'Neori Jardim Aquarius', status: 'Em obras', groupStart: true, ratio: '1/1', offset: 'md:mt-2' },
-  { file: 'neori-varanda.webp', alt: 'Perspectiva da varanda gourmet do Neori Jardim Aquarius', project: 'Neori Jardim Aquarius', status: 'Em obras', ratio: '3/4', offset: 'md:mt-0' },
-  { file: 'neori-cozinha.webp', alt: 'Perspectiva da cozinha do Neori Jardim Aquarius', project: 'Neori Jardim Aquarius', status: 'Em obras', ratio: '4/5', offset: 'md:mt-10' },
+  { file: 'ares-espaco-zen.webp', alt: 'Espaço zen com banheira no Ares Aquarius', project: 'Ares Aquarius', status: 'Lançamento', ratio: '1/1', offset: 'md:mt-0' },
+  { file: 'ares-piscina-adulto.webp', alt: 'Piscina adulto do Ares Aquarius com vista da cidade', project: 'Ares Aquarius', status: 'Lançamento', ratio: '3/2', offset: 'md:mt-10' },
+  { file: 'noah-living-real.webp', alt: 'Sala de estar decorada no Noah Residence', project: 'Noah Residence', status: 'Em obras', groupStart: true, ratio: '1/1', offset: 'md:mt-4' },
+  { file: 'noah-varanda-banner.webp', alt: 'Varanda com jardim vertical no Noah Residence e vista da cidade', project: 'Noah Residence', status: 'Em obras', ratio: '3/4', offset: 'md:mt-0' },
+  { file: 'noah-cozinha-real.webp', alt: 'Cozinha decorada no Noah Residence', project: 'Noah Residence', status: 'Em obras', ratio: '4/5', offset: 'md:mt-12' },
+  { file: 'neori-varanda-real.webp', alt: 'Sala de jantar do Neori Jardim Aquarius com vista da cidade', project: 'Neori Jardim Aquarius', status: 'Em obras', groupStart: true, ratio: '1/1', offset: 'md:mt-2' },
+  { file: 'neori-sala-jantar-real.webp', alt: 'Sala de jantar e cozinha do Neori Jardim Aquarius com vista da cidade', project: 'Neori Jardim Aquarius', status: 'Em obras', ratio: '3/4', offset: 'md:mt-0' },
+  { file: 'neori-dormitorio-real.webp', alt: 'Dormitório decorado no Neori Jardim Aquarius', project: 'Neori Jardim Aquarius', status: 'Em obras', ratio: '4/5', offset: 'md:mt-10' },
 ]
 
 export function GalleryCarousel() {

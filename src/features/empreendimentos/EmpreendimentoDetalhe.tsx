@@ -184,11 +184,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
             <img src={sanityImageUrl(banner.src, 1600)} srcSet={imageSrcSet(banner.src)} sizes="100vw" alt={banner.alt} loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
           </picture>
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-5 md:p-10">
-            <h1 id="empreendimento-titulo" className="max-w-5xl text-[clamp(3rem,7.5vw,6rem)] leading-[0.95]">
-              {p.name}
-            </h1>
-          </div>
+          <h1 id="empreendimento-titulo" className="sr-only">{p.name}</h1>
         </section>
       </div>
 
@@ -225,6 +221,9 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
                   ))}
                 </dl>
               )}
+              <div className="mt-8">
+                <ButtonLink to={contactHref} variant="ghost">Tenho interesse neste empreendimento</ButtonLink>
+              </div>
             </section>
 
             {p.gallery.length > 0 && (
@@ -249,6 +248,9 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
                       ))}
                     </ul>
                   )}
+                </div>
+                <div className="mt-8">
+                  <ButtonLink to={contactHref} variant="ghost">Tire dúvidas sobre os diferenciais</ButtonLink>
                 </div>
               </section>
             )}
@@ -285,6 +287,9 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
                     O mapa será exibido quando a localização for cadastrada.
                   </div>
                 )}
+              </div>
+              <div className="mt-8">
+                <ButtonLink to={contactHref} variant="ghost">Converse com a equipe sobre este endereço</ButtonLink>
               </div>
             </section>
 

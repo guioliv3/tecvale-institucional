@@ -1,6 +1,7 @@
 import { projectHref } from '@/content/empreendimentos'
 import { imageSrcSet, sanityImageUrl } from '@/components/ui/Photo'
 import { TextLink } from '@/components/ui/TextLink'
+import { ButtonLink } from '@/components/ui/ButtonLink'
 import { useEmpreendimentos } from '@/features/empreendimentos/useEmpreendimentos'
 
 export function FeaturedProject() {
@@ -20,7 +21,10 @@ export function FeaturedProject() {
         {featured.heroMobile && <source media="(max-width: 767px) and (orientation: portrait)" srcSet={imageSrcSet(featured.heroMobile.src) ?? featured.heroMobile.src} sizes="100vw" />}
         <img src={sanityImageUrl(banner.src, 1200)} srcSet={imageSrcSet(banner.src)} sizes="100vw" alt={banner.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
       </picture>
-      <div className="mt-8"><TextLink to={projectHref(featured)}>Conhecer o projeto</TextLink></div>
+      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <TextLink to={projectHref(featured)}>Conhecer o projeto</TextLink>
+        <ButtonLink to={`/contato?empreendimento=${featured.slug}`} variant="ghost">Tenho interesse</ButtonLink>
+      </div>
     </section>
   )
 }
