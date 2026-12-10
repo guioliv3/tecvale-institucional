@@ -109,7 +109,7 @@ export function HeroCarousel({
                     type="button"
                     aria-current={i === activeIndex}
                     onClick={() => setActive(i)}
-                    className={`min-h-10 cursor-pointer border px-3 py-2 text-xs uppercase tracking-[0.12em] text-white shadow-sm transition-colors md:min-h-11 md:text-sm md:tracking-[0.16em] ${i === activeIndex ? 'border-white bg-wine' : 'border-white/50 bg-black/60 hover:bg-black/80 focus-visible:border-white'}`}
+                    className={`min-h-10 cursor-pointer border border-white/50 bg-black/60 px-3 py-2 text-xs uppercase tracking-[0.12em] text-white shadow-sm transition-colors md:min-h-11 md:border-x-0 md:border-b md:border-t-0 md:border-transparent md:bg-transparent md:px-0 md:py-2 md:text-sm md:tracking-[0.16em] md:shadow-none md:transition-opacity ${i === activeIndex ? 'border-white bg-wine md:border-white md:bg-transparent md:opacity-100' : 'hover:bg-black/80 focus-visible:border-white md:border-transparent md:opacity-30 md:hover:opacity-70 md:focus-visible:opacity-100'}`}
                   >
                     {s.name}
                   </button>
