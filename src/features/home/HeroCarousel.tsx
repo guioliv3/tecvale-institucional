@@ -102,14 +102,14 @@ export function HeroCarousel({
         <div className={`pointer-events-none absolute inset-x-0 bottom-0 flex flex-col md:flex-row md:items-end md:justify-between ${compact ? 'gap-3 p-5 md:gap-5 md:p-8' : 'gap-3 p-4 md:gap-6 md:p-10'}`}>
           {/* Controles: acima do texto no celular, à direita no desktop */}
           {!compact && !pending && !unavailable && <div className="order-first flex items-center gap-4 md:order-last md:ml-auto md:flex-col md:items-end md:gap-5">
-            <ul className="pointer-events-auto flex flex-wrap gap-x-3 gap-y-0 md:flex-col md:items-end md:gap-2">
+            <ul className="pointer-events-auto flex flex-col items-start gap-1 md:items-end md:gap-2">
               {slides.map((s, i) => (
                 <li key={s.slug}>
                   <button
                     type="button"
                     aria-current={i === activeIndex}
                     onClick={() => setActive(i)}
-                    className={`min-h-11 cursor-pointer border-b py-1 text-[10px] uppercase tracking-[0.12em] transition-opacity md:min-h-11 md:py-2 md:text-sm md:tracking-[0.16em] ${i === activeIndex ? 'border-white opacity-100' : 'border-transparent opacity-30 hover:opacity-70 focus-visible:opacity-100'}`}
+                    className={`min-h-10 cursor-pointer border px-3 py-2 text-xs uppercase tracking-[0.12em] text-white shadow-sm transition-colors md:min-h-11 md:text-sm md:tracking-[0.16em] ${i === activeIndex ? 'border-white bg-wine' : 'border-white/50 bg-black/60 hover:bg-black/80 focus-visible:border-white'}`}
                   >
                     {s.name}
                   </button>
