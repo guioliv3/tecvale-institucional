@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react'
 import { projectHref } from '@/content/empreendimentos'
+import { fetchHomeHeroProjectSlug } from '@/content/empreendimentosSanity'
 import { imageSrcSet, sanityImageUrl } from '@/components/ui/Photo'
 import { TextLink } from '@/components/ui/TextLink'
 import { ButtonLink } from '@/components/ui/ButtonLink'
@@ -6,7 +8,21 @@ import { useEmpreendimentos } from '@/features/empreendimentos/useEmpreendimento
 
 export function FeaturedProject() {
   const { projects } = useEmpreendimentos()
-  const featured = projects.find((project) => project.slug === 'ares-aquarius')
+  const [homeHeroProjectSlug, setHomeHeroProjectSlug] = useState<string>()
+
+  useEffect(() => {
+    let active = true
+    fetchHomeHeroProjectSlug()
+      .then((slug) => {
+        if (active) setHomeHeroProjectSlug(slug)
+      })
+      .catch((error: unknown) => {
+        console.error('Failed to load the home highlight from Sanity.', error)
+      })
+    return () => { active = false }
+  }, [])
+
+  const featured = projects.find((project) => project.slug === (homeHeroProjectSlug ?? 'ares-aquarius'))
   if (!featured) return null
   const banner = featured.heroDesktop ?? featured.cover
 

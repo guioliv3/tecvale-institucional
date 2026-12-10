@@ -14,7 +14,18 @@ export default defineConfig({
       structure: (S) =>
         S.list()
           .title('Conteúdo')
-          .items([S.documentTypeListItem('empreendimento').title('Empreendimentos')]),
+          .items([
+            S.documentTypeListItem('empreendimento').title('Empreendimentos'),
+            S.listItem()
+              .title('Destaque da página inicial')
+              .id('homeHeroSettings')
+              .child(
+                S.document()
+                  .schemaType('siteSettings')
+                  .documentId('siteSettings')
+                  .title('Destaque da página inicial'),
+              ),
+          ]),
     }),
     ptBRLocale(),
   ],
