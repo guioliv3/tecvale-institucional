@@ -60,8 +60,8 @@ export function Contato() {
                 <div className="flex gap-3 py-4">
                   <ContactIcon type="phone" />
                   <div>
-                    <dt className="text-xs uppercase tracking-[0.12em] text-muted">Telefone</dt>
-                    <dd className="mt-1.5 text-sm"><a href={`tel:${office.phoneHref}`} className="inline-flex min-h-11 items-center transition-colors hover:text-wine">{office.phone}</a></dd>
+                    <dt className="text-xs uppercase tracking-[0.12em] text-muted">Relacionamento com clientes</dt>
+                    <dd className="mt-1.5 text-sm"><a href={`tel:${office.customerServicePhoneHref}`} className="inline-flex min-h-11 items-center transition-colors hover:text-wine">{office.customerServicePhone}</a></dd>
                   </div>
                 </div>
                 <div className="flex gap-3 py-4">
@@ -131,7 +131,7 @@ export function Contato() {
                   },
                   {
                     question: 'Já sou cliente. Como entro em contato?',
-                    answer: 'Selecione “Relacionamento com clientes” no formulário ou ligue para o canal de atendimento a clientes pelo (12) 97812-7819.',
+                    answer: <>Selecione “Relacionamento com clientes” no formulário ou ligue para o canal de atendimento a clientes pelo <a className="underline underline-offset-4" href={`tel:${office.customerServicePhoneHref}`}>{office.customerServicePhone}</a>.</>,
                   },
                   {
                     question: 'A mensagem é enviada diretamente pelo site?',

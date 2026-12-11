@@ -67,8 +67,9 @@ export function Footer() {
             <h3 className="text-[10px] uppercase tracking-[0.16em] text-muted">Contato</h3>
             <ul className="mt-4 flex flex-col items-center space-y-2.5 text-sm md:items-start">
               <li><a className="inline-flex min-h-11 min-w-0 items-center gap-2.5 text-ink/80 transition-colors hover:text-wine" href={`mailto:${office.email}`}><ContactIcon type="email" />{office.email}</a></li>
-              <li><a className="inline-flex min-h-11 items-center gap-2.5 text-ink/80 transition-colors hover:text-wine" href={`tel:${office.phoneHref}`}><ContactIcon type="phone" />{office.phone}</a></li>
               <li><a className="inline-flex min-h-11 items-center gap-2.5 text-ink/80 transition-colors hover:text-wine" href={office.whatsappHref} target="_blank" rel="noreferrer"><ContactIcon type="whatsapp" />WhatsApp {office.whatsapp}</a></li>
+              <li><Link className="inline-flex min-h-11 items-center gap-2.5 text-ink/80 transition-colors hover:text-wine" to="/contato#faq">F.A.Q. Clientes</Link></li>
+              <li><a className="inline-flex min-h-11 items-center gap-2.5 text-ink/80 transition-colors hover:text-wine" href={`tel:${office.customerServicePhoneHref}`}><ContactIcon type="phone" />Relacionamento com clientes {office.customerServicePhone}</a></li>
             </ul>
           </address>
         </div>
