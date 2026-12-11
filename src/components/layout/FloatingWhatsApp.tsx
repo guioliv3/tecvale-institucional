@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const whatsappUrl = 'https://wa.me/5512988534827'
+const whatsappUrl = 'https://wa.me/5512982843482'
 
 export function FloatingWhatsApp() {
   const [visible, setVisible] = useState(false)

@@ -205,7 +205,7 @@ export function Sobre() {
               </div>
               <dl className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-8">
                 {[
-                  { value: 20, suffix: "+", label: "Anos de mercado" },
+                  { value: 15, suffix: "", label: "Anos de mercado" },
                   { value: 8, suffix: "+", label: "Empreendimentos lançados" },
                   { value: 50, suffix: " mil+", label: "m² em áreas divulgadas" },
                   { value: 328, suffix: "+", label: "Unidades entregues" },

@@ -14,13 +14,13 @@ export const socialLinks = [
 ]
 
 export const office = {
-  address: 'Hyde Park, Avenida Cassiano Ricardo, 401, sala 804, Parque Residencial Aquarius',
+  address: 'Hyde Park, Avenida Cassiano Ricardo, 601, sala 148, Parque Residencial Aquarius',
   city: 'São José dos Campos, SP',
   email: 'contato@tecvaleconstrutora.com.br',
   phone: '(12) 3307-7149',
   phoneHref: '+551233077149',
-  whatsapp: '(12) 98284-3482',
+  whatsapp: '12 98284-3482',
   whatsappHref: 'https://wa.me/5512982843482',
-  mapHref: 'https://www.google.com/maps/place/TECVALE+construtora+e+incorporadora+ltda/@-23.2160234,-45.9096423,15z/data=!4m6!3m5!1s0x94cc35827828a4b1:0x60c9f26c35520429!8m2!3d-23.2160234!4d-45.9096423!16s%2Fg%2F11f2wcgg08',
-  mapEmbed: 'https://maps.google.com/maps?q=-23.2160234,-45.9096423&z=16&output=embed',
+  mapHref: 'https://www.google.com/maps/search/?api=1&query=Hyde+Park%2C+Avenida+Cassiano+Ricardo%2C+601%2C+sala+148%2C+Parque+Residencial+Aquarius%2C+S%C3%A3o+Jos%C3%A9+dos+Campos%2C+SP',
+  mapEmbed: 'https://maps.google.com/maps?q=Hyde%20Park%2C%20Avenida%20Cassiano%20Ricardo%2C%20601%2C%20sala%20148%2C%20Parque%20Residencial%20Aquarius%2C%20S%C3%A3o%20Jos%C3%A9%20dos%20Campos%2C%20SP&z=16&output=embed',
 }
