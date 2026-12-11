@@ -1,5 +1,5 @@
 import { cache } from 'cloudflare:workers'
-import { resolveSeo, seoResponse, sitemapResponse } from './seo'
+import { prerenderBody, resolveSeo, seoResponse, sitemapResponse } from './seo'
 import { summaryQuery } from '../src/content/portfolioQuery'
 import { orderEmpreendimentos } from '../src/content/orderEmpreendimentos'
 import { sanityImageSrcSet, sanityImageUrl } from '../src/content/sanityImageUrls'
@@ -229,8 +229,12 @@ export default {
     if (pathname.startsWith('/images/') || pathname.startsWith('/assets/') || pathname === '/robots.txt') return env.ASSETS.fetch(request)
     const asset = await env.ASSETS.fetch(new Request(new URL('/', request.url)))
     const resolved = await resolveSeo(pathname)
-    const portfolio = pathname === '/' ? await homePortfolio(env) : undefined
+    const portfolio = pathname === '/' || pathname === '/empreendimentos' ? await homePortfolio(env) : undefined
     const html = await asset.text()
-    return seoResponse(portfolio ? homeHtml(html, portfolio) : html, resolved, asset)
+    const initialPortfolio = portfolio?.flatMap((project) => project.name && project.slug && project.summary
+      ? [{ ...project, name: project.name, slug: project.slug, summary: project.summary }]
+      : undefined)
+    const initialHtml = pathname === '/' && portfolio ? homeHtml(html, portfolio) : html
+    return seoResponse(initialHtml, resolved, asset, prerenderBody(resolved, initialPortfolio))
   },
 }

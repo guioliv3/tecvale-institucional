@@ -2,7 +2,23 @@ const siteUrl = 'https://tecvaleconstrutora.com.br'
 const fallbackImage = `${siteUrl}/images/transition-region.webp`
 
 type Page = { title: string; description: string; name: string; image?: string; imageAlt?: string }
-type Project = { slug: string; name: string; summary: string; cover?: string; alt?: string }
+type Project = {
+  slug: string
+  name: string
+  summary: string
+  tagline?: string
+  presentation?: string[]
+  neighborhood?: string
+  city?: string
+  address?: string
+  status?: string
+  bedrooms?: string
+  area?: string
+  parking?: string
+  deliveryDate?: string
+  cover?: string
+  alt?: string
+}
 
 const pages: Record<string, Page> = {
   '/': { title: 'Tecvale Construtora e Incorporadora | Vale do Paraíba', description: 'Conheça os empreendimentos da Tecvale em Jacareí e São José dos Campos e fale com nossa equipe.', name: 'Início' },
@@ -30,7 +46,7 @@ const escapeHtml = (value: string) => value.replace(/[&"<>]/g, (character) => ({
 const absolute = (path: string) => new URL(path, siteUrl).href
 
 async function sanityProjects(): Promise<Project[] | null> {
-  const query = '*[_type == "empreendimento" && defined(slug.current)]{"slug":slug.current,name,summary,"cover":cover.asset->url,"alt":cover.alt}'
+  const query = '*[_type == "empreendimento" && defined(slug.current)]{"slug":slug.current,name,summary,tagline,presentation,neighborhood,city,address,status,bedrooms,area,parking,deliveryDate,"cover":cover.asset->url,"alt":cover.alt}'
   const url = `https://nwyyn8h9.apicdn.sanity.io/v2025-02-19/data/query/production?query=${encodeURIComponent(query)}`
   try {
     const response = await fetch(url, { cf: { cacheTtl: 300, cacheEverything: true } } as RequestInit)
@@ -68,7 +84,46 @@ export async function resolveSeo(pathname: string) {
   return { path, english, project, page: { title: `${project.name} | Tecvale`, description: project.summary, name: project.name, image: project.cover, imageAlt: project.alt } }
 }
 
-export function seoResponse(html: string, resolved: Awaited<ReturnType<typeof resolveSeo>>, asset: Response) {
+type PrerenderProject = Omit<Pick<Project, 'slug' | 'name' | 'summary' | 'tagline' | 'presentation' | 'neighborhood' | 'city' | 'address' | 'status' | 'bedrooms' | 'area' | 'parking' | 'deliveryDate' | 'cover' | 'alt'>, 'cover'> & {
+  cover?: string | { src?: string | null; alt?: string | null } | null
+}
+
+function prerenderProject(project: PrerenderProject) {
+  const facts = [
+    ['Etapa', project.status],
+    ['Dormitórios', project.bedrooms],
+    [project.area ? 'Área' : '', project.area],
+    ['Vagas', project.parking],
+    ['Previsão de entrega', project.deliveryDate],
+  ].filter((fact): fact is [string, string] => Boolean(fact[0] && fact[1]))
+  const presentation = (project.presentation ?? []).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('\n')
+  const cover = typeof project.cover === 'string' ? project.cover : project.cover?.src
+  const coverAlt = project.alt ?? (typeof project.cover === 'object' ? project.cover?.alt : undefined) ?? project.name
+  const image = cover
+    ? `<img class="mt-8 max-h-[640px] max-w-full object-contain" src="${escapeHtml(absolute(cover))}" alt="${escapeHtml(coverAlt)}" fetchpriority="high" />`
+    : ''
+  const address = [project.address, project.neighborhood, project.city].filter(Boolean).join(', ')
+  return `<article class="frame-x mx-auto max-w-[1200px] py-12 md:py-20"><header><h1 class="text-4xl md:text-6xl">${escapeHtml(project.name)}</h1><p class="mt-5 max-w-3xl text-lg">${escapeHtml(project.tagline ?? project.summary)}</p></header>${image}<p class="mt-6 max-w-3xl">${escapeHtml(project.summary)}</p>${facts.length ? `<dl class="mt-6 grid gap-4 sm:grid-cols-2">${facts.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>` : ''}${address ? `<p class="mt-6">${escapeHtml(address)}</p>` : ''}${presentation ? `<section class="mt-10 max-w-3xl space-y-4"><h2 class="text-2xl md:text-4xl">Sobre o empreendimento</h2>${presentation}</section>` : ''}<p class="mt-8"><a href="${absolute('/contato')}?empreendimento=${encodeURIComponent(project.slug)}">Fale com a equipe sobre o ${escapeHtml(project.name)}</a></p></article>`
+}
+
+export function prerenderBody(resolved: Awaited<ReturnType<typeof resolveSeo>>, portfolio?: PrerenderProject[]) {
+  const { path, page, project } = resolved
+  if (project) return prerenderProject(project)
+
+  const title = path === '/' ? 'Empreendimentos da Tecvale no Vale do Paraíba' : page?.name ?? 'Página não encontrada'
+  const description = page?.description ?? 'A página solicitada não foi encontrada.'
+  const listing = portfolio?.length && (path === '/' || path === '/empreendimentos')
+    ? `<section class="mt-10"><h2 class="text-2xl md:text-4xl">Empreendimentos Tecvale</h2><ul class="mt-5 grid gap-6 md:grid-cols-2">${portfolio.map((item) => {
+      const cover = typeof item.cover === 'string' ? item.cover : item.cover?.src
+      const alt = typeof item.cover === 'object' ? item.cover?.alt : undefined
+      const image = cover ? `<img class="max-h-[360px] max-w-full object-contain" src="${escapeHtml(absolute(cover))}" alt="${escapeHtml(alt ?? item.name)}" loading="lazy" />` : ''
+      return `<li>${image}<a href="${absolute(`/empreendimentos/${encodeURIComponent(item.slug)}`)}"><strong>${escapeHtml(item.name)}</strong></a><p>${escapeHtml(item.summary)}</p></li>`
+    }).join('')}</ul></section>`
+    : ''
+  return `<main class="frame-x mx-auto max-w-[1200px] py-12 md:py-20"><h1 class="text-4xl md:text-6xl">${escapeHtml(title)}</h1><p class="mt-5 max-w-3xl text-lg">${escapeHtml(description)}</p>${listing}</main>`
+}
+
+export function seoResponse(html: string, resolved: Awaited<ReturnType<typeof resolveSeo>>, asset: Response, body: string) {
   const { path, page, english, project } = resolved
   const found = Boolean(page)
   const metadata = page ?? { title: 'Página não encontrada | Tecvale', description: 'A página solicitada não foi encontrada.', name: 'Página não encontrada' }
@@ -95,6 +150,7 @@ export function seoResponse(html: string, resolved: Awaited<ReturnType<typeof re
     ...found && !english ? [`<script type="application/ld+json" id="page-structured-data">${structuredData(path, metadata, project)}</script>`] : [],
   ].join('\n    ')
   const cleaned = html
+    .replace(/<div\s+id="root"><\/div>/i, `<div id="root">${body}</div>`)
     .replace(/<title>[\s\S]*?<\/title>/i, '')
     .replace(/<meta\b[\s\S]*?\/>/gi, (tag) => /\b(?:name|property)="(?:description|robots|og:[^"]+|twitter:[^"]+)"/.test(tag) ? '' : tag)
     .replace(/<link\b[^>]*rel="canonical"[^>]*\/>/gi, '')
