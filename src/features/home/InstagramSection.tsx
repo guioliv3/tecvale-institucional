@@ -49,7 +49,7 @@ export function InstagramSection() {
       const script = document.createElement('script')
       script.src = curatorScriptUrl
       script.async = true
-      script.charSet = 'UTF-8'
+      script.charset = 'UTF-8'
       document.body.append(script)
       mutationObserver.disconnect()
       resizeObserver.disconnect()

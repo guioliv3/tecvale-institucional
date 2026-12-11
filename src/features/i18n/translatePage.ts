@@ -1,6 +1,6 @@
 type TranslationResponse = { translations?: string[] }
 
-const cacheKey = 'tecvale-en-translations-v4'
+const cacheKey = 'tecvale-en-translations-v5'
 let stored: [string, string][] = []
 try { stored = JSON.parse(localStorage.getItem(cacheKey) || '[]') as [string, string][] } catch { /* Ignore damaged local cache. */ }
 const cached = new Map<string, string>(stored)

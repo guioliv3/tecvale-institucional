@@ -7,8 +7,7 @@ import { PageSectionNav, type PageSection } from '@/components/ui/PageSectionNav
 import { imageSrcSet, sanityImageUrl } from '@/components/ui/Photo'
 import { ProjectCard } from './ProjectCard'
 import { ProjectImageGallery } from './ProjectImageGallery'
-
-const imageDisclaimer = 'Perspectivas e plantas são ilustrativas. Móveis, eletrodomésticos e itens de decoração do apartamento decorado não integram as unidades. Acabamentos conforme memorial descritivo.'
+import { t } from '@/features/i18n'
 
 function getRelatedProjects(project: Empreendimento, portfolioEmpreendimentos: Empreendimento[]) {
   return orderEmpreendimentos(portfolioEmpreendimentos.filter((item) => item.slug !== project.slug))
@@ -83,13 +82,11 @@ function PlansSection({ plans }: { plans: Plan[] }) {
 
   return (
     <section id="plantas" data-reveal aria-labelledby="plantas-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
-      <h2 id="plantas-title" className="max-w-3xl text-3xl md:text-5xl">Plantas pensadas para cada rotina.</h2>
-      <p className="mt-4 max-w-2xl leading-relaxed text-muted">
-        Consulte as tipologias e áreas divulgadas para este empreendimento.
-      </p>
-      <p className="mt-3 text-xs leading-relaxed text-muted">{imageDisclaimer}</p>
+      <h2 id="plantas-title" className="max-w-3xl text-3xl md:text-5xl">{t('plansHeading')}</h2>
+      <p className="mt-4 max-w-2xl leading-relaxed text-muted">{t('plansIntro')}</p>
+      <p className="mt-3 text-xs leading-relaxed text-muted">{t('imageDisclaimer')}</p>
 
-      <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-b border-ink/15" role="group" aria-label="Selecionar tipologia">
+      <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-b border-ink/15" role="group" aria-label={t('selectUnitType')}>
         {plans.map((plan) => (
           <button
             key={plan.name}
@@ -113,15 +110,15 @@ function PlansSection({ plans }: { plans: Plan[] }) {
           <h3 data-ai-translate className="font-serif text-2xl leading-snug">{selectedPlan.name}</h3>
           <dl className="mt-4 divide-y divide-ink/15 border-y border-ink/15">
             <div className="flex justify-between gap-4 py-2.5">
-              <dt className="text-sm text-muted">Área</dt>
+              <dt className="text-sm text-muted">{t('area')}</dt>
               <dd data-ai-translate className="text-right text-sm">{selectedPlan.area}</dd>
             </div>
             <div className="flex justify-between gap-4 py-2.5">
-              <dt className="text-sm text-muted">Dormitórios</dt>
+              <dt className="text-sm text-muted">{t('bedrooms')}</dt>
               <dd data-ai-translate className="text-right text-sm">{selectedPlan.bedrooms}</dd>
             </div>
             <div className="flex justify-between gap-4 py-2.5">
-              <dt className="text-sm text-muted">Suítes</dt>
+              <dt className="text-sm text-muted">{t('suites')}</dt>
               <dd data-ai-translate className="text-right text-sm">{selectedPlan.suites}</dd>
             </div>
           </dl>
@@ -151,21 +148,21 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
   const plansToDisplay = p.plans.filter((plan) => plan.image || plan.details?.length)
   const unitCount = p.specs.find((spec) => spec.label.toLowerCase() === 'unidades')?.value
   const quickFacts = [
-    ...(p.bedrooms ? [{ label: 'Tipologia', value: p.bedrooms }] : []),
-    ...(p.area ? [{ label: p.areaLabel ?? 'Área privativa', value: p.area }] : []),
-    ...(p.parking ? [{ label: 'Vagas', value: p.parking }] : []),
-    ...(unitCount ? [{ label: 'Unidades', value: unitCount }] : []),
+    ...(p.bedrooms ? [{ label: t('unitType'), value: p.bedrooms }] : []),
+    ...(p.area ? [{ label: p.areaLabel ?? t('privateArea'), value: p.area }] : []),
+    ...(p.parking ? [{ label: t('parkingSpaces'), value: p.parking }] : []),
+    ...(unitCount ? [{ label: t('units'), value: unitCount }] : []),
   ]
   const sections: PageSection[] = [
-    { id: 'apresentacao', label: 'Apresentação' },
-    ...(p.gallery.length > 0 ? [{ id: 'galeria', label: 'Galeria' }] : []),
-    ...(p.features.length > 0 || featurePhotos.length > 0 ? [{ id: 'diferenciais', label: 'Diferenciais e lazer' }] : []),
-    ...(plansToDisplay.length > 0 ? [{ id: 'plantas', label: 'Plantas e tipologias' }] : []),
-    ...(location || p.address || p.locationContext ? [{ id: 'localizacao', label: 'Localização' }] : []),
-    { id: 'etapa', label: 'Etapa e ficha técnica' },
-    ...(p.legalInformation ? [{ id: 'informacoes-legais', label: 'Informações legais' }] : []),
-    { id: 'contato-comercial', label: 'Contato comercial' },
-    ...(relatedProjects.length > 0 ? [{ id: 'relacionados', label: 'Outros empreendimentos' }] : []),
+    { id: 'apresentacao', label: t('overview') },
+    ...(p.gallery.length > 0 ? [{ id: 'galeria', label: t('gallery') }] : []),
+    ...(p.features.length > 0 || featurePhotos.length > 0 ? [{ id: 'diferenciais', label: t('featuresAndAmenities') }] : []),
+    ...(plansToDisplay.length > 0 ? [{ id: 'plantas', label: t('plansAndUnitTypes') }] : []),
+    ...(location || p.address || p.locationContext ? [{ id: 'localizacao', label: t('location') }] : []),
+    { id: 'etapa', label: t('statusAndSpecs') },
+    ...(p.legalInformation ? [{ id: 'informacoes-legais', label: t('legalInformation') }] : []),
+    { id: 'contato-comercial', label: t('salesContact') },
+    ...(relatedProjects.length > 0 ? [{ id: 'relacionados', label: t('otherDevelopments') }] : []),
   ]
 
   useEffect(() => {
@@ -177,13 +174,13 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
   }, [])
 
   const stageHeading = p.status === 'Lançamento'
-    ? 'Um novo projeto da Tecvale.'
+    ? t('stageTitleLaunch')
     : p.status === 'Em obras'
-      ? 'A construção está em andamento.'
-      : 'Um empreendimento entregue.'
+      ? t('stageTitleConstruction')
+      : t('stageTitleDelivered')
   const locationHeading = p.neighborhood
-    ? `${p.neighborhood.startsWith('Vila ') ? 'Na' : 'No'} ${p.neighborhood}.`
-    : 'Localização'
+    ? t('locationHeading').replace('{neighborhood}', p.neighborhood)
+    : t('location')
 
   return (
     <>
@@ -196,13 +193,13 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
           <h1 data-ai-translate id="empreendimento-titulo" className="sr-only">{p.name}</h1>
         </section>
-        <p className="pt-3 text-xs leading-relaxed text-muted">{imageDisclaimer}</p>
+        <p className="pt-3 text-xs leading-relaxed text-muted">{t('imageDisclaimer')}</p>
       </div>
 
       <div className="frame-x mx-auto max-w-[1600px] pb-24 pt-8 md:pb-36 md:pt-10">
         <div className="project-detail-layout grid gap-8 border-t border-ink/15 pt-6">
           <div className="project-detail-nav min-w-0">
-            <PageSectionNav title="Neste empreendimento" sections={sections} visible={menuVisible} sidebarAt="xl" />
+            <PageSectionNav title={t('thisDevelopment')} sections={sections} visible={menuVisible} sidebarAt="xl" />
           </div>
 
           <main className="min-w-0">
@@ -213,7 +210,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
                   <p data-ai-translate className="mt-5 max-w-[65ch] text-sm leading-relaxed text-muted md:text-base">{p.summary}</p>
                   {p.landingPageUrl && /^https?:\/\//i.test(p.landingPageUrl) && (
                     <a href={p.landingPageUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-11 items-center gap-2 border-b border-wine text-sm text-wine transition-colors hover:text-wine-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine">
-                      Acessar a landing page do empreendimento <span aria-hidden="true">↗</span>
+                      {t('detailLandingPage')} <span aria-hidden="true">↗</span>
                     </a>
                   )}
                 </div>
@@ -233,21 +230,21 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
                 </dl>
               )}
               <div className="mt-8">
-                <ButtonLink to={contactHref} variant="ghost">Tenho interesse neste empreendimento</ButtonLink>
+                <ButtonLink to={contactHref} variant="ghost">{t('detailInterest')}</ButtonLink>
               </div>
             </section>
 
             {p.gallery.length > 0 && (
               <section id="galeria" data-reveal aria-labelledby="galeria-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
-                <h2 id="galeria-title" className="text-3xl md:text-5xl">Galeria arquitetônica.</h2>
+                <h2 id="galeria-title" className="text-3xl md:text-5xl">{t('galleryHeading')}</h2>
                 <div className="mt-8"><ProjectImageGallery key={p.slug} photos={p.gallery} variant="architectural" /></div>
-                <p className="mt-4 text-xs leading-relaxed text-muted">{imageDisclaimer}</p>
+                <p className="mt-4 text-xs leading-relaxed text-muted">{t('imageDisclaimer')}</p>
               </section>
             )}
 
             {(p.features.length > 0 || featurePhotos.length > 0) && (
               <section id="diferenciais" data-reveal aria-labelledby="diferenciais-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
-                <h2 id="diferenciais-title" className="max-w-3xl text-3xl md:text-5xl">Diferenciais e áreas de lazer.</h2>
+                <h2 id="diferenciais-title" className="max-w-3xl text-3xl md:text-5xl">{t('featuresHeading')}</h2>
                 <div className={`mt-8 grid gap-3 md:gap-5 ${featurePhotos.length && p.features.length ? 'md:grid-cols-2' : ''}`}>
                   {featurePhotos.length > 0 && <ProjectImageGallery key={p.slug} photos={featurePhotos} variant="features" />}
                   {p.features.length > 0 && (
@@ -261,9 +258,9 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
                     </ul>
                   )}
                 </div>
-                {featurePhotos.length > 0 && <p className="mt-4 text-xs leading-relaxed text-muted">{imageDisclaimer}</p>}
+                {featurePhotos.length > 0 && <p className="mt-4 text-xs leading-relaxed text-muted">{t('imageDisclaimer')}</p>}
                 <div className="mt-8">
-                  <ButtonLink to={contactHref} variant="ghost">Tire dúvidas sobre os diferenciais</ButtonLink>
+                  <ButtonLink to={contactHref} variant="ghost">{t('askAboutFeatures')}</ButtonLink>
                 </div>
               </section>
             )}
@@ -273,7 +270,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
             {(location || p.address || p.locationContext) && <section id="localizacao" data-reveal aria-labelledby="localizacao-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
               <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
                 <div>
-                  <h2 data-ai-translate id="localizacao-title" className="text-3xl md:text-5xl">{locationHeading}</h2>
+                  <h2 id="localizacao-title" className="text-3xl md:text-5xl">{locationHeading}</h2>
                   {location && (
                     <p data-ai-translate className="mt-4 text-sm leading-relaxed text-muted md:text-base">{location}</p>
                   )}
@@ -281,7 +278,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
                   {p.locationContext && <p data-ai-translate className="mt-5 max-w-lg text-sm leading-relaxed text-muted">{p.locationContext}</p>}
                   {mapHref && (
                     <a href={mapHref} target="_blank" rel="noreferrer" className="mt-6 inline-flex min-h-11 items-center text-sm text-wine underline underline-offset-4 transition-colors hover:text-wine-dark">
-                      Abrir localização no mapa
+                      {t('openMap')}
                     </a>
                   )}
                 </div>
@@ -296,7 +293,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
                 ) : null}
               </div>
               <div className="mt-8">
-                <ButtonLink to={contactHref} variant="ghost">Converse com a equipe sobre este endereço</ButtonLink>
+                <ButtonLink to={contactHref} variant="ghost">{t('askAboutAddress')}</ButtonLink>
               </div>
             </section>}
 
@@ -308,11 +305,11 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
                   {p.progress?.summary && <p data-ai-translate className="mt-4 max-w-lg text-sm leading-relaxed text-muted">{p.progress.summary}</p>}
                   {p.deliveryDate && (
                     <p className="mt-6 text-sm">
-                      <span className="text-muted">{p.status === 'Entregue' ? 'Entrega' : 'Previsão de entrega'}</span>
+                      <span className="text-muted">{p.status === 'Entregue' ? t('delivery') : t('expectedDelivery')}</span>
                       <span data-ai-translate className="ml-3">{p.deliveryDate}</span>
                     </p>
                   )}
-                  {p.progress?.updatedAt && <p className="mt-3 text-xs text-muted">Atualizado em {p.progress.updatedAt}</p>}
+                  {p.progress?.updatedAt && <p className="mt-3 text-xs text-muted">{t('progressUpdatedAt').replace('{date}', p.progress.updatedAt)}</p>}
                 </div>
 
                 <div>
@@ -326,7 +323,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
                       ))}
                     </ol>
                   )}
-                  <p className="mb-4 text-xs text-muted">Ficha técnica · informações divulgadas pela Tecvale</p>
+                  <p className="mb-4 text-xs text-muted">{t('technicalSheet')} · {t('technicalSheetSource')}</p>
                   {p.specs.length > 0 ? (
                     <dl className="divide-y divide-ink/15 border-y border-ink/15">
                       {p.specs.map((spec) => (
@@ -337,7 +334,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
                       ))}
                     </dl>
                   ) : (
-                    <p className="border-y border-ink/15 py-4 text-sm text-muted">Outros dados técnicos serão apresentados quando forem cadastrados.</p>
+                    <p className="border-y border-ink/15 py-4 text-sm text-muted">{t('noTechnicalData')}</p>
                   )}
                 </div>
               </div>
@@ -345,23 +342,23 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
 
             {p.legalInformation && (
               <section id="informacoes-legais" data-reveal aria-labelledby="informacoes-legais-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
-                <h2 id="informacoes-legais-title" className="text-3xl md:text-5xl">Informações legais.</h2>
+                <h2 id="informacoes-legais-title" className="text-3xl md:text-5xl">{t('legalHeading')}</h2>
                 <p data-ai-translate className="mt-5 max-w-3xl text-sm leading-relaxed text-muted md:text-base">{p.legalInformation}</p>
               </section>
             )}
 
             <section id="contato-comercial" data-reveal aria-labelledby="contato-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
               <div className="bg-wine px-6 py-12 text-white md:px-10 md:py-16">
-                <h2 data-ai-translate id="contato-title" className="max-w-3xl text-3xl md:text-5xl">Quer saber mais sobre o {p.name}?</h2>
+                <h2 id="contato-title" className="max-w-3xl text-3xl md:text-5xl">{t('contactProjectHeading').replace('{project}', p.name)}</h2>
                 <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 md:text-base">
-                  Fale com a equipe comercial para consultar informações, disponibilidade e próximos passos.
+                  {t('salesContactParagraph')}
                 </p>
                 <div className="mt-7 flex flex-wrap gap-3">
-                  <ButtonLink to={contactHref} variant="light">Falar com a equipe</ButtonLink>
+                  <ButtonLink to={contactHref} variant="light">{t('talkToSales')}</ButtonLink>
                 </div>
               </div>
               <p className="mt-5 text-sm">
-                <Link to="/empreendimentos" className="inline-flex min-h-11 items-center text-wine underline underline-offset-4 transition-colors hover:text-wine-dark">Ver todos os empreendimentos</Link>
+                <Link to="/empreendimentos" className="inline-flex min-h-11 items-center text-wine underline underline-offset-4 transition-colors hover:text-wine-dark">{t('viewAllDevelopments')}</Link>
               </p>
             </section>
 
@@ -369,10 +366,10 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
               <section id="relacionados" data-reveal aria-labelledby="relacionados-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.16em] text-wine">Portfólio Tecvale</p>
-                    <h2 id="relacionados-title" className="mt-3 text-3xl md:text-5xl">Outros empreendimentos.</h2>
+                    <p className="text-[10px] uppercase tracking-[0.16em] text-wine">{t('portfolio')} Tecvale</p>
+                    <h2 id="relacionados-title" className="mt-3 text-3xl md:text-5xl">{t('relatedHeading')}</h2>
                   </div>
-                  <Link to="/empreendimentos" className="text-sm text-wine underline underline-offset-4 transition-colors hover:text-wine-dark">Ver todos</Link>
+                  <Link to="/empreendimentos" className="text-sm text-wine underline underline-offset-4 transition-colors hover:text-wine-dark">{t('viewAllShort')}</Link>
                 </div>
                 <div className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
                   {relatedProjects.map((project) => <ProjectCard key={project.slug} projeto={project} />)}
