@@ -105,7 +105,7 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
             const photo = project.showcaseImage ?? project.heroMobile ?? project.heroDesktop ?? project.cover
             let coverPosition = ''
             if (photo === project.cover && project.slug === 'ares-aquarius') coverPosition = 'object-[31%_top]'
-            if (photo === project.cover && project.slug === 'neori-residence') coverPosition = 'object-top'
+            if (photo === project.cover && project.slug === 'neori-jardim-aquarius') coverPosition = 'object-top'
             return (
             <article key={project.slug} className="w-[86vw] max-w-[560px] shrink-0 snap-start md:w-[min(42vw,500px)]">
               <ImageHoverLink to={projectHref(project)} label="Ver mais">

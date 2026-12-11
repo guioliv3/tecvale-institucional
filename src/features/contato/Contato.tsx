@@ -131,7 +131,7 @@ export function Contato() {
                   },
                   {
                     question: 'Já sou cliente. Como entro em contato?',
-                    answer: 'Selecione “Relacionamento com clientes” e descreva o que precisa. A equipe Tecvale receberá sua mensagem pelo formulário.',
+                    answer: 'Selecione “Relacionamento com clientes” no formulário ou ligue para o canal de atendimento a clientes pelo (12) 97812-7819.',
                   },
                   {
                     question: 'A mensagem é enviada diretamente pelo site?',

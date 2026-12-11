@@ -84,6 +84,7 @@ function PlansSection({ plans }: { plans: Plan[] }) {
       <p className="mt-4 max-w-2xl leading-relaxed text-muted">
         Consulte as tipologias e áreas divulgadas para este empreendimento.
       </p>
+      <p className="mt-3 text-xs leading-relaxed text-muted">Plantas e perspectivas são ilustrativas. Móveis, eletrodomésticos e itens de decoração podem não integrar a unidade; acabamentos conforme memorial descritivo.</p>
 
       <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-b border-ink/15" role="group" aria-label="Selecionar tipologia">
         {plans.map((plan) => (
@@ -155,7 +156,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
     ...(p.gallery.length > 0 ? [{ id: 'galeria', label: 'Galeria' }] : []),
     ...(p.features.length > 0 || featurePhotos.length > 0 ? [{ id: 'diferenciais', label: 'Diferenciais e lazer' }] : []),
     ...(plansWithImages.length > 0 ? [{ id: 'plantas', label: 'Plantas e tipologias' }] : []),
-    { id: 'localizacao', label: 'Localização' },
+    ...(location || p.address || p.locationContext ? [{ id: 'localizacao', label: 'Localização' }] : []),
     { id: 'etapa', label: 'Etapa e ficha técnica' },
     { id: 'contato-comercial', label: 'Contato comercial' },
     ...(relatedProjects.length > 0 ? [{ id: 'relacionados', label: 'Outros empreendimentos' }] : []),
@@ -186,6 +187,9 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
           <h1 id="empreendimento-titulo" className="sr-only">{p.name}</h1>
         </section>
+        <p className="pt-3 text-xs leading-relaxed text-muted">
+          Perspectivas e plantas são imagens ilustrativas. Móveis, eletrodomésticos e itens de decoração do apartamento decorado podem não integrar a unidade. Acabamentos conforme memorial descritivo.
+        </p>
       </div>
 
       <div className="frame-x mx-auto max-w-[1600px] pb-24 pt-8 md:pb-36 md:pt-10">
@@ -230,6 +234,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
               <section id="galeria" data-reveal aria-labelledby="galeria-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
                 <h2 id="galeria-title" className="text-3xl md:text-5xl">Galeria arquitetônica.</h2>
                 <div className="mt-8"><ProjectImageGallery key={p.slug} photos={p.gallery} variant="architectural" /></div>
+                <p className="mt-4 text-xs leading-relaxed text-muted">Perspectivas e plantas são imagens ilustrativas. Móveis e itens de decoração do apartamento decorado podem não integrar a unidade.</p>
               </section>
             )}
 
@@ -249,6 +254,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
                     </ul>
                   )}
                 </div>
+                {featurePhotos.length > 0 && <p className="mt-4 text-xs leading-relaxed text-muted">Perspectivas são imagens ilustrativas. Acabamentos conforme memorial descritivo.</p>}
                 <div className="mt-8">
                   <ButtonLink to={contactHref} variant="ghost">Tire dúvidas sobre os diferenciais</ButtonLink>
                 </div>
@@ -257,14 +263,12 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
 
             {plansWithImages.length > 0 && <PlansSection key={p.slug} plans={plansWithImages} />}
 
-            <section id="localizacao" data-reveal aria-labelledby="localizacao-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
+            {(location || p.address || p.locationContext) && <section id="localizacao" data-reveal aria-labelledby="localizacao-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
               <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
                 <div>
-                  <h2 id="localizacao-title" className="text-3xl md:text-5xl">{p.neighborhood ? `No ${p.neighborhood}.` : 'Localização do empreendimento.'}</h2>
-                  {location ? (
+                  <h2 id="localizacao-title" className="text-3xl md:text-5xl">{p.neighborhood ? `No ${p.neighborhood}.` : 'Localização'}</h2>
+                  {location && (
                     <p className="mt-4 text-sm leading-relaxed text-muted md:text-base">{location}</p>
-                  ) : (
-                    <p className="mt-4 text-sm leading-relaxed text-muted">A localização ainda não foi informada para este empreendimento.</p>
                   )}
                   {p.address && <p className="mt-3 text-sm leading-relaxed">{p.address}</p>}
                   {p.locationContext && <p className="mt-5 max-w-lg text-sm leading-relaxed text-muted">{p.locationContext}</p>}
@@ -291,7 +295,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
               <div className="mt-8">
                 <ButtonLink to={contactHref} variant="ghost">Converse com a equipe sobre este endereço</ButtonLink>
               </div>
-            </section>
+            </section>}
 
             <section id="etapa" data-reveal aria-labelledby="etapa-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
               <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12">

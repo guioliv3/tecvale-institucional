@@ -16,7 +16,7 @@ const pages: Record<string, Page> = {
 const projects: Project[] = [
   { slug: 'ares-aquarius', name: 'Ares Aquarius', summary: '60 apartamentos em torre única, com 1 suíte, 2 vagas e plantas de 102,14 m² e 105,82 m².', cover: 'https://cdn.sanity.io/images/nwyyn8h9/production/dcf9ef61a6627f781a24cd7ef046a913ccedd928-3600x4500.jpg', alt: 'Perspectiva da fachada do Ares Aquarius ao entardecer' },
   { slug: 'noah', name: 'Noah Residence', summary: 'Apartamentos de 2 dormitórios, 1 suíte com sacada, varanda gourmet e plantas a partir de 76,24 m², na Vila Adyanna.', cover: 'https://cdn.sanity.io/images/nwyyn8h9/production/e5988e7279f96fb33b87c76c5cd5e0e3072b0d49-4000x3000.jpg', alt: 'Fotomontagem da torre Noah Residence na Vila Adyanna.' },
-  { slug: 'neori-residence', name: 'Neori Jardim Aquarius', summary: 'Apartamentos de 3 dormitórios e 86,6 m², com suíte com sacada, varanda gourmet, 2 vagas e hobby box; há coberturas duplex.', cover: 'https://cdn.sanity.io/images/nwyyn8h9/production/48ab5adedf903cb03b7a62489add822dc14fae34-3083x4000.jpg', alt: 'Perspectiva da fachada do Neori Jardim Aquarius.' },
+  { slug: 'neori-jardim-aquarius', name: 'Neori Jardim Aquarius', summary: 'Apartamentos de 3 dormitórios e 86,6 m², com suíte com sacada, varanda gourmet, 2 vagas e hobby box; há coberturas duplex.', cover: 'https://cdn.sanity.io/images/nwyyn8h9/production/48ab5adedf903cb03b7a62489add822dc14fae34-3083x4000.jpg', alt: 'Perspectiva da fachada do Neori Jardim Aquarius.' },
   { slug: 'believe-residence', name: 'Believe Residence', summary: 'Apartamentos de 2 dormitórios, 1 suíte e varanda gourmet; plantas de 64,60 m² e 66,75 m².', cover: '/images/believe-residence.jpg', alt: 'Fachada do Believe Residence, imagem do site oficial da Tecvale' },
   { slug: 'green-life-villa-branca', name: 'Green Life Villa Branca', summary: '72 apartamentos de 2 dormitórios, 1 suíte e varanda gourmet, com 65 m².', cover: '/images/green-life-interior-option.jpg', alt: 'Living decorado do Green Life Villa Branca, imagem do site oficial da Tecvale' },
   { slug: 'antonio-de-vimioso', name: 'Residencial Antonio de Vimioso', summary: 'Empreendimento com varanda gourmet, torre única, dois elevadores e lazer.', cover: '/images/antonio-de-vimioso.jpg', alt: 'Fachada do Residencial Antonio de Vimioso, imagem do site oficial da Tecvale' },
@@ -109,7 +109,7 @@ export function seoResponse(html: string, resolved: Awaited<ReturnType<typeof re
 
 export async function sitemapResponse() {
   const published = await sanityProjects()
-  const slugs = new Set([...projects.filter((item) => !['ares-aquarius', 'noah', 'neori-residence'].includes(item.slug)).map((item) => item.slug), ...(published ?? projects.slice(0, 3)).map((item) => item.slug)])
+  const slugs = new Set([...projects.filter((item) => !['ares-aquarius', 'noah', 'neori-jardim-aquarius'].includes(item.slug)).map((item) => item.slug), ...(published ?? projects.slice(0, 3)).map((item) => item.slug)])
   const urls = [...Object.keys(pages), ...[...slugs].map((slug) => `/empreendimentos/${slug}`)]
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((path) => `  <url><loc>${escapeHtml(absolute(path))}</loc></url>`).join('\n')}\n</urlset>\n`
   return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=UTF-8', 'Cache-Control': 'public, max-age=0, s-maxage=300' } })

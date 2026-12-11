@@ -23,7 +23,7 @@ export function Privacidade() {
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
           Saiba quais dados pessoais são tratados pela Tecvale, para quais finalidades e como exercer seus direitos.
         </p>
-        <p className="mt-4 text-xs text-muted">Última atualização: 7 de outubro de 2026</p>
+        <p className="mt-4 text-xs text-muted">Última atualização: 11 de dezembro de 2026</p>
       </header>
 
       <div className="grid gap-10 border-t border-ink/15 pt-8 xl:grid-cols-[180px_minmax(0,1fr)] xl:gap-8 md:pt-10">
@@ -47,7 +47,7 @@ export function Privacidade() {
             <h2 id="finalidade-title" className="text-2xl md:text-4xl">2. Finalidade do tratamento</h2>
             <p className={bodyClass}>Os dados informados no formulário são encaminhados à equipe Tecvale e utilizados para:</p>
             <ul className="mt-5 max-w-3xl list-disc space-y-3 pl-5 text-base leading-relaxed text-muted">
-              <li>Contato comercial direto relacionado ao empreendimento ARES Aquarius.</li>
+              <li>Atendimento comercial e envio de informações sobre os empreendimentos da Tecvale, conforme o interesse informado pelo titular.</li>
               <li>Envio de informações detalhadas, propostas e condições comerciais.</li>
               <li>Envio de convites para eventos de lançamento e novidades sobre o empreendimento.</li>
               <li>Atendimento a solicitações e dúvidas do próprio titular.</li>
@@ -63,21 +63,20 @@ export function Privacidade() {
 
           <section id="compartilhamento" aria-labelledby="compartilhamento-title" className="scroll-mt-28 border-t border-ink/15 py-12 md:py-16">
             <h2 id="compartilhamento-title" className="text-2xl md:text-4xl">4. Compartilhamento de dados</h2>
-            <p className={bodyClass}>A Tecvale não comercializa nem aluga dados pessoais. O compartilhamento ocorre exclusivamente com:</p>
+            <p className={bodyClass}>A Tecvale não comercializa nem aluga dados pessoais. Quando necessário para atender à solicitação, os dados podem ser compartilhados com:</p>
             <ul className="mt-5 max-w-3xl list-disc space-y-3 pl-5 text-base leading-relaxed text-muted">
-              <li><span className="text-ink">Imobiliária parceira:</span> MORÁBILI GESTÃO &amp; SOLUÇÕES LTDA., CNPJ 14.511.903/0001-41, CRECI 32934-J, estritamente para viabilizar o atendimento comercial e a apresentação do empreendimento.</li>
-              <li><span className="text-ink">Provedores de infraestrutura tecnológica:</span> hospedagem do site e plataforma de atendimento/CRM que recebe as mensagens do formulário.</li>
+              <li><span className="text-ink">Equipes e imobiliárias responsáveis pelo atendimento:</span> incluindo a Morábili e, no atendimento do ARES Aquarius, Localiza e Zero12, para dar continuidade ao contato solicitado.</li>
+              <li><span className="text-ink">Provedores de infraestrutura tecnológica:</span> hospedagem do site, plataforma de atendimento/CRM e serviços externos incorporados às páginas, incluindo Elfsight e Curator, que fornecem o feed de redes sociais.</li>
             </ul>
           </section>
 
           <section id="cookies" aria-labelledby="cookies-title" className="scroll-mt-28 border-t border-ink/15 py-12 md:py-16">
             <h2 id="cookies-title" className="text-2xl md:text-4xl">5. Cookies e tecnologias de rastreamento</h2>
-            <p className={bodyClass}>Utilizamos cookies para melhorar a experiência de navegação e analisar o tráfego do site:</p>
+            <p className={bodyClass}>O site pode utilizar recursos técnicos necessários ao seu funcionamento. No momento, o código do site não carrega Google Analytics nem Meta Pixel. O feed de redes sociais é incorporado por meio da Elfsight e do Curator; esses serviços podem utilizar tecnologias próprias e tratar dados técnicos de acesso conforme suas políticas.</p>
             <ul className="mt-5 max-w-3xl list-disc space-y-3 pl-5 text-base leading-relaxed text-muted">
               <li><span className="text-ink">Cookies essenciais:</span> necessários para o funcionamento básico do site.</li>
-              <li><span className="text-ink">Cookies de desempenho e marketing:</span> Google Analytics e Meta Pixel coletam informações anônimas sobre como os visitantes utilizam o site, permitindo a otimização de campanhas de publicidade.</li>
             </ul>
-            <p className={bodyClass}>O titular pode desativar cookies não essenciais a qualquer momento nas configurações do navegador.</p>
+            <p className={bodyClass}>As configurações do navegador permitem bloquear ou remover cookies, mas isso pode afetar alguns recursos do site ou de conteúdos externos.</p>
           </section>
 
           <section id="armazenamento" aria-labelledby="armazenamento-title" className="scroll-mt-28 border-t border-ink/15 py-12 md:py-16">

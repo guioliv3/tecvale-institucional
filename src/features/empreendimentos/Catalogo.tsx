@@ -16,7 +16,7 @@ const stageDefinitions: {
   {
     id: 'lancamentos',
     title: 'Lançamentos',
-    description: 'Novos projetos para conhecer antes do início das obras.',
+    description: 'Conheça os novos projetos em lançamento.',
     status: 'Lançamento',
     grid: 'xl:grid-cols-2',
   },
@@ -168,9 +168,6 @@ export function Catalogo() {
           </div>
         </div>
 
-        <p className="mt-16 border-t border-ink/15 pt-5 text-xs text-muted xl:ml-[calc(180px+2rem)]">
-          Dados e imagens compilados das páginas oficiais da Tecvale.
-        </p>
       </div>
     </>
   )

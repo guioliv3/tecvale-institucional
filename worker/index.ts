@@ -181,6 +181,12 @@ export default {
   async fetch(request: Request, env: WorkerEnvironment): Promise<Response> {
     const { pathname } = new URL(request.url)
 
+    if (pathname === '/empreendimentos/neori-residence' && (request.method === 'GET' || request.method === 'HEAD')) {
+      const destination = new URL(request.url)
+      destination.pathname = '/empreendimentos/neori-jardim-aquarius'
+      return Response.redirect(destination.toString(), 301)
+    }
+
     if (pathname.startsWith('/api/')) {
       if (pathname === '/api/sanity-webhook') return invalidateHome(request, env)
       if (pathname === '/api/contact') return submitContact(request, env)

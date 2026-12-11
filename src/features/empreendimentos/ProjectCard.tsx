@@ -28,9 +28,7 @@ export function ProjectCard({ projeto: p }: { projeto: Empreendimento }) {
             {p.name}
           </Link>
         </h3>
-        <p className="mt-2 text-sm text-muted">
-          {location || 'Localização não informada na página oficial'}
-        </p>
+        {location && <p className="mt-2 text-sm text-muted">{location}</p>}
         <p className="mt-3 text-sm leading-relaxed text-muted">{p.summary}</p>
 
         {(p.bedrooms || p.area) && (
