@@ -27,17 +27,17 @@ const milestones = [
   },
   { year: "2023", detail: "Outubro", name: "Believe Residence", image: "believe-residence.jpg" },
   {
+    year: "2026",
+    detail: "Novembro",
+    name: "Noah Residence, entregue no prazo",
+    image: "noah-residence.jpg",
+  },
+  {
     year: "2027",
     detail: "Previsão: março de 2027",
     name: "Neori Jardim Aquarius",
     image: "neori-interior-option.jpg",
     current: true,
-  },
-  {
-    year: "2026",
-    detail: "Entregue no prazo · novembro",
-    name: "Noah Residence",
-    image: "noah-residence.jpg",
   },
 ];
 

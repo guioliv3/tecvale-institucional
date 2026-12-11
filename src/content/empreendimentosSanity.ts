@@ -13,6 +13,7 @@ export const hasSanityPortfolio = Boolean(client)
 
 const detailFields = `${summaryFields},
   presentation,
+  legalInformation,
   address,
   locationContext,
   mapUrl,
@@ -39,6 +40,7 @@ export type SanityProject = {
   tagline?: string
   summary?: string
   presentation?: string[]
+  legalInformation?: string
   neighborhood?: string
   city?: string
   address?: string
@@ -99,6 +101,7 @@ export function mapProject(project: SanityProject): Empreendimento | undefined {
     tagline: project.tagline ?? '',
     summary: project.summary ?? '',
     presentation: project.presentation ?? [],
+    legalInformation: project.legalInformation,
     neighborhood: project.neighborhood,
     city: project.city,
     address: project.address,

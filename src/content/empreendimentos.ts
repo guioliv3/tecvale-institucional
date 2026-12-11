@@ -31,6 +31,7 @@ export type Empreendimento = {
   tagline: string
   summary: string
   presentation: string[]
+  legalInformation?: string
   neighborhood: string
   city: string
   address?: string

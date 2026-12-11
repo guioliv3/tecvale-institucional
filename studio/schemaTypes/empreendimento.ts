@@ -101,6 +101,7 @@ export const empreendimento = defineType({
     { name: 'details', title: 'Características' },
     { name: 'location', title: 'Localização' },
     { name: 'progress', title: 'Andamento da obra' },
+    { name: 'legal', title: 'Informações legais' },
     { ...ALL_FIELDS_GROUP, hidden: true },
   ],
   fields: [
@@ -198,6 +199,7 @@ export const empreendimento = defineType({
     defineField({ name: 'plans', title: 'Plantas e tipologias (opcional)', description: 'Cada item cria uma opção na seção Plantas e tipologias da página individual.', type: 'array', group: 'media', of: [defineArrayMember({ type: 'projectPlan', title: 'Planta' })] }),
     defineField({ name: 'features', title: 'Diferenciais (opcional)', description: 'Liste até 6 atributos e espaços de lazer exibidos na página individual. Acima disso, o Studio avisa sem bloquear a publicação.', type: 'array', group: 'details', of: [defineArrayMember({ type: 'projectFeature', title: 'Diferencial' })], validation: (rule) => rule.max(6).warning('Para manter a seção equilibrada, prefira no máximo 6 diferenciais.') }),
     defineField({ name: 'specs', title: 'Ficha técnica (opcional)', description: 'Adicione pares de informação e valor exibidos na seção Ficha técnica.', type: 'array', group: 'details', of: [defineArrayMember({ type: 'projectSpecification', title: 'Item da ficha técnica' })] }),
+    defineField({ name: 'legalInformation', title: 'Informações legais (opcional)', description: 'Texto exibido em uma seção própria na página individual. Inclua aprovação, incorporação, patrimônio de afetação e ressalvas aplicáveis.', type: 'text', rows: 5, group: 'legal', validation: (rule) => rule.max(1000).warning() }),
     defineField({ name: 'progressSummary', title: 'Resumo do andamento (opcional)', description: 'Estado atual da obra exibido na seção Etapa da página individual. Ideal: até 150 caracteres; aviso acima de 220.', placeholder: 'Ex.: A estrutura está concluída e as instalações estão em andamento.', type: 'text', rows: 3, group: 'progress', validation: (rule) => rule.max(220).warning() }),
     defineField({ name: 'progressUpdatedAt', title: 'Data da atualização (opcional)', description: 'Data exibida junto ao resumo do andamento para indicar quando ele foi revisado.', type: 'date', group: 'progress' }),
     defineField({ name: 'milestones', title: 'Etapas da obra (opcional)', description: 'Fases exibidas na seção Etapa da página individual. Adicione uma fase por item.', type: 'array', group: 'progress', of: [defineArrayMember({ type: 'projectMilestone', title: 'Etapa da obra' })] }),

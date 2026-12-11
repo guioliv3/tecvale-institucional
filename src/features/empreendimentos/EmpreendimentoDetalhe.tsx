@@ -102,10 +102,12 @@ function PlansSection({ plans }: { plans: Plan[] }) {
         ))}
       </div>
 
-      <div key={selectedPlan.name} className="plan-content-enter project-detail-plan-layout mt-8 grid gap-8">
-        <div id="planta-selecionada" className="project-detail-plan-visual flex items-center justify-center bg-surface p-6 md:p-8">
-          <PlanZoomViewer key={selectedPlan.name} plan={selectedPlan} />
-        </div>
+      <div key={selectedPlan.name} className={`plan-content-enter project-detail-plan-layout mt-8 grid gap-8 ${selectedPlan.image ? '' : 'md:grid-cols-1'}`}>
+        {selectedPlan.image && (
+          <div id="planta-selecionada" className="project-detail-plan-visual flex items-center justify-center bg-surface p-6 md:p-8">
+            <PlanZoomViewer key={selectedPlan.name} plan={selectedPlan} />
+          </div>
+        )}
         <div>
           <h3 className="font-serif text-2xl leading-snug">{selectedPlan.name}</h3>
           <dl className="mt-4 divide-y divide-ink/15 border-y border-ink/15">
@@ -145,7 +147,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
     : undefined)
   const relatedProjects = getRelatedProjects(p, portfolio)
   const featurePhotos = p.featuresGallery ?? []
-  const plansWithImages = p.plans.filter((plan) => plan.image)
+  const plansToDisplay = p.plans.filter((plan) => plan.image || plan.details?.length)
   const unitCount = p.specs.find((spec) => spec.label.toLowerCase() === 'unidades')?.value
   const quickFacts = [
     ...(p.bedrooms ? [{ label: 'Tipologia', value: p.bedrooms }] : []),
@@ -157,9 +159,10 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
     { id: 'apresentacao', label: 'Apresentação' },
     ...(p.gallery.length > 0 ? [{ id: 'galeria', label: 'Galeria' }] : []),
     ...(p.features.length > 0 || featurePhotos.length > 0 ? [{ id: 'diferenciais', label: 'Diferenciais e lazer' }] : []),
-    ...(plansWithImages.length > 0 ? [{ id: 'plantas', label: 'Plantas e tipologias' }] : []),
+    ...(plansToDisplay.length > 0 ? [{ id: 'plantas', label: 'Plantas e tipologias' }] : []),
     ...(location || p.address || p.locationContext ? [{ id: 'localizacao', label: 'Localização' }] : []),
     { id: 'etapa', label: 'Etapa e ficha técnica' },
+    ...(p.legalInformation ? [{ id: 'informacoes-legais', label: 'Informações legais' }] : []),
     { id: 'contato-comercial', label: 'Contato comercial' },
     ...(relatedProjects.length > 0 ? [{ id: 'relacionados', label: 'Outros empreendimentos' }] : []),
   ]
@@ -177,6 +180,9 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
     : p.status === 'Em obras'
       ? 'A construção está em andamento.'
       : 'Um empreendimento entregue.'
+  const locationHeading = p.neighborhood
+    ? `${p.neighborhood.startsWith('Vila ') ? 'Na' : 'No'} ${p.neighborhood}.`
+    : 'Localização'
 
   return (
     <>
@@ -261,12 +267,12 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
               </section>
             )}
 
-            {plansWithImages.length > 0 && <PlansSection key={p.slug} plans={plansWithImages} />}
+            {plansToDisplay.length > 0 && <PlansSection key={p.slug} plans={plansToDisplay} />}
 
             {(location || p.address || p.locationContext) && <section id="localizacao" data-reveal aria-labelledby="localizacao-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
               <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
                 <div>
-                  <h2 id="localizacao-title" className="text-3xl md:text-5xl">{p.neighborhood ? `No ${p.neighborhood}.` : 'Localização'}</h2>
+                  <h2 id="localizacao-title" className="text-3xl md:text-5xl">{locationHeading}</h2>
                   {location && (
                     <p className="mt-4 text-sm leading-relaxed text-muted md:text-base">{location}</p>
                   )}
@@ -335,6 +341,13 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
                 </div>
               </div>
             </section>
+
+            {p.legalInformation && (
+              <section id="informacoes-legais" data-reveal aria-labelledby="informacoes-legais-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
+                <h2 id="informacoes-legais-title" className="text-3xl md:text-5xl">Informações legais.</h2>
+                <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted md:text-base">{p.legalInformation}</p>
+              </section>
+            )}
 
             <section id="contato-comercial" data-reveal aria-labelledby="contato-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
               <div className="bg-wine px-6 py-12 text-white md:px-10 md:py-16">
