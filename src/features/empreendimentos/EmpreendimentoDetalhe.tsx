@@ -8,6 +8,8 @@ import { imageSrcSet, sanityImageUrl } from '@/components/ui/Photo'
 import { ProjectCard } from './ProjectCard'
 import { ProjectImageGallery } from './ProjectImageGallery'
 
+const imageDisclaimer = 'Perspectivas e plantas são ilustrativas. Móveis, eletrodomésticos e itens de decoração do apartamento decorado não integram as unidades. Acabamentos conforme memorial descritivo.'
+
 function getRelatedProjects(project: Empreendimento, portfolioEmpreendimentos: Empreendimento[]) {
   return orderEmpreendimentos(portfolioEmpreendimentos.filter((item) => item.slug !== project.slug))
     .slice(0, 3)
@@ -84,7 +86,7 @@ function PlansSection({ plans }: { plans: Plan[] }) {
       <p className="mt-4 max-w-2xl leading-relaxed text-muted">
         Consulte as tipologias e áreas divulgadas para este empreendimento.
       </p>
-      <p className="mt-3 text-xs leading-relaxed text-muted">Plantas e perspectivas são ilustrativas. Móveis, eletrodomésticos e itens de decoração podem não integrar a unidade; acabamentos conforme memorial descritivo.</p>
+      <p className="mt-3 text-xs leading-relaxed text-muted">{imageDisclaimer}</p>
 
       <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-b border-ink/15" role="group" aria-label="Selecionar tipologia">
         {plans.map((plan) => (
@@ -187,9 +189,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
           <h1 id="empreendimento-titulo" className="sr-only">{p.name}</h1>
         </section>
-        <p className="pt-3 text-xs leading-relaxed text-muted">
-          Perspectivas e plantas são imagens ilustrativas. Móveis, eletrodomésticos e itens de decoração do apartamento decorado podem não integrar a unidade. Acabamentos conforme memorial descritivo.
-        </p>
+        <p className="pt-3 text-xs leading-relaxed text-muted">{imageDisclaimer}</p>
       </div>
 
       <div className="frame-x mx-auto max-w-[1600px] pb-24 pt-8 md:pb-36 md:pt-10">
@@ -234,7 +234,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
               <section id="galeria" data-reveal aria-labelledby="galeria-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
                 <h2 id="galeria-title" className="text-3xl md:text-5xl">Galeria arquitetônica.</h2>
                 <div className="mt-8"><ProjectImageGallery key={p.slug} photos={p.gallery} variant="architectural" /></div>
-                <p className="mt-4 text-xs leading-relaxed text-muted">Perspectivas e plantas são imagens ilustrativas. Móveis e itens de decoração do apartamento decorado podem não integrar a unidade.</p>
+                <p className="mt-4 text-xs leading-relaxed text-muted">{imageDisclaimer}</p>
               </section>
             )}
 
@@ -254,7 +254,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
                     </ul>
                   )}
                 </div>
-                {featurePhotos.length > 0 && <p className="mt-4 text-xs leading-relaxed text-muted">Perspectivas são imagens ilustrativas. Acabamentos conforme memorial descritivo.</p>}
+                {featurePhotos.length > 0 && <p className="mt-4 text-xs leading-relaxed text-muted">{imageDisclaimer}</p>}
                 <div className="mt-8">
                   <ButtonLink to={contactHref} variant="ghost">Tire dúvidas sobre os diferenciais</ButtonLink>
                 </div>
@@ -286,11 +286,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
                     referrerPolicy="no-referrer-when-downgrade"
                     className="aspect-[16/10] w-full border-0 bg-surface md:aspect-[4/3]"
                   />
-                ) : (
-                  <div className="flex aspect-[16/10] items-center justify-center bg-surface px-6 text-center text-sm text-muted md:aspect-[4/3]">
-                    O mapa será exibido quando a localização for cadastrada.
-                  </div>
-                )}
+                ) : null}
               </div>
               <div className="mt-8">
                 <ButtonLink to={contactHref} variant="ghost">Converse com a equipe sobre este endereço</ButtonLink>
