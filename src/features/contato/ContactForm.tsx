@@ -2,14 +2,15 @@ import { useRef, useState, type FormEvent } from 'react'
 import type { Empreendimento } from '@/content/empreendimentos'
 import { useEmpreendimentos } from '@/features/empreendimentos/useEmpreendimentos'
 import { maskPhone, validate, type ContactErrors, type ContactValues } from './validate'
+import { t } from '@/features/i18n'
 
 type ContactIntent = 'geral' | 'empreendimentos' | 'clientes'
 type ContactPreference = 'email' | 'celular'
 
 const intents: { id: ContactIntent; label: string; description: string; subject: string }[] = [
-  { id: 'geral', label: 'Contato geral', description: 'Dúvidas e informações para a equipe.', subject: 'Contato geral' },
-  { id: 'empreendimentos', label: 'Interesse em empreendimentos', description: 'Informações sobre os projetos da Tecvale.', subject: 'Interesse em empreendimentos' },
-  { id: 'clientes', label: 'Relacionamento com clientes', description: 'Atendimento para clientes Tecvale.', subject: 'Relacionamento com clientes' },
+  { id: 'geral', label: t('generalInquiry'), description: t('generalInquiryDescription'), subject: 'Contato geral' },
+  { id: 'empreendimentos', label: t('developmentInquiry'), description: t('developmentInquiryDescription'), subject: 'Interesse em empreendimentos' },
+  { id: 'clientes', label: t('customerRelations'), description: t('customerRelationsDescription'), subject: 'Relacionamento com clientes' },
 ]
 
 const empty: ContactValues = { nome: '', telefone: '', email: '', mensagem: '' }
@@ -76,9 +77,9 @@ export function ContactForm({ projeto, quick = false }: { projeto?: Empreendimen
   if (submitted) {
     return (
       <div ref={doneRef} tabIndex={-1} role="status" className={`contact-success-enter border-t ${quick ? 'border-white/50 text-white' : 'border-wine'} pt-6 outline-none`}>
-        <h2 className="text-3xl">Mensagem enviada.</h2>
+        <h2 className="text-3xl">{t('messageSent')}</h2>
         <p className={`mt-3 max-w-xl leading-relaxed ${quick ? 'text-white/80' : 'text-muted'}`}>
-          Recebemos seus dados e a equipe da Tecvale entrará em contato.
+          {t('messageReceived')}
         </p>
       </div>
     )
@@ -105,7 +106,7 @@ export function ContactForm({ projeto, quick = false }: { projeto?: Empreendimen
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className={quick ? 'space-y-3' : 'space-y-7'}>
       {!quick && <fieldset>
-        <legend className="text-sm font-medium">Como podemos ajudar?</legend>
+        <legend className="text-sm font-medium">{t('howCanWeHelp')}</legend>
         <div className="mt-3 grid gap-x-6 sm:grid-cols-3">
           {intents.map((option) => (
             <label
@@ -131,12 +132,12 @@ export function ContactForm({ projeto, quick = false }: { projeto?: Empreendimen
             </label>
           ))}
         </div>
-        <p className="mt-1 text-xs text-muted" aria-live="polite">Assunto: {selectedIntent.subject}</p>
+        <p className="mt-1 text-xs text-muted" aria-live="polite">{t('subject')} {selectedIntent.label}</p>
       </fieldset>}
 
       {intent === 'empreendimentos' && (
         <div>
-          <label htmlFor="empreendimento" className="text-sm font-medium">Empreendimento de interesse <span className="text-muted">(opcional)</span></label>
+          <label htmlFor="empreendimento" className="text-sm font-medium">{t('developmentOfInterest')} <span className="text-muted">{t('optional')}</span></label>
           <select
             id="empreendimento"
             name="empreendimento"
@@ -144,7 +145,7 @@ export function ContactForm({ projeto, quick = false }: { projeto?: Empreendimen
             onChange={(event) => setProjectSlug(event.target.value)}
             className={`${fieldCls()} cursor-pointer`}
           >
-            <option value="">Selecione um empreendimento</option>
+            <option value="">{t('selectDevelopment')}</option>
             {portfolio.map((project) => (
               <option key={project.slug} value={project.slug}>{project.name}</option>
             ))}
@@ -153,11 +154,11 @@ export function ContactForm({ projeto, quick = false }: { projeto?: Empreendimen
       )}
 
       <div className={`grid gap-y-3 ${quick ? 'sm:grid-cols-2 sm:gap-x-6 sm:gap-y-4' : 'sm:grid-cols-2 sm:gap-6'}`}>
-        {field('nome', 'Nome completo', { autoComplete: 'name' })}
-        {field('telefone', 'Telefone com DDD', { type: 'tel', autoComplete: 'tel', inputMode: 'tel', placeholder: '(12) 99999-9999' })}
+        {field('nome', t('fullName'), { autoComplete: 'name' })}
+        {field('telefone', t('phoneWithAreaCode'), { type: 'tel', autoComplete: 'tel', inputMode: 'tel', placeholder: '(12) 99999-9999' })}
         {field('email', 'E-mail', { type: 'email', autoComplete: 'email' }, quick ? 'sm:col-span-2' : '')}
         <div className="sm:col-span-2">
-          <label htmlFor="mensagem" className={`text-sm font-medium ${quick ? 'text-white' : ''}`}>Mensagem</label>
+          <label htmlFor="mensagem" className={`text-sm font-medium ${quick ? 'text-white' : ''}`}>{t('message')}</label>
           <textarea
             id="mensagem"
             name="mensagem"
@@ -167,7 +168,7 @@ export function ContactForm({ projeto, quick = false }: { projeto?: Empreendimen
             aria-invalid={!!errors.mensagem}
             aria-describedby={errors.mensagem ? 'mensagem-erro' : undefined}
             className={`${fieldCls(errors.mensagem, quick)} ${quick ? 'resize-none' : ''}`}
-            placeholder={intent === 'clientes' ? 'Conte como a equipe pode ajudar você.' : 'Escreva sua mensagem.'}
+            placeholder={intent === 'clientes' ? t('customerMessagePlaceholder') : t('writeMessage')}
             required
           />
           {errors.mensagem && <p id="mensagem-erro" className="mt-1.5 text-sm text-wine">{errors.mensagem}</p>}
@@ -175,12 +176,12 @@ export function ContactForm({ projeto, quick = false }: { projeto?: Empreendimen
       </div>
 
       {!quick && <fieldset>
-        <legend className="text-base">Como prefere ser contatado?</legend>
-        <p className="mt-1 text-sm text-muted">Escolha quantas opções preferir.</p>
+        <legend className="text-base">{t('howToContact')}</legend>
+        <p className="mt-1 text-sm text-muted">{t('chooseOptions')}</p>
         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
           {([
             ['email', 'E-mail'],
-            ['celular', 'Celular'],
+            ['celular', t('mobilePhone')],
           ] as const).map(([value, label]) => (
             <label key={value} className="inline-flex min-h-11 cursor-pointer items-center gap-3 pr-2 text-sm">
               <input
@@ -201,10 +202,10 @@ export function ContactForm({ projeto, quick = false }: { projeto?: Empreendimen
 
       <div className={quick ? 'flex flex-wrap items-center justify-end gap-x-4 gap-y-2' : ''}>
         <button type="submit" disabled={isSubmitting} className={`inline-flex cursor-pointer items-center gap-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-wait disabled:opacity-60 ${quick ? 'min-h-11 px-2 text-white hover:text-white/75 focus-visible:outline-white' : 'min-h-12 bg-wine px-5 text-white hover:bg-wine-dark focus-visible:outline-wine'}`}>
-          {isSubmitting ? 'Enviando…' : 'Enviar mensagem'}
+          {isSubmitting ? t('sending') : t('sendMessage')}
           {quick && <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-4"><path d="M3 10h13M10 4l6 6-6 6" /></svg>}
         </button>
-        <p className={`${quick ? 'w-full text-right text-white/75' : 'mt-3 text-muted'} text-xs`}>Seus dados serão enviados à equipe Tecvale para atendimento.</p>
+        <p className={`${quick ? 'w-full text-right text-white/75' : 'mt-3 text-muted'} text-xs`}>{t('formPrivacy')}</p>
         {submitError && <p role="alert" className={`w-full text-sm ${quick ? 'text-white' : 'text-wine'}`}>{submitError}</p>}
       </div>
     </form>

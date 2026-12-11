@@ -36,10 +36,11 @@ function PlanZoomViewer({ plan }: { plan: Plan }) {
   }
 
   return (
-    <div className="relative h-full w-full overflow-hidden" aria-label={`Planta de ${plan.name}`}>
+    <div data-ai-translate className="relative h-full w-full overflow-hidden" aria-label={`Planta de ${plan.name}`}>
       <img
         ref={imageRef}
         src={sanityImageUrl(plan.image.src, 2400)}
+        data-ai-translate
         alt={plan.image.alt}
         loading="lazy"
         decoding="async"
@@ -97,7 +98,7 @@ function PlansSection({ plans }: { plans: Plan[] }) {
             onClick={() => setSelectedName(plan.name)}
             className={`min-h-11 cursor-pointer border-b-2 px-1 py-2 text-sm transition-colors hover:text-wine ${selectedPlan.name === plan.name ? 'border-wine text-wine' : 'border-transparent text-muted'}`}
           >
-            {plan.name}
+            <span data-ai-translate>{plan.name}</span>
           </button>
         ))}
       </div>
@@ -109,24 +110,24 @@ function PlansSection({ plans }: { plans: Plan[] }) {
           </div>
         )}
         <div>
-          <h3 className="font-serif text-2xl leading-snug">{selectedPlan.name}</h3>
+          <h3 data-ai-translate className="font-serif text-2xl leading-snug">{selectedPlan.name}</h3>
           <dl className="mt-4 divide-y divide-ink/15 border-y border-ink/15">
             <div className="flex justify-between gap-4 py-2.5">
               <dt className="text-sm text-muted">Área</dt>
-              <dd className="text-right text-sm">{selectedPlan.area}</dd>
+              <dd data-ai-translate className="text-right text-sm">{selectedPlan.area}</dd>
             </div>
             <div className="flex justify-between gap-4 py-2.5">
               <dt className="text-sm text-muted">Dormitórios</dt>
-              <dd className="text-right text-sm">{selectedPlan.bedrooms}</dd>
+              <dd data-ai-translate className="text-right text-sm">{selectedPlan.bedrooms}</dd>
             </div>
             <div className="flex justify-between gap-4 py-2.5">
               <dt className="text-sm text-muted">Suítes</dt>
-              <dd className="text-right text-sm">{selectedPlan.suites}</dd>
+              <dd data-ai-translate className="text-right text-sm">{selectedPlan.suites}</dd>
             </div>
           </dl>
           {selectedPlan.details && selectedPlan.details.length > 0 && (
             <ul className="mt-4 divide-y divide-ink/10 border-t border-ink/15 text-sm leading-relaxed text-muted">
-              {selectedPlan.details.map((detail) => <li key={detail} className="py-1.5">{detail}</li>)}
+              {selectedPlan.details.map((detail) => <li data-ai-translate key={detail} className="py-1.5">{detail}</li>)}
             </ul>
           )}
         </div>
@@ -190,10 +191,10 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
         <section aria-labelledby="empreendimento-titulo" className="on-dark relative hero-height overflow-hidden bg-ink text-white">
           <picture className="absolute inset-0 block h-full w-full">
             {p.heroMobile && <source media="(max-width: 767px) and (orientation: portrait)" srcSet={imageSrcSet(p.heroMobile.src) ?? p.heroMobile.src} sizes="100vw" />}
-            <img src={sanityImageUrl(banner.src, 1600)} srcSet={imageSrcSet(banner.src)} sizes="100vw" alt={banner.alt} loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
+            <img data-ai-translate src={sanityImageUrl(banner.src, 1600)} srcSet={imageSrcSet(banner.src)} sizes="100vw" alt={banner.alt} loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
           </picture>
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-          <h1 id="empreendimento-titulo" className="sr-only">{p.name}</h1>
+          <h1 data-ai-translate id="empreendimento-titulo" className="sr-only">{p.name}</h1>
         </section>
         <p className="pt-3 text-xs leading-relaxed text-muted">{imageDisclaimer}</p>
       </div>
@@ -208,8 +209,8 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
             <section id="apresentacao" data-reveal aria-labelledby="apresentacao-title" className="scroll-mt-28 pb-20 md:pb-28">
               <div className="grid gap-8 sm:grid-cols-2 sm:gap-x-10 md:gap-x-14 xl:gap-x-16">
                 <div>
-                  <h2 id="apresentacao-title" className="max-w-2xl text-3xl leading-tight md:text-4xl xl:text-5xl">{p.tagline}</h2>
-                  <p className="mt-5 max-w-[65ch] text-sm leading-relaxed text-muted md:text-base">{p.summary}</p>
+                  <h2 data-ai-translate id="apresentacao-title" className="max-w-2xl text-3xl leading-tight md:text-4xl xl:text-5xl">{p.tagline}</h2>
+                  <p data-ai-translate className="mt-5 max-w-[65ch] text-sm leading-relaxed text-muted md:text-base">{p.summary}</p>
                   {p.landingPageUrl && /^https?:\/\//i.test(p.landingPageUrl) && (
                     <a href={p.landingPageUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-11 items-center gap-2 border-b border-wine text-sm text-wine transition-colors hover:text-wine-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine">
                       Acessar a landing page do empreendimento <span aria-hidden="true">↗</span>
@@ -217,7 +218,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
                   )}
                 </div>
                 <div className="max-w-[65ch] space-y-5 text-sm leading-relaxed text-muted md:text-base">
-                  {p.presentation.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                  {p.presentation.map((paragraph) => <p data-ai-translate key={paragraph}>{paragraph}</p>)}
                 </div>
               </div>
 
@@ -225,8 +226,8 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
                 <dl className="project-detail-facts mt-10 grid gap-x-5 border-y border-ink/15 py-5 md:mt-14 md:gap-x-8 md:py-7">
                   {quickFacts.map(({ label, value }) => (
                     <div key={label} className="py-2">
-                      <dt className="text-[10px] uppercase tracking-[0.14em] text-muted">{label}</dt>
-                      <dd className="mt-2 font-serif text-lg leading-snug md:text-xl">{value}</dd>
+                      <dt data-ai-translate={p.areaLabel && label === p.areaLabel ? '' : undefined} className="text-[10px] uppercase tracking-[0.14em] text-muted">{label}</dt>
+                      <dd data-ai-translate className="mt-2 font-serif text-lg leading-snug md:text-xl">{value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -253,8 +254,8 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
                     <ul className="grid gap-x-8 sm:grid-cols-2">
                       {p.features.map((feature) => (
                         <li key={feature.title} className="border-t border-ink/15 py-5 md:py-6">
-                          <h3 className="font-serif text-2xl">{feature.title}</h3>
-                          <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted">{feature.text}</p>
+                          <h3 data-ai-translate className="font-serif text-2xl">{feature.title}</h3>
+                          <p data-ai-translate className="mt-2 max-w-lg text-sm leading-relaxed text-muted">{feature.text}</p>
                         </li>
                       ))}
                     </ul>
@@ -272,12 +273,12 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
             {(location || p.address || p.locationContext) && <section id="localizacao" data-reveal aria-labelledby="localizacao-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
               <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
                 <div>
-                  <h2 id="localizacao-title" className="text-3xl md:text-5xl">{locationHeading}</h2>
+                  <h2 data-ai-translate id="localizacao-title" className="text-3xl md:text-5xl">{locationHeading}</h2>
                   {location && (
-                    <p className="mt-4 text-sm leading-relaxed text-muted md:text-base">{location}</p>
+                    <p data-ai-translate className="mt-4 text-sm leading-relaxed text-muted md:text-base">{location}</p>
                   )}
-                  {p.address && <p className="mt-3 text-sm leading-relaxed">{p.address}</p>}
-                  {p.locationContext && <p className="mt-5 max-w-lg text-sm leading-relaxed text-muted">{p.locationContext}</p>}
+                  {p.address && <p data-ai-translate className="mt-3 text-sm leading-relaxed">{p.address}</p>}
+                  {p.locationContext && <p data-ai-translate className="mt-5 max-w-lg text-sm leading-relaxed text-muted">{p.locationContext}</p>}
                   {mapHref && (
                     <a href={mapHref} target="_blank" rel="noreferrer" className="mt-6 inline-flex min-h-11 items-center text-sm text-wine underline underline-offset-4 transition-colors hover:text-wine-dark">
                       Abrir localização no mapa
@@ -285,7 +286,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
                   )}
                 </div>
                 {mapQuery ? (
-                  <iframe
+                  <iframe data-ai-translate
                     title={`Mapa de ${p.name}`}
                     src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`}
                     loading="lazy"
@@ -302,13 +303,13 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
             <section id="etapa" data-reveal aria-labelledby="etapa-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
               <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12">
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.16em] text-wine">{p.status}</p>
+                  <p data-ai-translate className="text-[10px] uppercase tracking-[0.16em] text-wine">{p.status}</p>
                   <h2 id="etapa-title" className="mt-3 text-3xl md:text-5xl">{stageHeading}</h2>
-                  {p.progress?.summary && <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted">{p.progress.summary}</p>}
+                  {p.progress?.summary && <p data-ai-translate className="mt-4 max-w-lg text-sm leading-relaxed text-muted">{p.progress.summary}</p>}
                   {p.deliveryDate && (
                     <p className="mt-6 text-sm">
                       <span className="text-muted">{p.status === 'Entregue' ? 'Entrega' : 'Previsão de entrega'}</span>
-                      <span className="ml-3">{p.deliveryDate}</span>
+                      <span data-ai-translate className="ml-3">{p.deliveryDate}</span>
                     </p>
                   )}
                   {p.progress?.updatedAt && <p className="mt-3 text-xs text-muted">Atualizado em {p.progress.updatedAt}</p>}
@@ -319,8 +320,8 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
                     <ol className="mb-8 divide-y divide-ink/15 border-y border-ink/15">
                       {p.progress.milestones.map((milestone) => (
                         <li key={`${milestone.title}-${milestone.date ?? ''}`} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4">
-                          <span>{milestone.title}</span>
-                          <span className="text-sm text-muted">{milestone.date && `${milestone.date} · `}{milestone.status}</span>
+                          <span data-ai-translate>{milestone.title}</span>
+                          <span data-ai-translate className="text-sm text-muted">{milestone.date && `${milestone.date} · `}{milestone.status}</span>
                         </li>
                       ))}
                     </ol>
@@ -330,8 +331,8 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
                     <dl className="divide-y divide-ink/15 border-y border-ink/15">
                       {p.specs.map((spec) => (
                         <div key={spec.label} className="flex justify-between gap-6 py-4">
-                          <dt className="text-sm text-muted">{spec.label}</dt>
-                          <dd className="text-right text-sm">{spec.value}</dd>
+                          <dt data-ai-translate className="text-sm text-muted">{spec.label}</dt>
+                          <dd data-ai-translate className="text-right text-sm">{spec.value}</dd>
                         </div>
                       ))}
                     </dl>
@@ -345,13 +346,13 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
             {p.legalInformation && (
               <section id="informacoes-legais" data-reveal aria-labelledby="informacoes-legais-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
                 <h2 id="informacoes-legais-title" className="text-3xl md:text-5xl">Informações legais.</h2>
-                <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted md:text-base">{p.legalInformation}</p>
+                <p data-ai-translate className="mt-5 max-w-3xl text-sm leading-relaxed text-muted md:text-base">{p.legalInformation}</p>
               </section>
             )}
 
             <section id="contato-comercial" data-reveal aria-labelledby="contato-title" className="scroll-mt-28 border-t border-ink/15 py-20 md:py-28">
               <div className="bg-wine px-6 py-12 text-white md:px-10 md:py-16">
-                <h2 id="contato-title" className="max-w-3xl text-3xl md:text-5xl">Quer saber mais sobre o {p.name}?</h2>
+                <h2 data-ai-translate id="contato-title" className="max-w-3xl text-3xl md:text-5xl">Quer saber mais sobre o {p.name}?</h2>
                 <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 md:text-base">
                   Fale com a equipe comercial para consultar informações, disponibilidade e próximos passos.
                 </p>

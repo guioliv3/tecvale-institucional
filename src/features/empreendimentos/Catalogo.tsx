@@ -5,6 +5,7 @@ import { orderEmpreendimentos } from '@/content/orderEmpreendimentos'
 import { HeroCarousel } from '@/features/home/HeroCarousel'
 import { ProjectCard } from './ProjectCard'
 import { useEmpreendimentos } from './useEmpreendimentos'
+import { t } from '@/features/i18n'
 
 const stageDefinitions: {
   id: string
@@ -15,31 +16,31 @@ const stageDefinitions: {
 }[] = [
   {
     id: 'lancamentos',
-    title: 'Lançamentos',
-    description: 'Conheça os novos projetos em lançamento.',
+    title: t('launches'),
+    description: t('launchStageDescription'),
     status: 'Lançamento',
     grid: 'xl:grid-cols-2',
   },
   {
     id: 'em-obras',
-    title: 'Em obras',
-    description: 'Projetos em execução, com localização, tipologia e diferenciais para conhecer.',
+    title: t('underConstruction'),
+    description: t('constructionStageDescription'),
     status: 'Em obras',
     grid: 'xl:grid-cols-2',
   },
   {
     id: 'entregues',
-    title: 'Entregues',
-    description: 'Empreendimentos concluídos pela Tecvale.',
+    title: t('completed'),
+    description: t('completedStageDescription'),
     status: 'Entregue',
     grid: 'xl:grid-cols-3',
   },
 ]
 
 const filters = [
-  { id: 'status:Lançamento', label: 'Lançamentos', group: 'status', value: 'Lançamento' },
-  { id: 'status:Em obras', label: 'Em obras', group: 'status', value: 'Em obras' },
-  { id: 'status:Entregue', label: 'Entregues', group: 'status', value: 'Entregue' },
+  { id: 'status:Lançamento', label: t('launches'), group: 'status', value: 'Lançamento' },
+  { id: 'status:Em obras', label: t('underConstruction'), group: 'status', value: 'Em obras' },
+  { id: 'status:Entregue', label: t('completed'), group: 'status', value: 'Entregue' },
   { id: 'city:São José dos Campos, SP', label: 'São José dos Campos', group: 'city', value: 'São José dos Campos, SP' },
   { id: 'city:Jacareí, SP', label: 'Jacareí', group: 'city', value: 'Jacareí, SP' },
 ] as const
@@ -71,16 +72,16 @@ export function Catalogo() {
     <>
       <HeroCarousel
         compact
-        title="Empreendimentos"
+        title={t('developments')}
         cover={{ src: img('transition-region.webp'), alt: 'Perspectiva do Ares Aquarius e da região ao entardecer.' }}
-        description="Conheça os lançamentos, projetos em obras e empreendimentos entregues pela Tecvale. Compare localização, tipologia, área e etapa."
+        description={t('catalogHeroDescription')}
       />
 
       <div className="frame-x mx-auto max-w-[1600px] pb-24 pt-14 md:pb-36 md:pt-24">
         <div className="grid gap-12 xl:grid-cols-[180px_minmax(0,1fr)] xl:gap-8">
           <aside className="min-w-0 xl:sticky xl:top-32 xl:h-fit">
             <PageSectionNav
-              title="Empreendimentos"
+              title={t('developments')}
               sections={filteredStages.map(({ id, title }) => ({ id, label: title }))}
               visible
             />
@@ -89,15 +90,15 @@ export function Catalogo() {
           <div className="min-w-0">
             <section data-reveal className="grid gap-8 pb-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 md:pb-24">
               <div>
-                <h2 className="text-4xl leading-tight md:text-6xl">Da obra à entrega.</h2>
+                <h2 className="text-4xl leading-tight md:text-6xl">{t('catalogHeading')}</h2>
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg">
-                  Conheça os lançamentos, projetos em construção e obras entregues pela Tecvale. Compare localização, tipologias e áreas; depois, acesse a página de cada empreendimento para ver mais detalhes.
+                  {t('catalogIntro')}
                 </p>
               </div>
 
-              <div aria-label="Filtros de empreendimentos" className="pt-3">
-                <p className="text-xs uppercase tracking-[0.12em] text-muted">Explore por etapa ou cidade</p>
-                <div className="mt-3 flex flex-wrap gap-x-2 gap-y-1" role="group" aria-label="Filtrar empreendimentos">
+              <div aria-label={t('filterDevelopments')} className="pt-3">
+                <p className="text-xs uppercase tracking-[0.12em] text-muted">{t('browseBy')}</p>
+                <div className="mt-3 flex flex-wrap gap-x-2 gap-y-1" role="group" aria-label={t('filterDevelopments')}>
                   {filters.map((filter) => {
                     const selected = selectedFilters.includes(filter.id)
                     return (
@@ -115,13 +116,13 @@ export function Catalogo() {
                 </div>
 
                 {activeFilters.length > 0 && (
-                  <div className="mt-4 flex flex-wrap items-center gap-2" aria-label="Filtros selecionados">
+                  <div className="mt-4 flex flex-wrap items-center gap-2" aria-label={t('selectedFilters')}>
                     {activeFilters.map((filter) => (
                       <button
                         key={filter.id}
                         type="button"
                         onClick={() => toggleFilter(filter.id)}
-                        aria-label={`Remover filtro ${filter.label}`}
+                        aria-label={`${t('removeFilter')} ${filter.label}`}
                         className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-none bg-ink/5 px-3 py-2 text-xs text-muted transition-colors hover:bg-ink/10 hover:text-wine"
                       >
                         {filter.label}<span aria-hidden="true">×</span>
@@ -132,7 +133,7 @@ export function Catalogo() {
                       onClick={() => setSelectedFilters([])}
                       className="min-h-11 cursor-pointer px-2 py-2 text-xs text-wine underline underline-offset-4 transition-colors hover:text-ink"
                     >
-                      Limpar filtros
+                      {t('clearFilters')}
                     </button>
                   </div>
                 )}
@@ -148,7 +149,7 @@ export function Catalogo() {
                       <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted md:text-base">{stage.description}</p>
                     </div>
                     <p className="text-xs text-muted tabular-nums">
-                      {stage.projects.length} {stage.projects.length === 1 ? 'projeto' : 'projetos'}
+                      {stage.projects.length} {stage.projects.length === 1 ? t('projectSingular') : t('projectPlural')}
                     </p>
                   </div>
 
@@ -162,7 +163,7 @@ export function Catalogo() {
             </div>
             {filteredStages.length === 0 && (
               <p className="border-t border-ink/15 py-10 text-sm text-muted" role="status">
-                Nenhum empreendimento encontrado com esses filtros. Ajuste ou limpe sua seleção.
+                {t('noProjectsMatch')}
               </p>
             )}
           </div>

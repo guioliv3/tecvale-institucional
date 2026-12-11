@@ -50,7 +50,7 @@ export function translatePage(protectedValues: string[]) {
     while (walker.nextNode()) {
       const node = walker.currentNode as Text
       const parent = node.parentElement
-      if (!parent || parent.closest('[translate="no"], script, style, noscript, textarea')) continue
+      if (!parent || !parent.closest('[data-ai-translate]') || parent.closest('[translate="no"], script, style, noscript, textarea')) continue
       const last = originals.get(node)
       const source = last && node.data === last.rendered ? last.source : node.data
       if (!source.trim()) continue
@@ -61,7 +61,7 @@ export function translatePage(protectedValues: string[]) {
     }
 
     for (const element of root.querySelectorAll('[alt], [aria-label], [placeholder], [title], meta[name="description"], meta[property="og:title"], meta[property="og:description"], meta[name="twitter:title"], meta[name="twitter:description"]')) {
-      if (element.closest('[translate="no"]')) continue
+      if (!element.closest('[data-ai-translate]') || element.closest('[translate="no"]')) continue
       const known = attributeOriginals.get(element) ?? new Map<string, { source: string; rendered: string }>()
       for (const attribute of attributes) {
         if (!element.hasAttribute(attribute)) continue

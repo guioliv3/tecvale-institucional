@@ -7,6 +7,7 @@ import { ImageHoverLink } from '@/components/ui/ImageHoverLink'
 import { Photo } from '@/components/ui/Photo'
 import { TextLink } from '@/components/ui/TextLink'
 import { useEmpreendimentos } from '@/features/empreendimentos/useEmpreendimentos'
+import { t } from '@/features/i18n'
 
 type ProjectsShowcaseProps = {
   /** Lista recebida pela interface; por padrão, mostra seis projetos. */
@@ -68,18 +69,18 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
   if (!visibleProjects.length) return null
 
   return (
-    <section data-reveal role="region" aria-label="Empreendimentos" aria-roledescription="carrossel" className="mx-auto max-w-[1600px] pb-20 md:pb-32">
+    <section data-reveal role="region" aria-label={t('developments')} aria-roledescription={t('carousel')} className="mx-auto max-w-[1600px] pb-20 md:pb-32">
       <div className="frame-x grid gap-5 pb-8 md:grid-cols-12 md:items-end md:gap-12 md:pb-10">
         <div className="md:col-span-8">
-          <Eyebrow>Portfólio</Eyebrow>
-          <h2 className="mt-4 max-w-3xl text-3xl md:text-5xl">Empreendimentos Tecvale</h2>
+          <Eyebrow>{t('portfolio')}</Eyebrow>
+          <h2 className="mt-4 max-w-3xl text-3xl md:text-5xl">{t('portfolioTitle')}</h2>
         </div>
         <div className="flex flex-col items-start gap-5 md:col-span-4">
           <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <TextLink to="/empreendimentos">Ver empreendimentos</TextLink>
+            <TextLink to="/empreendimentos">{t('viewDevelopments')}</TextLink>
             <p className="inline-flex items-center gap-2 text-xs text-muted">
-              <span className="md:hidden">Deslize para a direita para ver mais</span>
-              <span className="hidden md:inline">Clique e arraste para ver mais</span>
+              <span className="md:hidden">{t('homeViewMoreSwipe')}</span>
+              <span className="hidden md:inline">{t('homeViewMoreDrag')}</span>
               <svg viewBox="0 0 24 24" className="size-4 shrink-0 text-wine" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                 <path d="M4 12h16m-6-6 6 6-6 6" />
               </svg>
@@ -92,7 +93,7 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
         <div
           ref={trackRef}
           tabIndex={0}
-          aria-label="Empreendimentos; arraste para ver os próximos projetos"
+          aria-label={t('dragProjects')}
           onPointerDown={startDrag}
           onPointerMove={dragCarousel}
           onPointerUp={endDrag}
@@ -108,26 +109,26 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
             if (photo === project.cover && project.slug === 'neori-jardim-aquarius') coverPosition = 'object-top'
             return (
             <article key={project.slug} className="w-[86vw] max-w-[560px] shrink-0 snap-start md:w-[min(42vw,500px)]">
-              <ImageHoverLink to={projectHref(project)} label="Ver mais">
+              <ImageHoverLink to={projectHref(project)} label={t('viewMore')}>
                 <Photo photo={photo} sizes="(min-width: 768px) 500px, 86vw" tag={false} className="h-[360px] md:h-[430px] lg:h-[520px]" imageClassName={coverPosition} />
               </ImageHoverLink>
               <div className="pt-6 md:pt-7">
-                <Eyebrow className="line-clamp-1 min-h-[1.5em] text-muted">{project.name}</Eyebrow>
-                <h3 className="mt-2 line-clamp-2 min-h-[2.5em] max-w-[34ch] text-lg leading-tight md:text-xl">{project.tagline}</h3>
-                <p className="mt-2 line-clamp-2 min-h-[3.25em] max-w-[58ch] text-sm leading-relaxed text-muted">{project.summary}</p>
+                <Eyebrow className="line-clamp-1 min-h-[1.5em] text-muted"><span data-ai-translate>{project.name}</span></Eyebrow>
+                <h3 data-ai-translate className="mt-2 line-clamp-2 min-h-[2.5em] max-w-[34ch] text-lg leading-tight md:text-xl">{project.tagline}</h3>
+                <p data-ai-translate className="mt-2 line-clamp-2 min-h-[3.25em] max-w-[58ch] text-sm leading-relaxed text-muted">{project.summary}</p>
 
                 <div className="mt-3 flex min-h-6 flex-nowrap items-center gap-3">
                   <span className="inline-flex min-h-6 items-center bg-wine px-2 text-[10px] font-medium uppercase tracking-[0.12em] text-white">
-                    {project.status}
+                    <span data-ai-translate>{project.status}</span>
                   </span>
                   <p className="min-w-0 flex-1 truncate text-xs leading-relaxed text-muted">
-                    {[project.neighborhood, project.city].filter(Boolean).join(' · ')}
+                    <span data-ai-translate>{[project.neighborhood, project.city].filter(Boolean).join(' · ')}</span>
                   </p>
                 </div>
                 <dl className="mt-3 flex min-h-10 flex-wrap content-start gap-x-6 gap-y-2 border-t border-ink/15 pt-3 text-xs">
                   {project.bedrooms && (
                     <div className="flex gap-1.5">
-                      <dt className="text-muted">Tipologia</dt>
+                      <dt className="text-muted">{t('unitType')}</dt>
                       <dd>{project.bedrooms}</dd>
                     </div>
                   )}
@@ -139,7 +140,7 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
                   )}
                 </dl>
                 <div className="mt-4">
-                  <TextLink to={projectHref(project)}>Ver empreendimento</TextLink>
+                  <TextLink to={projectHref(project)}>{t('viewDevelopment')}</TextLink>
                 </div>
               </div>
             </article>

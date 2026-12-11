@@ -4,6 +4,7 @@ import { orderEmpreendimentos } from '@/content/orderEmpreendimentos'
 import { imageSrcSet, sanityImageUrl } from '@/components/ui/Photo'
 import { ImageHoverLink } from '@/components/ui/ImageHoverLink'
 import { useEmpreendimentos } from '@/features/empreendimentos/useEmpreendimentos'
+import { t } from '@/features/i18n'
 
 const INTERVAL = 4000
 
@@ -43,7 +44,7 @@ export function HeroCarousel({
   const slideOrder = slides.map(({ slug }) => slug).join('|')
   const current = slides[activeIndex]
   const imageSlides = compact
-    ? cover ? [{ slug: 'catalogo', name: title ?? 'Empreendimentos', cover, heroDesktop: undefined, heroMobile: undefined }] : slides.slice(0, 1)
+    ? cover ? [{ slug: 'catalogo', name: title ?? t('developments'), cover, heroDesktop: undefined, heroMobile: undefined }] : slides.slice(0, 1)
     : slides
 
   useEffect(() => {
@@ -59,8 +60,8 @@ export function HeroCarousel({
   return (
     <section
       data-home-hero={!compact ? '' : undefined}
-      aria-roledescription={compact ? undefined : 'carrossel'}
-      aria-label={compact ? title ?? 'Empreendimentos' : 'Empreendimentos em destaque'}
+      aria-roledescription={compact ? undefined : t('carousel')}
+      aria-label={compact ? title ?? t('developments') : t('homeHeroProjects')}
       aria-busy={pending}
       className="frame-x mx-auto max-w-[1600px] bg-page pb-0"
       onMouseEnter={() => setHovering(true)}
@@ -73,14 +74,14 @@ export function HeroCarousel({
           <div
             key={s.slug}
             role="group"
-            aria-roledescription="slide"
-            aria-label={`${i + 1} de ${imageSlides.length}: ${s.name}`}
+            aria-roledescription={t('slide')}
+            aria-label={`${i + 1} ${t('of')} ${imageSlides.length}: ${s.name}`}
             aria-hidden={pending || unavailable || i !== activeIndex}
             className={`absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none ${i === activeIndex && !pending && !unavailable ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
           >
             <picture className="absolute inset-0 block h-full w-full">
               {s.heroMobile && <source media="(max-width: 767px) and (orientation: portrait)" srcSet={imageSrcSet(s.heroMobile.src) ?? s.heroMobile.src} sizes="100vw" />}
-              <img src={sanityImageUrl((s.heroDesktop ?? s.cover).src, 1600)} srcSet={imageSrcSet((s.heroDesktop ?? s.cover).src)} sizes="100vw" alt={(s.heroDesktop ?? s.cover).alt} className={`h-full w-full object-cover ${compact ? 'brightness-[.72]' : ''}`} loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" onLoad={i === 0 ? () => setLoadedHero(s.slug) : undefined} onError={i === 0 ? () => setFailedHero(s.slug) : undefined} />
+              <img data-ai-translate src={sanityImageUrl((s.heroDesktop ?? s.cover).src, 1600)} srcSet={imageSrcSet((s.heroDesktop ?? s.cover).src)} sizes="100vw" alt={(s.heroDesktop ?? s.cover).alt} className={`h-full w-full object-cover ${compact ? 'brightness-[.72]' : ''}`} loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" onLoad={i === 0 ? () => setLoadedHero(s.slug) : undefined} onError={i === 0 ? () => setFailedHero(s.slug) : undefined} />
             </picture>
           </div>
         ))}
@@ -91,10 +92,10 @@ export function HeroCarousel({
             <ImageHoverLink
               key={current.slug}
               to={projectHref(current)}
-              ariaLabel={`Ver mais sobre ${current.name}`}
+              ariaLabel={`${t('viewMoreAbout')} ${current.name}`}
               className="h-full w-full focus-visible:-outline-offset-4"
             >
-              <span className="sr-only">Ver mais sobre {current.name}</span>
+              <span className="sr-only">{t('viewMoreAbout')} {current.name}</span>
             </ImageHoverLink>
           </div>
         )}
@@ -111,7 +112,7 @@ export function HeroCarousel({
                     onClick={() => setActive(i)}
                     className={`min-h-11 cursor-pointer border-b py-1 text-[10px] uppercase tracking-[0.12em] text-white transition-opacity md:py-2 md:text-sm md:tracking-[0.16em] ${i === activeIndex ? 'border-white opacity-100' : 'border-transparent opacity-85 hover:opacity-100 focus-visible:opacity-100 md:opacity-30 md:hover:opacity-70 md:focus-visible:opacity-100'}`}
                   >
-                    {s.name}
+                    <span data-ai-translate>{s.name}</span>
                   </button>
                 </li>
               ))}
@@ -120,20 +121,20 @@ export function HeroCarousel({
 
           {(compact || pending || unavailable) && <div className="max-w-md" aria-live={autoplay ? 'off' : 'polite'}>
             {pending ? (
-              <div role="status" aria-label="Carregando empreendimentos">
-                <p className="mb-5 text-xs uppercase tracking-[0.16em] text-white/70">Empreendimentos Tecvale</p>
+              <div role="status" aria-label={t('loadingProjects')}>
+                <p className="mb-5 text-xs uppercase tracking-[0.16em] text-white/70">{t('portfolioTitle')}</p>
                 <div aria-hidden="true" className="space-y-4">
                   <div className="h-10 w-52 bg-white/15 motion-safe:animate-pulse md:h-16 md:w-80" />
                   <div className="h-3 w-64 max-w-full bg-white/10 motion-safe:animate-pulse" />
                   <div className="h-3 w-44 bg-white/10 motion-safe:animate-pulse" />
                 </div>
-                <span className="sr-only">Carregando o banner atual...</span>
+                <span className="sr-only">{t('loadingBanner')}</span>
               </div>
             ) : (
               <>
-                <h1 className="text-3xl md:text-6xl">{unavailable ? 'Empreendimentos Tecvale' : title ?? current?.name ?? 'Empreendimentos Tecvale'}</h1>
+                <h1 data-ai-translate={!compact && !unavailable && !title && current ? '' : undefined} className="text-3xl md:text-6xl">{unavailable ? t('portfolioTitle') : title ?? current?.name ?? t('portfolioTitle')}</h1>
                 <p className="mt-2 line-clamp-2 text-xs leading-snug text-white/90 md:mt-3 md:line-clamp-none md:text-base md:leading-relaxed">
-                  {unavailable ? 'Não foi possível carregar os empreendimentos. Tente atualizar a página.' : description ?? current?.summary ?? 'Conheça os empreendimentos da Tecvale.'}
+                  <span data-ai-translate={!compact && !unavailable && !description && current ? '' : undefined}>{unavailable ? t('projectsUnavailable') : description ?? current?.summary ?? t('learnAboutProjects')}</span>
                 </p>
               </>
             )}

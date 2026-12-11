@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Eyebrow } from '@/components/ui/Eyebrow'
+import { t } from '@/features/i18n'
 
 const instagramUrl = 'https://www.instagram.com/tecvaleconstrutora/'
 const curatorScriptUrl = 'https://cdn.curator.io/published/3539dab1-8d08-4f63-9b6a-c15b4f9640f4.js'
@@ -69,7 +70,7 @@ export function InstagramSection() {
         <div className="grid items-end gap-8 border-t border-ink/15 pt-8 md:grid-cols-12 md:gap-12 md:pt-10">
           <div className="md:col-span-8">
             <Eyebrow>Instagram · @tecvaleconstrutora</Eyebrow>
-            <h2 className="mt-4 max-w-3xl text-3xl md:text-5xl">Acompanhe de perto o que estamos construindo.</h2>
+            <h2 className="mt-4 max-w-3xl text-3xl md:text-5xl">{t('followInstagram')}</h2>
           </div>
           <a
             href={instagramUrl}
@@ -77,7 +78,7 @@ export function InstagramSection() {
             rel="noopener noreferrer"
             className="inline-flex w-fit items-center gap-3 text-sm text-wine transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wine md:col-span-4 md:justify-self-end"
           >
-            Ver perfil no Instagram
+            {t('viewInstagram')}
             <span aria-hidden="true">↗</span>
           </a>
         </div>

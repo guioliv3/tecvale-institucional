@@ -1,5 +1,6 @@
 import { useLocation } from 'react-router'
 import { useEmpreendimentos } from '@/features/empreendimentos/useEmpreendimentos'
+import { t } from '@/features/i18n'
 import { office } from '@/content/site'
 import { PageSectionNav } from '@/components/ui/PageSectionNav'
 import { ContactForm } from './ContactForm'
@@ -31,9 +32,9 @@ export function Contato() {
   return (
     <div className="frame-x mx-auto max-w-[1600px] pb-24 pt-12 md:pb-36 md:pt-20">
       <header className="max-w-4xl pb-12 md:pb-16">
-        <h1 className="text-4xl leading-tight md:text-6xl">Fale com a Tecvale.</h1>
+        <h1 className="text-4xl leading-tight md:text-6xl">{t('contactHeroTitle')}</h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
-          Escolha o assunto da sua mensagem ou fale diretamente com a equipe responsável.
+          {t('contactIntro')}
         </p>
       </header>
 
@@ -45,9 +46,9 @@ export function Contato() {
         <div className="min-w-0">
           <div className="grid gap-14 xl:grid-cols-12 xl:gap-12">
             <section id="mensagem" data-reveal aria-labelledby="mensagem-title" className="scroll-mt-28 xl:col-span-7">
-              <h2 id="mensagem-title" className="text-2xl md:text-3xl">Envie uma mensagem</h2>
+          <h2 id="mensagem-title" className="text-2xl md:text-3xl">{t('sendUsMessage')}</h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
-                O assunto escolhido ajuda a encaminhar sua solicitação para a equipe certa.
+                {t('contactFormHelp')}
               </p>
               <div className="mt-8">
                 <ContactForm key={projeto?.slug ?? 'geral'} projeto={projeto} />
@@ -55,12 +56,12 @@ export function Contato() {
             </section>
 
             <section id="contato-direto" data-reveal aria-labelledby="contato-direto-title" className="scroll-mt-28 xl:col-span-4 xl:col-start-9">
-              <h2 id="contato-direto-title" className="text-2xl md:text-3xl">Contato direto</h2>
+              <h2 id="contato-direto-title" className="text-2xl md:text-3xl">{t('directContact')}</h2>
               <dl className="mt-5 divide-y divide-ink/15 border-y border-ink/15">
                 <div className="flex gap-3 py-4">
                   <ContactIcon type="phone" />
                   <div>
-                    <dt className="text-xs uppercase tracking-[0.12em] text-muted">Relacionamento com clientes</dt>
+                    <dt className="text-xs uppercase tracking-[0.12em] text-muted">{t('customerRelations')}</dt>
                     <dd className="mt-1.5 text-sm"><a href={`tel:${office.customerServicePhoneHref}`} className="inline-flex min-h-11 items-center transition-colors hover:text-wine">{office.customerServicePhone}</a></dd>
                   </div>
                 </div>
@@ -74,7 +75,7 @@ export function Contato() {
                 <div className="flex gap-3 py-4">
                   <ContactIcon type="chat" />
                   <div>
-                    <dt className="text-xs uppercase tracking-[0.12em] text-muted">WhatsApp de vendas</dt>
+                    <dt className="text-xs uppercase tracking-[0.12em] text-muted">{t('salesWhatsApp')}</dt>
                     <dd className="mt-1.5 text-sm"><a href={office.whatsappHref} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center transition-colors hover:text-wine">{office.whatsapp}</a></dd>
                   </div>
                 </div>
@@ -88,12 +89,12 @@ export function Contato() {
                 <div className="flex gap-3">
                   <ContactIcon type="pin" />
                   <div>
-                    <h2 id="localizacao-title" className="text-2xl md:text-3xl">Nosso escritório</h2>
+                    <h2 id="localizacao-title" className="text-2xl md:text-3xl">{t('ourOffice')}</h2>
                     <address className="mt-4 text-sm leading-relaxed text-muted not-italic">
                       {office.address}<br />{office.city}
                     </address>
                     <a href={office.mapHref} target="_blank" rel="noreferrer" className="mt-5 inline-flex min-h-11 cursor-pointer items-center gap-2 border-b border-ink/40 text-xs transition-colors hover:border-wine hover:text-wine">
-                      Ver rota no Google Maps
+                      {t('getDirections')}
                       <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" className="size-3.5"><path d="M4 12 12 4M5 4h7v7" /></svg>
                     </a>
                   </div>
@@ -101,7 +102,7 @@ export function Contato() {
               </div>
               <div className="xl:col-span-8">
                 <iframe
-                  title="Localização do escritório da Tecvale no Hyde Park, em São José dos Campos"
+                  title={t('officeMapTitle')}
                   src={office.mapEmbed}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -114,31 +115,31 @@ export function Contato() {
           <section id="faq" data-reveal aria-labelledby="faq-title" className="scroll-mt-28 mt-20 border-t border-ink/15 pt-8 md:mt-32 md:pt-10">
             <div className="grid gap-8 xl:grid-cols-12 xl:gap-12">
               <div className="xl:col-span-4">
-                <h2 id="faq-title" className="text-3xl md:text-4xl">Dúvidas frequentes</h2>
+                <h2 id="faq-title" className="text-3xl md:text-4xl">{t('faq')}</h2>
                 <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-                  Respostas sobre o formulário, o atendimento e o escritório da Tecvale.
+                  {t('faqIntro')}
                 </p>
               </div>
               <div className="xl:col-span-8">
                 {[
                   {
-                    question: 'Que tipo de assunto posso enviar pelo formulário?',
-                    answer: 'Você pode falar com a equipe em geral, pedir informações sobre empreendimentos ou tratar de um assunto relacionado a clientes. Selecione a opção que melhor descreve sua solicitação.',
+                    question: t('faqQuestion1'),
+                    answer: t('faqAnswer1'),
                   },
                   {
-                    question: 'Como peço informações sobre um empreendimento?',
-                    answer: 'Escolha “Interesse em empreendimentos” no formulário. Você pode indicar o projeto de interesse, se já tiver um em mente; essa informação é opcional.',
+                    question: t('faqQuestion2'),
+                    answer: t('faqAnswer2'),
                   },
                   {
-                    question: 'Já sou cliente. Como entro em contato?',
-                    answer: <>Selecione “Relacionamento com clientes” no formulário ou ligue para o canal de atendimento a clientes pelo <a className="underline underline-offset-4" href={`tel:${office.customerServicePhoneHref}`}>{office.customerServicePhone}</a>.</>,
+                    question: t('faqQuestion3'),
+                    answer: <>{t('faqAnswer3')} <a className="underline underline-offset-4" href={`tel:${office.customerServicePhoneHref}`}>{office.customerServicePhone}</a>.</>,
                   },
                   {
-                    question: 'A mensagem é enviada diretamente pelo site?',
-                    answer: 'Sim. Ao enviar, seus dados são encaminhados com segurança à equipe Tecvale para atendimento.',
+                    question: t('faqQuestion4'),
+                    answer: t('faqAnswer4'),
                   },
                   {
-                    question: 'Onde fica o escritório da Tecvale?',
+                    question: t('faqQuestion5'),
                     answer: `${office.address}, ${office.city}.`,
                   },
                 ].map(({ question, answer }) => (

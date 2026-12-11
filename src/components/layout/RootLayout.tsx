@@ -8,35 +8,16 @@ import { office } from "@/content/site";
 import { translatePage } from "@/features/i18n/translatePage";
 import { ProjectDetailLoading } from "@/features/empreendimentos/ProjectDetailLoading";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { isEnglish, t } from "@/features/i18n";
 
 const siteUrl = "https://tecvaleconstrutora.com.br";
 
-const pageMetadata: Record<string, { title: string; description: string }> = {
-  "/": {
-    title: "Tecvale Construtora e Incorporadora | Vale do Paraíba",
-    description:
-      "Conheça os empreendimentos da Tecvale em Jacareí e São José dos Campos e fale com nossa equipe.",
-  },
-  "/empreendimentos": {
-    title: "Empreendimentos | Tecvale Construtora",
-    description:
-      "Explore os empreendimentos da Tecvale em obras e entregues, com localização, tipologia, área e etapa.",
-  },
-  "/sobre": {
-    title: "Sobre a Tecvale | Construtora e Incorporadora",
-    description:
-      "Conheça a história da Tecvale, seus valores e compromissos com qualidade nos empreendimentos em Jacareí e São José dos Campos.",
-  },
-  "/contato": {
-    title: "Contato | Tecvale",
-    description:
-      "Fale com a Tecvale por telefone, e-mail, WhatsApp ou formulário e encontre o escritório em São José dos Campos.",
-  },
-  "/politica-de-privacidade": {
-    title: "Política de privacidade | Tecvale",
-    description:
-      "Saiba como a Tecvale trata os dados pessoais usados no site, no formulário de contato e nos serviços externos incorporados.",
-  },
+const metadataKeys: Record<string, ["homeTitle" | "catalogTitle" | "aboutTitle" | "contactTitle" | "privacyTitle", "homeDescription" | "catalogDescription" | "aboutDescription" | "contactDescription" | "privacyDescription"]> = {
+  "/": ["homeTitle", "homeDescription"],
+  "/empreendimentos": ["catalogTitle", "catalogDescription"],
+  "/sobre": ["aboutTitle", "aboutDescription"],
+  "/contato": ["contactTitle", "contactDescription"],
+  "/politica-de-privacidade": ["privacyTitle", "privacyDescription"],
 };
 
 export function RootLayout() {
@@ -44,7 +25,7 @@ export function RootLayout() {
   const navigation = useNavigation();
   const loadingProjectRoute = navigation.state === "loading"
     && /\/empreendimentos\/[^/]+\/?$/.test(navigation.location?.pathname ?? "");
-  const english = window.location.pathname === "/en" || window.location.pathname.startsWith("/en/");
+  const english = isEnglish();
   const { projects, loading: projectsLoading } = useEmpreendimentos(english || pathname.startsWith("/empreendimentos/"));
   useEffect(() => {
     document.documentElement.lang = english ? "en" : "pt-BR";
@@ -66,12 +47,12 @@ export function RootLayout() {
       : undefined;
     const metadata = project
       ? { title: `${project.name} | Tecvale`, description: project.summary }
-      : (pageMetadata[pathname] ?? {
-          title: "Página não encontrada | Tecvale",
-          description: "A página solicitada não foi encontrada.",
-        });
+      : metadataKeys[pathname]
+        ? { title: t(metadataKeys[pathname][0]), description: t(metadataKeys[pathname][1]) }
+        : { title: t("notFoundTitle"), description: t("notFoundDescription") };
 
     document.title = metadata.title;
+    document.querySelector('title')?.toggleAttribute('data-ai-translate', Boolean(project));
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute("content", metadata.description);
@@ -83,6 +64,9 @@ export function RootLayout() {
     document
       .querySelector('meta[name="twitter:description"]')
       ?.setAttribute("content", metadata.description);
+    document.querySelectorAll('meta[name="description"], meta[property="og:title"], meta[property="og:description"], meta[name="twitter:title"], meta[name="twitter:description"]').forEach((meta) => {
+      meta.toggleAttribute('data-ai-translate', Boolean(project));
+    });
     const socialImageUrl = new URL(project?.cover.src ?? "/images/transition-region.webp", siteUrl).href;
     const socialImageAlt =
       project?.cover.alt ?? "Perspectiva do Ares Aquarius e da região ao entardecer";
@@ -95,7 +79,7 @@ export function RootLayout() {
       .querySelector('meta[name="twitter:image:alt"]')
       ?.setAttribute("content", socialImageAlt);
 
-    const knownPage = Boolean(project || pageMetadata[pathname]);
+    const knownPage = Boolean(project || metadataKeys[pathname]);
     const canonicalUrl = new URL(pathname, siteUrl).href;
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", canonicalUrl);
     document.querySelector('meta[property="og:url"]')?.setAttribute("content", canonicalUrl);
@@ -136,7 +120,7 @@ export function RootLayout() {
         href="#conteudo"
         className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:bg-white focus:px-4 focus:py-2"
       >
-        Ir para o conteúdo
+        {t("skipToContent")}
       </a>
       <Header />
       <main id="conteudo">

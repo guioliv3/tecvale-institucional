@@ -1,5 +1,15 @@
 import { Link } from 'react-router'
 import { nav, office, socialLinks } from '@/content/site'
+import { t } from '@/features/i18n'
+
+const navLabels: Record<string, 'home' | 'developments' | 'about' | 'contact' | 'faq' | 'privacy'> = {
+  '/': 'home',
+  '/empreendimentos': 'developments',
+  '/sobre': 'about',
+  '/contato': 'contact',
+  '/contato#faq': 'faq',
+  '/politica-de-privacidade': 'privacy',
+}
 
 function SocialIcon({ name }: { name: string }) {
   if (name === 'Instagram') {
@@ -31,26 +41,26 @@ export function Footer() {
               <img src="/images/logo-tecvale-vermelho.svg" alt="Tecvale" className="w-36 md:w-40" />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink/80">
-              Construtora e incorporadora em São José dos Campos.
+              {t('companyDescription')}
             </p>
-            <p className="mt-3 max-w-xs text-xs leading-relaxed text-muted">Razão social: Tecvale Construtora e Incorporadora Ltda.</p>
+            <p className="mt-3 max-w-xs text-xs leading-relaxed text-muted">{t('legalName')} Tecvale Construtora e Incorporadora Ltda.</p>
             <p className="mt-1 max-w-xs text-xs leading-relaxed text-muted">CNPJ: 15.479.721/0001-01</p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">{office.address}<br />{office.city}</p>
           </div>
 
-          <nav aria-label="Navegação do rodapé" className="flex flex-col items-center md:items-start xl:col-span-2 xl:col-start-5">
-            <h3 className="text-[10px] uppercase tracking-[0.16em] text-muted">Navegação</h3>
+          <nav aria-label={t('footerNavigation')} className="flex flex-col items-center md:items-start xl:col-span-2 xl:col-start-5">
+            <h3 className="text-[10px] uppercase tracking-[0.16em] text-muted">{t('footerNavigation')}</h3>
             <ul className="mt-4 flex flex-col items-center space-y-2.5 text-sm md:items-start">
               {nav.map((item) => (
                 <li key={item.to}>
-                  <Link className="inline-flex min-h-11 items-center text-ink/80 transition-colors hover:text-wine" to={item.to}>{item.label}</Link>
+                  <Link className="inline-flex min-h-11 items-center text-ink/80 transition-colors hover:text-wine" to={item.to}>{navLabels[item.to] ? t(navLabels[item.to]) : item.label}</Link>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <nav aria-label="Redes sociais" className="flex flex-col items-center md:items-start xl:col-span-2 xl:col-start-7">
-            <h3 className="text-[10px] uppercase tracking-[0.16em] text-muted">Redes sociais</h3>
+          <nav aria-label={t('socialMedia')} className="flex flex-col items-center md:items-start xl:col-span-2 xl:col-start-7">
+            <h3 className="text-[10px] uppercase tracking-[0.16em] text-muted">{t('socialMedia')}</h3>
             <ul className="mt-4 flex flex-col items-center space-y-2.5 text-sm md:items-start">
               {socialLinks.map((social) => (
                 <li key={social.label}>
@@ -64,12 +74,12 @@ export function Footer() {
           </nav>
 
           <address className="flex flex-col items-center not-italic md:items-start xl:col-span-3 xl:col-start-10">
-            <h3 className="text-[10px] uppercase tracking-[0.16em] text-muted">Contato</h3>
+            <h3 className="text-[10px] uppercase tracking-[0.16em] text-muted">{t('contact')}</h3>
             <ul className="mt-4 flex flex-col items-center space-y-2.5 text-sm md:items-start">
               <li><a className="inline-flex min-h-11 min-w-0 items-center gap-2.5 text-ink/80 transition-colors hover:text-wine" href={`mailto:${office.email}`}><ContactIcon type="email" />{office.email}</a></li>
               <li><a className="inline-flex min-h-11 items-center gap-2.5 text-ink/80 transition-colors hover:text-wine" href={office.whatsappHref} target="_blank" rel="noreferrer"><ContactIcon type="whatsapp" />WhatsApp {office.whatsapp}</a></li>
-              <li><Link className="inline-flex min-h-11 items-center text-[10px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-wine" to="/contato#faq">F.A.Q. Clientes</Link></li>
-              <li><a className="inline-flex min-h-11 items-center gap-2.5 text-ink/80 transition-colors hover:text-wine" href={`tel:${office.customerServicePhoneHref}`}><ContactIcon type="phone" />Relacionamento com clientes {office.customerServicePhone}</a></li>
+              <li><Link className="inline-flex min-h-11 items-center text-[10px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-wine" to="/contato#faq">{t('customerFaq')}</Link></li>
+              <li><a className="inline-flex min-h-11 items-center gap-2.5 text-ink/80 transition-colors hover:text-wine" href={`tel:${office.customerServicePhoneHref}`}><ContactIcon type="phone" />{t('customerRelations')} {office.customerServicePhone}</a></li>
             </ul>
           </address>
         </div>
@@ -80,7 +90,7 @@ export function Footer() {
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="inline-flex min-h-11 cursor-pointer items-center gap-2 px-2 text-xs text-muted transition-colors hover:text-wine focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wine"
           >
-            Voltar para o topo
+            {t('backToTop')}
             <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" className="size-4">
               <path d="M8 13V3M4 7l4-4 4 4" />
             </svg>

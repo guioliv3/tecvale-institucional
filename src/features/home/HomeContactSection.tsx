@@ -1,5 +1,6 @@
 import { office } from '@/content/site'
 import { ContactForm } from '@/features/contato/ContactForm'
+import { t } from '@/features/i18n'
 
 export function HomeContactSection() {
   return (
@@ -7,7 +8,7 @@ export function HomeContactSection() {
       <div className="mx-auto grid min-h-[min(720px,calc(100svh-7rem))] max-w-[1600px] gap-10 bg-wine p-6 text-white sm:p-8 lg:grid-cols-2 lg:items-center md:gap-12 md:p-12 lg:p-16">
         <div>
           <h2 id="home-contact-title" className="max-w-lg text-3xl leading-tight md:text-5xl">
-            Vamos conversar sobre o seu próximo endereço?
+            {t('nextAddress')}
           </h2>
           <address className="mt-5 max-w-md not-italic text-sm leading-relaxed text-white/85">
             {office.address}<br />{office.city}
@@ -18,10 +19,10 @@ export function HomeContactSection() {
             rel="noreferrer"
             className="mt-3 inline-flex min-h-11 items-center text-sm underline decoration-white/60 underline-offset-4 hover:decoration-white focus-visible:outline-white"
           >
-            Abrir no Google Maps
+            {t('openGoogleMaps')}
           </a>
           <iframe
-            title="Mapa do escritório da Tecvale em São José dos Campos"
+            title={t('homeOfficeMapTitle')}
             src={office.mapEmbed}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
@@ -30,7 +31,7 @@ export function HomeContactSection() {
         </div>
 
         <div className="min-w-0">
-          <p className="mb-5 text-sm leading-relaxed text-white/85">Deixe seus dados e conte como podemos ajudar.</p>
+          <p className="mb-5 text-sm leading-relaxed text-white/85">{t('leaveDetails')}</p>
           <ContactForm quick />
         </div>
       </div>

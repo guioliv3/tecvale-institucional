@@ -19,10 +19,10 @@ export function imageSrcSet(src: string) {
 }
 
 /** Imagem com recorte fixo e etiqueta de provisório. */
-export function Photo({ photo, className = '', imageClassName = '', tag = true, eager = false, sizes = '100vw' }: { photo: PhotoData; className?: string; imageClassName?: string; tag?: boolean; eager?: boolean; sizes?: string }) {
+export function Photo({ photo, className = '', imageClassName = '', tag = true, eager = false, sizes = '100vw', translateAlt = false }: { photo: PhotoData; className?: string; imageClassName?: string; tag?: boolean; eager?: boolean; sizes?: string; translateAlt?: boolean }) {
   return (
     <div className={`relative overflow-hidden bg-surface ${className}`}>
-      <img src={sanityImageUrl(photo.src, 1200)} srcSet={imageSrcSet(photo.src)} sizes={sizes} alt={photo.alt} draggable={false} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" className={`h-full w-full object-cover ${imageClassName}`} />
+      <img data-ai-translate={translateAlt ? '' : undefined} src={sanityImageUrl(photo.src, 1200)} srcSet={imageSrcSet(photo.src)} sizes={sizes} alt={photo.alt} draggable={false} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" className={`h-full w-full object-cover ${imageClassName}`} />
       {tag && <ProvisionalTag className="absolute left-3 top-3" />}
     </div>
   )
