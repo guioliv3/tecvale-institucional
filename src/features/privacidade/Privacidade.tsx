@@ -1,5 +1,7 @@
 import { office } from '@/content/site'
 import { PageSectionNav } from '@/components/ui/PageSectionNav'
+import { hasTrackingConfigured, openCookiePreferences } from '@/components/layout/TrackingConsent'
+import { t } from '@/features/i18n'
 
 const sections = [
   { id: 'dados-coletados', label: 'Dados coletados' },
@@ -72,10 +74,11 @@ export function Privacidade() {
 
           <section id="cookies" aria-labelledby="cookies-title" className="scroll-mt-28 border-t border-ink/15 py-12 md:py-16">
             <h2 id="cookies-title" className="text-2xl md:text-4xl">5. Cookies e tecnologias de rastreamento</h2>
-            <p className={bodyClass}>O site pode utilizar recursos técnicos necessários ao seu funcionamento. No momento, o código do site não carrega Google Analytics nem Meta Pixel. O feed de redes sociais é incorporado por meio da Elfsight e do Curator; esses serviços podem utilizar tecnologias próprias e tratar dados técnicos de acesso conforme suas políticas.</p>
+            <p className={bodyClass}>O site pode utilizar recursos técnicos necessários ao seu funcionamento. Google Analytics e Meta Pixel estão preparados, mas só serão ativados quando configurados e após o consentimento para a categoria correspondente. O feed de redes sociais é incorporado por meio da Elfsight e do Curator; esses serviços podem utilizar tecnologias próprias e tratar dados técnicos de acesso conforme suas políticas.</p>
             <ul className="mt-5 max-w-3xl list-disc space-y-3 pl-5 text-base leading-relaxed text-muted">
               <li><span className="text-ink">Cookies essenciais:</span> necessários para o funcionamento básico do site.</li>
             </ul>
+            {hasTrackingConfigured() && <button type="button" onClick={openCookiePreferences} className="mt-5 text-left text-sm text-ink underline decoration-ink/30 underline-offset-4 hover:text-wine">{t('cookiePreferences')}</button>}
             <p className={bodyClass}>As configurações do navegador permitem bloquear ou remover cookies, mas isso pode afetar alguns recursos do site ou de conteúdos externos.</p>
           </section>
 

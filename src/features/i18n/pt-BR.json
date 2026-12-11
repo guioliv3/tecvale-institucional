@@ -175,5 +175,16 @@
   "faqQuestion4": "A mensagem é enviada diretamente pelo site?",
   "faqAnswer4": "Sim. Ao enviar, seus dados são encaminhados com segurança à equipe Tecvale para atendimento.",
   "faqQuestion5": "Onde fica o escritório da Tecvale?",
-  "skipDynamicTranslation": ""
+  "skipDynamicTranslation": "",
+  "cookieConsentTitle": "Suas escolhas de privacidade",
+  "cookieConsentDescription": "As ferramentas opcionais de análise e marketing só serão executadas se você permitir. Você pode alterar sua escolha depois na política de privacidade.",
+  "analyticsCookies": "Análise de uso",
+  "analyticsCookiesDescription": "Ajuda a entender como o site é utilizado.",
+  "marketingCookies": "Marketing",
+  "marketingCookiesDescription": "Permite ao Meta Pixel medir atividades de publicidade.",
+  "acceptAllCookies": "Aceitar todos",
+  "rejectOptionalCookies": "Rejeitar opcionais",
+  "customizeCookies": "Personalizar",
+  "saveCookiePreferences": "Salvar preferências",
+  "cookiePreferences": "Preferências de cookies"
 }

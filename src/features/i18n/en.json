@@ -175,5 +175,16 @@
   "faqQuestion4": "Is my message sent directly through the website?",
   "faqAnswer4": "Yes. When you submit the form, your details are securely sent to the Tecvale team for follow-up.",
   "faqQuestion5": "Where is Tecvale’s office?",
-  "skipDynamicTranslation": ""
+  "skipDynamicTranslation": "",
+  "cookieConsentTitle": "Your privacy choices",
+  "cookieConsentDescription": "Optional analytics and marketing tools will only run if you allow them. You can change your choice later in the privacy policy.",
+  "analyticsCookies": "Analytics",
+  "analyticsCookiesDescription": "Helps us understand how the site is used.",
+  "marketingCookies": "Marketing",
+  "marketingCookiesDescription": "Allows Meta Pixel to measure advertising activity.",
+  "acceptAllCookies": "Accept all",
+  "rejectOptionalCookies": "Reject optional",
+  "customizeCookies": "Customize",
+  "saveCookiePreferences": "Save preferences",
+  "cookiePreferences": "Cookie preferences"
 }

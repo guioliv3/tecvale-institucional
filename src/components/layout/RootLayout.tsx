@@ -9,6 +9,7 @@ import { translatePage } from "@/features/i18n/translatePage";
 import { ProjectDetailLoading } from "@/features/empreendimentos/ProjectDetailLoading";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { isEnglish, t } from "@/features/i18n";
+import { TrackingConsent } from "./TrackingConsent";
 
 const siteUrl = "https://tecvaleconstrutora.com.br";
 
@@ -129,6 +130,7 @@ export function RootLayout() {
       <ScrollReveal />
       <Footer />
       <FloatingWhatsApp />
+      <TrackingConsent />
     </>
   );
 }
