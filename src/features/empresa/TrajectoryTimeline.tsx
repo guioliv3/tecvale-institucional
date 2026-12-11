@@ -33,6 +33,12 @@ const milestones = [
     image: "noah-residence.jpg",
   },
   {
+    year: "2026",
+    detail: "Dezembro",
+    name: "ARES Aquarius (lançamento)",
+    image: "ares-fachada.webp",
+  },
+  {
     year: "2027",
     detail: "Previsão: março de 2027",
     name: "Neori Jardim Aquarius",

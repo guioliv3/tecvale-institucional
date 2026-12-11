@@ -236,6 +236,9 @@ export function Sobre() {
                 relações com clientes, fornecedores e colaboradores. Na prática, ela se traduz em
                 melhoria contínua, responsabilidade e atenção às exigências aplicáveis.
               </p>
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
+                A Tecvale é membro da Aconvap, Associação das Construtoras do Vale do Paraíba.
+              </p>
               <div className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-3">
                 {[
                   {
