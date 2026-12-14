@@ -23,29 +23,42 @@ const milestones = [
     year: "2021",
     detail: "Agosto",
     name: "Green Life Villa Branca",
-    image: "green-life-interior-option.jpg",
+    image: "green-life-fachada.webp",
   },
   { year: "2023", detail: "Outubro", name: "Believe Residence", image: "believe-residence.jpg" },
   {
     year: "2026",
     detail: "Novembro",
     name: "Noah Residence, entregue no prazo",
-    image: "noah-residence.jpg",
-  },
-  {
-    year: "2026",
-    detail: "Dezembro",
-    name: "ARES Aquarius (lançamento)",
-    image: "ares-fachada.webp",
+    image: "noah-fachada.webp",
   },
   {
     year: "2027",
-    detail: "Previsão: março de 2027",
+    detail: "Entrega prevista: março",
     name: "Neori Jardim Aquarius",
-    image: "neori-interior-option.jpg",
+    image: "neori-fachada.webp",
+  },
+  {
+    year: "2030",
+    detail: "Entrega prevista: março de 2030",
+    name: "ARES Aquarius",
+    image: "ares-fachada.webp",
     current: true,
   },
 ];
+
+const imageAspectClasses: Record<string, string> = {
+  "mirante-do-vale.png": "aspect-[3/2]",
+  "condominio-mirante-do-vale.png": "aspect-[3/2]",
+  "residencial-johanna.jpg": "aspect-[4/3]",
+  "maison-soraya.jpg": "aspect-[10/7]",
+  "antonio-de-vimioso.jpg": "aspect-[9/16]",
+  "green-life-fachada.webp": "aspect-[4/3]",
+  "believe-residence.jpg": "aspect-[5/8]",
+  "noah-fachada.webp": "aspect-[10/7]",
+  "neori-fachada.webp": "aspect-[3/4]",
+  "ares-fachada.webp": "aspect-[4/5]",
+};
 
 export function TrajectoryTimeline() {
   const timeline = useRef<HTMLDivElement>(null);
@@ -140,9 +153,10 @@ export function TrajectoryTimeline() {
                       <Photo
                         photo={{
                           src: img(milestone.image),
-                          alt: `${milestone.name}, imagem oficial da Tecvale`,
+                          alt: `Fachada de ${milestone.name}`,
                         }}
-                        className="aspect-[16/10]"
+                        className={imageAspectClasses[milestone.image] ?? "aspect-[16/10]"}
+                        fit="contain"
                         tag={false}
                       />
                     </ImageHoverLink>
@@ -169,9 +183,10 @@ export function TrajectoryTimeline() {
                       <Photo
                         photo={{
                           src: img(milestone.image),
-                          alt: `${milestone.name}, imagem oficial da Tecvale`,
+                          alt: `Fachada de ${milestone.name}`,
                         }}
-                        className="aspect-[16/10]"
+                        className={imageAspectClasses[milestone.image] ?? "aspect-[16/10]"}
+                        fit="contain"
                         tag={false}
                       />
                     </ImageHoverLink>

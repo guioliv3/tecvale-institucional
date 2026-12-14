@@ -20,6 +20,7 @@ const fieldCls = (err?: string, quick = false) => quick
 
 export function ContactForm({ projeto, quick = false }: { projeto?: Empreendimento; quick?: boolean }) {
   const { projects: portfolio } = useEmpreendimentos()
+  const contactProjects = portfolio.filter(({ slug }) => ['noah', 'neori-jardim-aquarius', 'ares-aquarius'].includes(slug))
   const [values, setValues] = useState(empty)
   const [errors, setErrors] = useState<ContactErrors>({})
   const [intent, setIntent] = useState<ContactIntent>(projeto ? 'empreendimentos' : 'geral')
@@ -146,7 +147,7 @@ export function ContactForm({ projeto, quick = false }: { projeto?: Empreendimen
             className={`${fieldCls()} cursor-pointer`}
           >
             <option value="">{t('selectDevelopment')}</option>
-            {portfolio.map((project) => (
+            {contactProjects.map((project) => (
               <option key={project.slug} value={project.slug}>{project.name}</option>
             ))}
           </select>

@@ -14,13 +14,13 @@ export const socialLinks = [
 ]
 
 export const office = {
-  address: 'Hyde Park, Avenida Cassiano Ricardo, 601, sala 148, Parque Residencial Aquarius',
+  address: 'Av. Cassiano Ricardo, 401, sala 804',
   city: 'São José dos Campos, SP',
   email: 'contato@tecvaleconstrutora.com.br',
   customerServicePhone: '(12) 97812-7819',
   customerServicePhoneHref: '+5512978127819',
   whatsapp: '12 98284-3482',
   whatsappHref: 'https://wa.me/5512982843482',
-  mapHref: 'https://www.google.com/maps/search/?api=1&query=Hyde+Park%2C+Avenida+Cassiano+Ricardo%2C+601%2C+sala+148%2C+Parque+Residencial+Aquarius%2C+S%C3%A3o+Jos%C3%A9+dos+Campos%2C+SP',
-  mapEmbed: 'https://maps.google.com/maps?q=Hyde%20Park%2C%20Avenida%20Cassiano%20Ricardo%2C%20601%2C%20sala%20148%2C%20Parque%20Residencial%20Aquarius%2C%20S%C3%A3o%20Jos%C3%A9%20dos%20Campos%2C%20SP&z=16&output=embed',
+  mapHref: 'https://www.google.com/maps/search/?api=1&query=Av.+Cassiano+Ricardo%2C+401%2C+sala+804%2C+S%C3%A3o+Jos%C3%A9+dos+Campos%2C+SP',
+  mapEmbed: 'https://maps.google.com/maps?q=Av.%20Cassiano%20Ricardo%2C%20401%2C%20sala%20804%2C%20S%C3%A3o%20Jos%C3%A9%20dos%20Campos%2C%20SP&z=16&output=embed',
 }
