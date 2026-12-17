@@ -10,6 +10,11 @@ const googleMapsUrl =
 
 const reviews = [
   {
+    author: "Maria Aparecida Ferreira Barcellos",
+    quote:
+      "Todo imóvel comprado na planta deixa a gente apreensiva em relação à entrega. Mas a TECVALE FOI IMPECÁVEL. Estou muito satisfeita com o apartamento e foi entregue o que prometeu. Estou satisfeita. Recomendo.",
+  },
+  {
     author: "Ana Letícia",
     quote: "Entrega no prazo e exatamente do jeito que prometeu.",
   },
@@ -88,7 +93,6 @@ export function GoogleReviewsCarousel() {
             </span>
             <Stars muted />
           </div>
-          <p className="mt-2 text-xs tracking-[0.08em] text-muted">77 avaliações no Google</p>
         </div>
         <a
           href={googleMapsUrl}

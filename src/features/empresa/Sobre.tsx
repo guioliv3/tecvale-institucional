@@ -327,7 +327,7 @@ export function Sobre() {
                   </h3>
                   <p className="mt-5 text-sm leading-relaxed text-muted">
                     A Tecvale apoia instituições que acolhem, cuidam e promovem saúde na região:
-                    Asilo Franciscano Santo Antônio, GACC Vale do Paraíba e Serviço de Hematologia e
+                    Asilo Franciscano Santo Antônio, Guri da Roça, ACEMT, GACC Vale do Paraíba e Serviço de Hematologia e
                     Hemoterapia de São José dos Campos.
                   </p>
                 </article>

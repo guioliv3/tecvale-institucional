@@ -195,5 +195,12 @@ export async function fetchEmpreendimentoDetalhe(slug: string): Promise<Empreend
   const fallback = portfolioEmpreendimentos.find((project) => project.slug === slug)
   if (!client) return fallback
   const record = await client.fetch<SanityProject | null>(detailQuery, { slug })
-  return record ? mapProject(record) ?? fallback : fallback
+  const project = record ? mapProject(record) ?? fallback : fallback
+  if (!project) return undefined
+  return {
+    ...project,
+    gallery: project.gallery.length > 0 ? project.gallery : fallback?.gallery ?? [],
+    featuresGallery: [...(project.featuresGallery ?? []), ...(fallback?.featuresGallery ?? [])]
+      .filter((photo, index, photos) => photos.findIndex((candidate) => candidate.src === photo.src) === index),
+  }
 }
