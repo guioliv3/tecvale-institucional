@@ -188,7 +188,7 @@ export function EmpreendimentoDetalhe({ projeto: p, portfolio }: { projeto: Empr
         <section aria-labelledby="empreendimento-titulo" className="on-dark relative hero-height overflow-hidden bg-ink text-white">
           <picture className="absolute inset-0 block h-full w-full">
             {p.heroMobile && <source media="(max-width: 767px) and (orientation: portrait)" srcSet={imageSrcSet(p.heroMobile.src) ?? p.heroMobile.src} sizes="100vw" />}
-            <img data-ai-translate src={sanityImageUrl(banner.src, 1600)} srcSet={imageSrcSet(banner.src)} sizes="100vw" alt={banner.alt} loading="eager" fetchPriority="high" decoding="async" className="h-full w-full object-cover" />
+            <img data-ai-translate src={sanityImageUrl(banner.src, 1600)} srcSet={imageSrcSet(banner.src)} sizes="100vw" alt={banner.alt} loading="eager" fetchPriority="high" decoding="async" className={`h-full w-full object-cover ${p.slug === 'believe-residence' ? 'md:object-[50%_35%]' : ''}`} />
           </picture>
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
           <h1 data-ai-translate id="empreendimento-titulo" className="sr-only">{p.name}</h1>
