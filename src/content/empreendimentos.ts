@@ -73,6 +73,7 @@ const empreendimentosEntregues: Empreendimento[] = [
     area: '64,60 m² e 66,75 m²',
     deliveryDate: 'Outubro de 2023',
     cover: { src: img('believe.webp'), alt: 'Fachada do Believe Residence.' },
+    heroMobile: { src: img('believe-mobile.webp'), alt: 'Fachada do Believe Residence, enquadrada para telas verticais.' },
     gallery: [],
     plans: [],
     features: [
@@ -101,6 +102,7 @@ const empreendimentosEntregues: Empreendimento[] = [
     area: '65 m²',
     deliveryDate: 'Agosto de 2021',
     cover: { src: img('greenlife.webp'), alt: 'Fachada do Green Life Villa Branca.' },
+    heroMobile: { src: img('greenlife-mobile.webp'), alt: 'Fachada do Green Life Villa Branca, enquadrada para telas verticais.' },
     gallery: [
       { src: img('green-life-villa-branca-01.webp'), alt: 'Piscina na cobertura do Green Life Villa Branca ao entardecer.' },
       { src: img('green-life-villa-branca-02.webp'), alt: 'Piscina na cobertura do Green Life Villa Branca ao pôr do sol.' },
