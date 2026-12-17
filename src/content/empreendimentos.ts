@@ -72,7 +72,7 @@ const empreendimentosEntregues: Empreendimento[] = [
     bedrooms: '2 dormitórios, 1 suíte',
     area: '64,60 m² e 66,75 m²',
     deliveryDate: 'Outubro de 2023',
-    cover: { src: img('believe-residence.jpg'), alt: 'Fachada do Believe Residence, imagem do site oficial da Tecvale' },
+    cover: { src: img('believe.webp'), alt: 'Fachada do Believe Residence.' },
     gallery: [],
     plans: [],
     features: [
@@ -100,7 +100,7 @@ const empreendimentosEntregues: Empreendimento[] = [
     bedrooms: '2 dormitórios, 1 suíte',
     area: '65 m²',
     deliveryDate: 'Agosto de 2021',
-    cover: { src: img('green-life-villa-branca-09.webp'), alt: 'Piscina na cobertura e fachada do Green Life Villa Branca.' },
+    cover: { src: img('greenlife.webp'), alt: 'Fachada do Green Life Villa Branca.' },
     gallery: [
       { src: img('green-life-villa-branca-01.webp'), alt: 'Piscina na cobertura do Green Life Villa Branca ao entardecer.' },
       { src: img('green-life-villa-branca-02.webp'), alt: 'Piscina na cobertura do Green Life Villa Branca ao pôr do sol.' },
