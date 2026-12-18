@@ -55,10 +55,10 @@ export function Sobre() {
 
   return (
     <>
-      <div ref={heroRef}>
+      <div ref={heroRef} data-ai-translate>
         <SobreHero />
       </div>
-      <div className="frame-x mx-auto max-w-[1600px] pb-24 pt-10 md:pb-36 md:pt-16">
+      <div data-ai-translate className="frame-x mx-auto max-w-[1600px] pb-24 pt-10 md:pb-36 md:pt-16">
         <div className="grid gap-10 xl:grid-cols-[180px_minmax(0,1fr)] xl:gap-8">
           <div className="min-w-0 xl:sticky xl:top-32 xl:h-fit">
             <PageSectionNav title="A Tecvale" sections={sections} visible={menuVisible} />
