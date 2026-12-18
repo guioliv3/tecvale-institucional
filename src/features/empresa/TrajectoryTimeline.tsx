@@ -30,7 +30,7 @@ const milestones = [
     year: "2026",
     detail: "Novembro",
     name: "Noah Residence, entregue no prazo",
-    image: "noah-fachada.webp",
+    image: "noah-sobre.webp",
   },
   {
     year: "2027",
@@ -55,7 +55,7 @@ const imageAspectClasses: Record<string, string> = {
   "antonio-de-vimioso.jpg": "aspect-[9/16]",
   "green-life-fachada.webp": "aspect-[4/3]",
   "believe-residence.jpg": "aspect-[5/8]",
-  "noah-fachada.webp": "aspect-[10/7]",
+  "noah-sobre.webp": "aspect-[16/9]",
   "neori-fachada.webp": "aspect-[3/4]",
   "ares-fachada.webp": "aspect-[4/5]",
 };

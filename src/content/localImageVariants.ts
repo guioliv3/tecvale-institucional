@@ -19,6 +19,7 @@ export const localImageVariants: Record<string, { width: number; variants: numbe
   'noah-cozinha-real.webp': { width: 5712, variants: [480, 960, 1600] },
   'noah-fachada.webp': { width: 1600, variants: [480, 960] },
   'noah-living-real.webp': { width: 5712, variants: [480, 960, 1600] },
+  'noah-sobre.webp': { width: 1672, variants: [480, 960, 1600] },
   'noah-varanda-banner.webp': { width: 2000, variants: [480, 960, 1600] },
   'region-2.webp': { width: 1600, variants: [480, 960] },
   'residencial-johanna.jpg': { width: 1600, variants: [480, 960, 1600] },
